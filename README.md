@@ -46,6 +46,10 @@ Il racconto a scorrimento della home (una bolla per Comune) sta in `src/lib/racc
 
 Dagli insights «da guardare» ogni scheda prepara il testo di una richiesta di accesso civico: i documenti da chiedere per ogni regola sono in `src/lib/accesso-civico.ts`. Il sito non invia e non conserva nulla.
 
+## Cartolina
+
+Ogni scheda ha un'immagine da condividere (`/comuni/[nome]/cartolina.png`) e un'anteprima per i link (`opengraph-image`). I numeri sono i primi quattro disponibili di un elenco fisso, uguale per tutti: `src/lib/cartolina.ts`. Il disegno è in `src/lib/immagine-cartolina.tsx`, con i caratteri in `assets/caratteri/` (licenza OFL). Le immagini si creano alla prima richiesta, non durante la build.
+
 ## Scenari
 
 Le schede hanno un simulatore: quota di TARI e IMU incassata entro l'anno e spesa per gli uffici, con l'effetto stimato sul disavanzo. Calcoli, limiti delle leve e scenari pronti sono in `src/lib/scenari.ts`; il metodo è spiegato in `/scenari#metodo`. Sono ipotesi, non previsioni, e il testo deve sempre dirlo.
