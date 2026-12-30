@@ -17,7 +17,7 @@ export default function MappaPage() {
       <section className="section" id="mappa">
         <MappaComuni indicatori={indicatori} comuni={comuniMappa} confini={confini} iniziale={comuneDaSlug("palermo")!.istat} regione="Sicilia" />
         <p className="note">Un valore alto o basso non dice da solo se un Comune è gestito bene: contano la dimensione, la posizione e i servizi che offre. Confini: ISTAT, 1° gennaio 2026.</p>
-        <Fonte di={["siope", "ritardi", "crisi", "anac", "pnrr", "rifiuti", "redditi", "personale", "popolazione"]} limiti={false} />
+        <Fonte di={["siope", "ritardi", "crisi", "anac", "pnrr", "rifiuti", "redditi", "personale", "popolazione", "rendiconti", "movimenti"]} limiti={false} />
       </section>
     </div>
   );

@@ -2,10 +2,11 @@
 """Rendiconti dei Comuni della regione da OpenBDAP (Ragioneria Generale dello Stato),
 ultimi tre anni pubblicati → src/data/rendiconti.json
 
-  riscossione  quanto si incassa nell'anno di IMU, TARI e multe rispetto all'accertato
+  riscossione  quanto si incassa nell'anno di IMU, TARI, multe e imposta di soggiorno rispetto all'accertato
   avanzo       risultato di amministrazione, parte disponibile, cassa, crediti dubbi
   parametri    gli otto parametri di deficitarietà strutturale (art. 242 TUEL)
   settori      spesa impegnata per missione, corrente e per investimenti
+  programmi    la stessa spesa per i servizi più riconoscibili (mensa, asili, autobus, turismo...)
 
 Uso:  python3 -I scripts/estrai-rendiconti.py [--forza]
 
@@ -41,13 +42,15 @@ FILE = {
     "spese": "Rendiconto SDB Spese.csv",
 }
 # Titolo, tipologia e categoria del piano dei conti. La TARI ha due categorie: ogni Comune usa l'una o l'altra.
-VOCI = {("01", "0101", "06"): "imu", ("01", "0101", "51"): "tari", ("01", "0101", "61"): "tari", **{("03", "0200", f"0{n}"): "multe" for n in (1, 2, 3, 4)}}
+VOCI = {("01", "0101", "06"): "imu", ("01", "0101", "51"): "tari", ("01", "0101", "61"): "tari", ("01", "0101", "41"): "soggiorno", **{("03", "0200", f"0{n}"): "multe" for n in (1, 2, 3, 4)}}
 RISULTATO = {"0507": "risultato", "0502": "disponibile", "0495": "cassa", "0491": "creditiDubbi"}
 PARAMETRI = [f"000{n}" for n in range(1, 9)]
 DEFICITARIO = "0010"
 # Missioni che non sono un settore: accantonamenti, rate dei prestiti, anticipazioni di cassa, soldi di passaggio.
 FUORI_SETTORE = {"20", "50", "60", "99"}
 TITOLI = {"01": "corrente", "02": "investimenti"}
+# Programmi di bilancio (missione e programma) che corrispondono a un servizio riconoscibile dai cittadini.
+PROGRAMMI = {"0401", "0402", "0406", "0407", "0502", "0601", "0602", "0701", "0903", "0904", "1002", "1005", "1201", "1202", "1203", "1204", "1205"}
 
 
 def url_anno(anno: int) -> str:
@@ -192,17 +195,25 @@ def leggi_parametri(anno, info):
     return {i: {"fuori": [int(k) for k in PARAMETRI if p[k]], "deficitario": p[DEFICITARIO]} for i, p in enti.items()}
 
 
+def arrotonda(enti):
+    """Per ogni ente e codice [corrente, investimenti] in euro interi; un codice senza importi non compare."""
+    return {i: {c: [round(v["corrente"]), round(v["investimenti"])] for c, v in sorted(s.items()) if any(v.values())} for i, s in enti.items()}
+
+
 def leggi_spese(anno, info):
-    enti, nomi = {}, {}
+    enti, programmi, nomi = {}, {}, {}
     for d in righe(anno, info):
         settori = enti.setdefault(d["istat"], {})
+        servizi = programmi.setdefault(d["istat"], {})
         cod, titolo = d["Codice Missione Arconet"], TITOLI.get(d["Codice Titolo Spese Arconet"])
         if cod in FUORI_SETTORE or not titolo:
             continue
         nomi[cod] = pulito(d["Desc Missione Arconet"])
         s = settori.setdefault(cod, {"corrente": Decimal(0), "investimenti": Decimal(0)})
         s[titolo] += euro(d["Impegni"])
-    return {i: {c: [round(v["corrente"]), round(v["investimenti"])] for c, v in sorted(s.items()) if any(v.values())} for i, s in enti.items()}, nomi
+        if (programma := cod + d["Codice Programma Arconet"]) in PROGRAMMI:
+            servizi.setdefault(programma, {"corrente": Decimal(0), "investimenti": Decimal(0)})[titolo] += euro(d["Impegni"])
+    return arrotonda(enti), arrotonda(programmi), nomi
 
 
 LETTORI = {"entrate": leggi_entrate, "risultato": leggi_risultato, "parametri": leggi_parametri, "spese": leggi_spese}
@@ -237,14 +248,14 @@ def main():
         letti = {k: f.result() for k, f in lavori.items()}
     missioni, comuni = {}, {i: {} for i in sorted(noti)}
     for anno in sorted(file):
-        spese, nomi = letti[anno, "spese"]
+        spese, programmi, nomi = letti[anno, "spese"]
         missioni.update(nomi)
         entrate, risultato, parametri = (letti[anno, k] for k in ("entrate", "risultato", "parametri"))
         trovati = set(entrate) | set(risultato) | set(parametri) | set(spese)
         if ignoti := trovati - noti:
             sys.exit(f"OpenBDAP {anno}: Comuni sconosciuti {sorted(ignoti)}")
         for i in sorted(trovati):
-            comuni[i][str(anno)] = {**(risultato.get(i) or dict.fromkeys(RISULTATO.values())), "parametri": parametri.get(i), "riscossione": entrate.get(i, {}), "settori": spese.get(i)}
+            comuni[i][str(anno)] = {**(risultato.get(i) or dict.fromkeys(RISULTATO.values())), "parametri": parametri.get(i), "riscossione": entrate.get(i, {}), "settori": spese.get(i), "programmi": programmi.get(i)}
         print(f"✓ OpenBDAP {anno}: rendiconto di {len(trovati)} Comuni su {len(noti)}")
     payload = {"id": "rendiconti", "titolo": "I rendiconti dei Comuni", "anni": sorted(file), "missioni": dict(sorted(missioni.items())), "comuni": comuni}
     if prima and {k: v for k, v in prima.items() if k not in ("generato", "estratto")} == payload:

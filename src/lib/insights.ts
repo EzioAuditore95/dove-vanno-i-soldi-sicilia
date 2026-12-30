@@ -3,13 +3,15 @@
 // Funzioni pure: i test le eseguono con Node sui dati reali.
 import { mediana, presenti } from "./calcoli.ts";
 import { articolo, euro, euroCompatto, numero, percentuale } from "./format.ts";
+import { giovani, saldoComuni, totale } from "./popolazione.ts";
 import { anniGuardati, disavanzoPerAbitante, medianaRendiconti, quotaRiscossa, ultimoRendiconto, variazioneDisavanzo } from "./rendiconti.ts";
-import type { Comune, DatiComuni, DatiRendiconti } from "./tipi.ts";
+import { servizioPerAbitante, soggiornoETurismo, spesaServizio } from "./servizi.ts";
+import type { Comune, DatiComuni, DatiPopolazione, DatiRendiconti } from "./tipi.ts";
 
 export type Tono = "attenzione" | "positivo" | "contesto";
 export type Insight = { regola: string; tono: Tono; titolo: string; testo: string; domanda?: string };
 export type Regola = { id: string; tono: Tono; nome: string; soglia: string; fonte: IdFonte; valuta: (c: Comune, x: Contesto) => Omit<Insight, "regola" | "tono"> | null };
-export type IdFonte = "siope" | "ritardi" | "crisi" | "anac" | "pnrr" | "rifiuti" | "personale" | "patrimonio" | "popolazione" | "rendiconti";
+export type IdFonte = "siope" | "ritardi" | "crisi" | "anac" | "pnrr" | "rifiuti" | "personale" | "patrimonio" | "popolazione" | "rendiconti" | "movimenti";
 
 /** Ultimo anno intero dei dati di cassa: l'anno in corso non si confronta mai con uno intero. */
 export const ANNO_CASSA = 2025;
@@ -44,10 +46,10 @@ export function nonClassificati(c: Comune, d: DatiComuni, anno = ANNO_CASSA): { 
   return { incassi: quota("in", valore(c, d, "incassi", anno)), pagamenti: quota("out", valore(c, d, "spesa", anno)) };
 }
 
-export type Contesto = { dati: DatiComuni; rendiconti: DatiRendiconti; simili: Comune[]; medianaSimili: (id: string, anno?: number, per?: boolean) => number };
+export type Contesto = { dati: DatiComuni; rendiconti: DatiRendiconti; popolazione: DatiPopolazione; simili: Comune[]; medianaSimili: (id: string, anno?: number, per?: boolean) => number };
 
 /** I Comuni della stessa fascia di abitanti, lui compreso, con le mediane già calcolate una volta sola. */
-export function creaContesti(d: DatiComuni, rendiconti: DatiRendiconti): (c: Comune) => Contesto {
+export function creaContesti(d: DatiComuni, rendiconti: DatiRendiconti, popolazione: DatiPopolazione): (c: Comune) => Contesto {
   const contesti = new Map<number, Contesto>();
   return (c) => {
     const f = fascia(c.abitanti);
@@ -58,6 +60,7 @@ export function creaContesti(d: DatiComuni, rendiconti: DatiRendiconti): (c: Com
       x = {
         dati: d,
         rendiconti,
+        popolazione,
         simili,
         medianaSimili: (id, anno, per = false) => {
           const chiave = `${id} ${anno} ${per}`;
@@ -283,6 +286,45 @@ export const REGOLE: readonly Regola[] = [
       const prima = valore(c, x.dati, "popolazione", 2022);
       const dopo = valore(c, x.dati, "popolazione", 2024);
       return prima && dopo !== null && dopo <= 0.97 * prima ? { titolo: `${numero(prima - dopo)} residenti in meno in due anni`, testo: `Tra il 2022 e il 2024 la popolazione è scesa ${articolo("del", percentuale(100 * (1 - dopo / prima), 1))}${percentuale(100 * (1 - dopo / prima), 1)}: gli stessi servizi si dividono tra meno persone.` } : null;
+    },
+  },
+  {
+    id: "asili-assenti", tono: "attenzione", nome: "Nessuna spesa per bambini e asili nido", soglia: "Nessuna spesa corrente nel programma «infanzia, minori e asili nido» dell'ultimo rendiconto, da 3.000 abitanti in su", fonte: "rendiconti",
+    valuta: (c, x) => {
+      const r = ultimoRendiconto(c, x.rendiconti);
+      const s = spesaServizio(r?.dati, "1201");
+      if (!r || !s || s[0] > 0 || c.abitanti < 3_000) return null;
+      return { titolo: "Nessuna spesa registrata per bambini e asili nido", testo: `Nel rendiconto ${r.anno} il programma per infanzia, minori e asili nido non ha spesa corrente; nei Comuni simili il valore di mezzo è ${euro(medianaRendiconti(x.simili, x.rendiconti, r.anno, (k, s) => servizioPerAbitante(s, k, "1201")))} per abitante. Il servizio può essere pagato dal distretto o scritto sotto un'altra voce.`, domanda: "Quanti posti di asilo nido ci sono, e chi li paga?" };
+    },
+  },
+  {
+    id: "soggiorno", tono: "attenzione", nome: "Imposta di soggiorno più alta della spesa per il turismo", soglia: "Almeno 50.000 euro di imposta di soggiorno, e per il turismo meno della metà, nell'ultimo rendiconto", fonte: "rendiconti",
+    valuta: (c, x) => {
+      const r = ultimoRendiconto(c, x.rendiconti);
+      const s = soggiornoETurismo(r?.dati);
+      if (!r || !s || s.imposta < 50_000 || s.turismo >= s.imposta / 2) return null;
+      return { titolo: `${euroCompatto(s.imposta)} di imposta di soggiorno, ${euroCompatto(s.turismo)} per il turismo`, testo: `Sono i valori del rendiconto ${r.anno}, investimenti compresi. La legge consente di usare l'imposta anche per altro, come beni culturali e servizi locali: il bilancio per settori non dice dove è finita.`, domanda: "Per quali interventi è stata usata l'imposta di soggiorno?" };
+    },
+  },
+  {
+    id: "partenze", tono: "contesto", nome: "Molte partenze verso altri Comuni", soglia: "Negli ultimi tre anni, almeno 30 residenti persi ogni 1.000 negli scambi con gli altri Comuni", fonte: "movimenti",
+    valuta: (c, { popolazione: p }) => {
+      const s = saldoComuni(c, p);
+      return s.ogniMille <= -30 ? { titolo: `${numero(-s.persone)} residenti persi verso altri Comuni`, testo: `Tra il ${p.anni[0]} e il ${p.anni.at(-1)} sono partite ${numero(totale(c, p, "versoComuni"))} persone verso altri Comuni italiani e ne sono arrivate ${numero(totale(c, p, "daComuni"))}. L'estero è escluso.`, domanda: "Quali servizi o case mancano a chi se ne va?" } : null;
+    },
+  },
+  {
+    id: "arrivi", tono: "positivo", nome: "Più arrivi che partenze", soglia: "Negli ultimi tre anni, almeno 10 residenti guadagnati ogni 1.000 negli scambi con gli altri Comuni", fonte: "movimenti",
+    valuta: (c, { popolazione: p }) => {
+      const s = saldoComuni(c, p);
+      return s.ogniMille >= 10 ? { titolo: `${numero(s.persone)} residenti guadagnati da altri Comuni`, testo: `Tra il ${p.anni[0]} e il ${p.anni.at(-1)} sono arrivate ${numero(totale(c, p, "daComuni"))} persone da altri Comuni italiani e ne sono partite ${numero(totale(c, p, "versoComuni"))}. L'estero è escluso.` } : null;
+    },
+  },
+  {
+    id: "giovani-calo", tono: "contesto", nome: "Giovani in forte calo", soglia: "Almeno il 10% in meno di residenti tra 18 e 34 anni in tre anni, dove erano almeno 100", fonte: "movimenti",
+    valuta: (c, { popolazione: p }) => {
+      const g = giovani(c, p);
+      return g.prima >= 100 && g.variazione <= -10 ? { titolo: `${numero(g.prima - g.dopo)} giovani in meno in tre anni`, testo: `I residenti tra 18 e 34 anni erano ${numero(g.prima)} all'inizio del ${p.date[0]} e sono ${numero(g.dopo)} all'inizio del ${p.date[1]}, ${articolo("il", percentuale(-g.variazione))}${percentuale(-g.variazione)} in meno. Conta sia chi parte sia chi compie 35 anni.`, domanda: "Che cosa offre il Comune a chi vuole restare?" } : null;
     },
   },
 ];
