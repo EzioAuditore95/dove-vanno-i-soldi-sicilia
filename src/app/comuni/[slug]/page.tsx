@@ -102,7 +102,7 @@ export default async function ComunePage({ params }: PageProps<"/comuni/[slug]">
 
       <section className="section" id="anni">
         <h2>Anno per anno</h2>
-        <div className="table-wrap" tabIndex={0}>
+        <div className="table-wrap fitta" tabIndex={0}>
           <table>
             <thead>
               <tr>
@@ -114,7 +114,12 @@ export default async function ComunePage({ params }: PageProps<"/comuni/[slug]">
               {RIGHE_CASSA.map(([id, nome]) => (
                 <tr key={id}>
                   <td>{nome}</td>
-                  {anniCassa.map((a) => <td key={a} className="n">{euro(v(c, id, a))}</td>)}
+                  {anniCassa.map((a) => (
+                    <td key={a} className="n">
+                      <span className="solo-largo">{euro(v(c, id, a))}</span>
+                      <span className="solo-stretto">{euroCompatto(v(c, id, a))}</span>
+                    </td>
+                  ))}
                 </tr>
               ))}
             </tbody>
@@ -174,7 +179,7 @@ export default async function ComunePage({ params }: PageProps<"/comuni/[slug]">
           <h2>Il confronto</h2>
           <p>Accanto al valore di {c.nome}, il valore di mezzo dei Comuni simili e di tutta la Sicilia.</p>
         </div>
-        <div className="table-wrap" tabIndex={0}>
+        <div className="table-wrap fitta" tabIndex={0}>
           <table>
             <thead>
               <tr>
@@ -239,7 +244,7 @@ export default async function ComunePage({ params }: PageProps<"/comuni/[slug]">
           <BarList label="Fondi PNRR per missione" items={Object.entries(progetti.missioni).sort((a, b) => b[1] - a[1]).map(([m, e]) => ({ id: m, label: pnrr.missioni[m], value: e, display: euroCompatto(e) }))} />
         </div>
         <div className="table-wrap" tabIndex={0}>
-          <table>
+          <table className="schede">
             <caption>I progetti più grandi. Dove il progetto riguarda più Comuni, l&apos;importo è la quota di {c.nome}.</caption>
             <thead>
               <tr>
@@ -253,11 +258,13 @@ export default async function ComunePage({ params }: PageProps<"/comuni/[slug]">
               {progetti.principali.map((p, i) => (
                 <tr key={`${p.cup}-${i}`}>
                   <td>{frase(p.titolo)}</td>
-                  <td>{frase(p.attuatore)}</td>
-                  <td>{p.stato.charAt(0) + p.stato.slice(1).toLowerCase()}</td>
-                  <td className="n">
-                    {euro(p.euro)}
-                    {p.quota && <div className="note">quota</div>}
+                  <td data-label="Chi lo realizza">{frase(p.attuatore)}</td>
+                  <td data-label="Stato">{p.stato.charAt(0) + p.stato.slice(1).toLowerCase()}</td>
+                  <td className="n" data-label="Fondi PNRR">
+                    <div>
+                      {euro(p.euro)}
+                      {p.quota && <div className="note">quota</div>}
+                    </div>
                   </td>
                 </tr>
               ))}
@@ -300,7 +307,7 @@ export default async function ComunePage({ params }: PageProps<"/comuni/[slug]">
           ))}
         </ul>
         <p>
-          <Link href="/comuni">Tutti i Comuni</Link> · <Link href="/mappa">Confronta due Comuni sulla mappa</Link>
+          <Link href="/comuni">Tutti i Comuni</Link> · <Link href={`/mappa?comune=${c.slug}`}>Confronta {c.nome} con un altro Comune sulla mappa</Link>
         </p>
       </section>
     </div>

@@ -67,3 +67,27 @@ export function posizione(comuni: ComuneMappa[], id: string, valore: number | nu
   const v = presenti(comuni, id);
   return { sopra: v.filter((x) => x > valore).length, sotto: v.filter((x) => x < valore).length, totale: v.length };
 }
+
+/** Comuni (codice ISTAT) e indicatore scelti sulla mappa. */
+export type Scelta = { citta: string; altro: string; dato: string };
+
+/** Legge la scelta dall'indirizzo; i nomi che non esistono si ignorano. */
+export function sceltaDaIndirizzo(search: string, comuni: ComuneMappa[], indicatori: Pick<Indicatore, "id">[]): Partial<Scelta> {
+  const p = new URLSearchParams(search);
+  const istat = (chiave: string) => comuni.find((c) => c.slug === p.get(chiave))?.istat;
+  const citta = istat("comune");
+  const altro = istat("con");
+  const dato = indicatori.find((i) => i.id === p.get("dato"))?.id;
+  return { ...(citta && { citta }), ...(altro && altro !== citta && { altro }), ...(dato && { dato }) };
+}
+
+/** L'indirizzo della scelta, senza ciò che è già predefinito. */
+export function indirizzoDaScelta(s: Scelta, predefinita: Pick<Scelta, "citta" | "dato">, comuni: ComuneMappa[]): string {
+  const slug = (istat: string) => comuni.find((c) => c.istat === istat)?.slug ?? "";
+  const p = new URLSearchParams();
+  if (s.citta !== predefinita.citta) p.set("comune", slug(s.citta));
+  if (s.altro) p.set("con", slug(s.altro));
+  if (s.dato !== predefinita.dato) p.set("dato", s.dato);
+  const q = p.toString();
+  return q ? `?${q}` : "";
+}

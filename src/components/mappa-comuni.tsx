@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useId, useMemo, useRef, useState, type PointerEvent } from "react";
-import { classe, formatta, legenda, medianaRegione, posizione, soglie, type ComuneMappa, type Confini, type Indicatore } from "@/lib/mappa";
+import { useEffect, useId, useMemo, useRef, useState, type PointerEvent } from "react";
+import { classe, formatta, indirizzoDaScelta, legenda, medianaRegione, posizione, sceltaDaIndirizzo, soglie, type ComuneMappa, type Confini, type Indicatore } from "@/lib/mappa";
 import { numero } from "@/lib/format";
 
 /**
@@ -17,6 +17,23 @@ export function MappaComuni({ indicatori, comuni, confini, iniziale, regione }: 
   const [altro, setAltro] = useState("");
   const [sotto, setSotto] = useState<{ istat: string; x: number; y: number } | null>(null);
   const riquadro = useRef<HTMLDivElement>(null);
+  const letto = useRef(false);
+
+  // La scelta sta nell'indirizzo (?comune=modica&con=scicli&dato=ritardo): si può condividere, e le schede aprono la mappa sul loro Comune.
+  useEffect(() => {
+    if (!letto.current) {
+      letto.current = true;
+      const s = sceltaDaIndirizzo(window.location.search, comuni, indicatori);
+      /* eslint-disable react-hooks/set-state-in-effect -- l'indirizzo si legge solo nel browser, dopo il primo disegno */
+      if (s.citta) setCitta(s.citta);
+      if (s.altro) setAltro(s.altro);
+      if (s.dato) setScelto(s.dato);
+      /* eslint-enable react-hooks/set-state-in-effect */
+      if (s.citta || s.altro || s.dato) return;
+    }
+    const q = indirizzoDaScelta({ citta, altro, dato: scelto }, { citta: iniziale, dato: indicatori[0].id }, comuni);
+    window.history.replaceState(window.history.state, "", `${window.location.pathname}${q}${window.location.hash}`);
+  }, [citta, altro, scelto, comuni, indicatori, iniziale]);
 
   const ind = indicatori.find((i) => i.id === scelto)!;
   const perIstat = useMemo(() => new Map(comuni.map((c) => [c.istat, c])), [comuni]);
