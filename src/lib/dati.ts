@@ -2,6 +2,7 @@
 import comuniJson from "@/data/comuni.json";
 import confiniJson from "@/data/confini.json";
 import pnrrJson from "@/data/pnrr.json";
+import recapitiJson from "@/data/recapiti.json";
 import regioneJson from "@/data/regione.json";
 import rendicontiJson from "@/data/rendiconti.json";
 import { mediana, presenti, somma } from "@/lib/calcoli";
@@ -15,6 +16,8 @@ export const comuni: Comune[] = dati.comuni;
 export const pnrr = pnrrJson as unknown as DatiPnrr;
 export const regione = regioneJson as unknown as DatiRegione;
 export const rendiconti = rendicontiJson as unknown as DatiRendiconti;
+/** La PEC del Comune, null se l'Indice PA non ce l'ha. */
+export const pecDi = (c: Comune) => (recapitiJson.pec as Record<string, string | null>)[c.istat] ?? null;
 export const confini = confiniJson as unknown as Confini;
 
 const perSlug = new Map(comuni.map((c) => [c.slug, c]));

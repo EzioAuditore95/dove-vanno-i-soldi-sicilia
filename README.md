@@ -31,7 +31,7 @@ I dati vengono dal progetto nazionale [DoveVannoINostriSoldi](https://github.com
 npm run dati:aggiorna   # riscarica ed estrae tutto in src/data/
 ```
 
-I rendiconti dei Comuni si leggono direttamente da OpenBDAP con `npm run dati:rendiconti`: sta fuori da `dati:aggiorna` perché la fonte a volte non risponde.
+Due fonti si leggono direttamente: i rendiconti dei Comuni da OpenBDAP (`npm run dati:rendiconti`) e le PEC dei Comuni dall'Indice PA (`npm run dati:recapiti`). Stanno fuori da `dati:aggiorna` perché a volte non rispondono.
 
 Il workflow `aggiorna-dati` lo fa ogni lunedì e salva solo se i numeri cambiano.
 
@@ -40,6 +40,8 @@ Limiti noti: mancano le entrate della Regione e le aziende ospedaliere; una part
 ## Insights
 
 Regole e soglie sono in `src/lib/insights.ts`: fisse, uguali per tutti, confrontate con i Comuni siciliani della stessa fascia di abitanti. Un dato insolito non è un'accusa.
+
+Dagli insights «da guardare» ogni scheda prepara il testo di una richiesta di accesso civico: i documenti da chiedere per ogni regola sono in `src/lib/accesso-civico.ts`. Il sito non invia e non conserva nulla.
 
 ## Controlli
 

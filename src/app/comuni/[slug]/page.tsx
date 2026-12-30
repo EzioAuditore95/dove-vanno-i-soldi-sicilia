@@ -6,12 +6,14 @@ import { Fonte } from "@/components/fonte";
 import { IndicePagina } from "@/components/indice-pagina";
 import { ElencoInsights } from "@/components/insights";
 import { LineChart } from "@/components/line-chart";
-import { comuneDaSlug, comuni, comuniMappa, comuniVicini, contesto, dati, flussi, indicatori, inMappa, insightsDelComune, nomeProvincia, pnrr, rendiconti, v, type VoceFlusso } from "@/lib/dati";
+import { RichiestaAccesso } from "@/components/richiesta-accesso";
+import { comuneDaSlug, comuni, comuniMappa, comuniVicini, contesto, dati, flussi, indicatori, inMappa, insightsDelComune, nomeProvincia, pecDi, pnrr, rendiconti, v, type VoceFlusso } from "@/lib/dati";
+import { FONTI } from "@/lib/fonti";
 import { articolo, data, euro, euroCompatto, frase, numero, percentuale } from "@/lib/format";
-import { ANNO_CASSA, fascia, nomeFascia, nonClassificati, QUOTA_NON_CLASSIFICATA } from "@/lib/insights";
+import { ANNO_CASSA, fascia, nomeFascia, nonClassificati, QUOTA_NON_CLASSIFICATA, REGOLE } from "@/lib/insights";
 import { formatta, medianaRegione } from "@/lib/mappa";
 import { anniGuardati, medianaRendiconti, PARAMETRI, quotaRiscossa, settoriDi, ultimoRendiconto } from "@/lib/rendiconti";
-import type { VoceRiscossa } from "@/lib/tipi";
+import type { Rendiconto, VoceRiscossa } from "@/lib/tipi";
 
 export const dynamicParams = false;
 export const generateStaticParams = () => comuni.map((c) => ({ slug: c.slug }));
@@ -49,6 +51,16 @@ export default async function ComunePage({ params }: PageProps<"/comuni/[slug]">
     return quota === null ? [] : [{ id, label: nome, value: quota, display: percentuale(quota), ref: medianaRendiconti(simili, rendiconti, rend.anno, (x) => quotaRiscossa(x, id)), sub: `${euroCompatto(incassato)} su ${euroCompatto(accertato)}` }];
   }) : [];
   const settori = rend ? settoriDi(c, simili, rendiconti, rend.anno) : [];
+  const daChiedere = insights.filter((i) => i.tono === "attenzione").map((i) => ({ regola: i.regola, titolo: i.titolo, fonte: FONTI[REGOLE.find((x) => x.id === i.regola)!.fonte].ente }));
+  const pec = pecDi(c);
+  const storico = rendiconti.anni.map((anno) => ({ anno, dati: rendiconti.comuni[c.istat][anno] }));
+  const RIGHE_CONTI: [string, (x: Rendiconto) => string][] = [
+    ["Avanzo libero (+) o disavanzo (−)", (x) => (x.disponibile !== null && x.disponibile > 0 ? "+" : "") + euro(x.disponibile).replace("-", "−")],
+    ["In cassa a fine anno", (x) => euro(x.cassa)],
+    ["IMU incassata entro l'anno", (x) => { const y = quotaRiscossa(x, "imu"); return y === null ? "dato assente" : percentuale(y); }],
+    ["TARI incassata entro l'anno", (x) => { const y = quotaRiscossa(x, "tari"); return y === null ? "dato assente" : percentuale(y); }],
+    ["Parametri di legge fuori soglia, su 8", (x) => (x.parametri ? numero(x.parametri.fuori.length) : "dato assente")],
+  ];
   const anniCassa = dati.anni.correnti;
   const RIGHE_CASSA = [["correnti", "Spese correnti"], ["investimenti", "Investimenti"], ["prestiti", "Rimborso di prestiti"], ["tributi", "Tributi e fondo di solidarietà"], ["trasferimenti", "Trasferimenti correnti"], ["extratributarie", "Tariffe, multe e affitti"], ["incassiCapitale", "Contributi per investimenti e vendite"], ["anticipazioni", "Anticipi della banca tesoriera"]] as const;
   return (
@@ -63,7 +75,7 @@ export default async function ComunePage({ params }: PageProps<"/comuni/[slug]">
           {numero(simili.length)} Comuni siciliani {nomeFascia(fascia(c.abitanti))}.
         </p>
       </section>
-      <IndicePagina voci={[["insights", "Cosa emerge"], ["soldi", "Entrate e uscite"], ["anni", "Anno per anno"], ["conti", "I conti"], ["confronto", "Confronto"], ["appalti", "Appalti"], ["pnrr", "PNRR"], ["persone", "Persone"]]} />
+      <IndicePagina voci={[["insights", "Cosa emerge"], ["soldi", "Entrate e uscite"], ["anni", "Anno per anno"], ["conti", "I conti"], ["confronto", "Confronto"], ["appalti", "Appalti"], ["pnrr", "PNRR"], ["persone", "Persone"], ...(daChiedere.length > 0 ? [["chiedi", "Chiedi"] as [string, string]] : [])]} />
 
       <section className="section" id="insights">
         <div className="section-head">
@@ -164,6 +176,25 @@ export default async function ComunePage({ params }: PageProps<"/comuni/[slug]">
               <h3>In quali settori spende</h3>
               <BarList label={`Spesa corrente ${rend.anno} per settore, per abitante`} items={settori.filter((x) => x.corrente > 0).map((x) => ({ id: x.codice, label: x.nome, value: x.perAbitante, display: `${euro(x.perAbitante)} a testa`, ref: x.medianaSimili, sub: `${euroCompatto(x.corrente)}${x.investimenti > 0 ? `, più ${euroCompatto(x.investimenti)} di investimenti` : ""}` }))} />
               <p className="note">Spesa corrente impegnata. Restano fuori rate dei prestiti, accantonamenti e partite di giro.</p>
+            </div>
+            <div className="table-wrap" tabIndex={0}>
+              <table>
+                <caption>I conti nei rendiconti degli ultimi tre anni.</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Voce</th>
+                    {storico.map((s) => <th key={s.anno} scope="col" className="n">{s.anno}</th>)}
+                  </tr>
+                </thead>
+                <tbody>
+                  {RIGHE_CONTI.map(([nome, scrivi]) => (
+                    <tr key={nome}>
+                      <td>{nome}</td>
+                      {storico.map((s) => <td key={s.anno} className="n">{s.dati ? scrivi(s.dati) : "manca"}</td>)}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
           </>
         ) : (
@@ -294,6 +325,21 @@ export default async function ComunePage({ params }: PageProps<"/comuni/[slug]">
         </div>
         <Fonte di={["redditi", "popolazione", "personale"]} />
       </section>
+
+      {daChiedere.length > 0 && (
+        <section className="section" id="chiedi">
+          <div className="section-head">
+            <h2>Chiedi i documenti</h2>
+            <p>
+              Chiunque può chiedere al Comune dati e documenti, senza dire perché: è l&apos;accesso civico generalizzato (<a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2013-03-14;33~art5">art. 5 del D.Lgs. 33/2013</a>). Il Comune deve rispondere entro 30 giorni. Qui il testo è già pronto.
+            </p>
+          </div>
+          <RichiestaAccesso comune={c.nome} pec={pec} voci={daChiedere} />
+          <p className="note">
+            Completa le parti tra parentesi quadre e invia il testo {pec ? <>alla PEC del Comune, <strong>{pec}</strong></> : "all'ufficio protocollo del Comune"} (fonte: <Link href="/fonti#recapiti">Indice delle pubbliche amministrazioni</Link>). Da una casella normale una PEC può non ricevere il messaggio: in quel caso usa la tua PEC o consegna la richiesta al protocollo. Se il Comune rifiuta o non risponde, puoi chiedere il riesame al suo Responsabile della prevenzione della corruzione e della trasparenza. Questo sito non invia e non conserva nulla.
+          </p>
+        </section>
+      )}
 
       <section className="section" id="vicini">
         <h2>Altri Comuni di dimensione simile</h2>

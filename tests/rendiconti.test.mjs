@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { anniGuardati, disavanzoPerAbitante, medianaRendiconti, quotaRiscossa, settoriDi, ultimoRendiconto } from "../src/lib/rendiconti.ts";
+import { anniGuardati, disavanzoPerAbitante, medianaRendiconti, quotaRiscossa, settoriDi, ultimoRendiconto, variazioneDisavanzo } from "../src/lib/rendiconti.ts";
 
 const leggi = (f) => JSON.parse(readFileSync(new URL(`../src/data/${f}.json`, import.meta.url)));
 const { comuni } = leggi("comuni");
@@ -48,4 +48,12 @@ test("quote, disavanzi e settori su un caso inventato", () => {
   assert.equal(disavanzoPerAbitante(c, { ...x, disponibile: 10 }), 0);
   assert.deepEqual(settoriDi(c, [c, s], finto, 2025), [{ codice: "04", nome: "Scuole e diritto allo studio", corrente: 1_000, investimenti: 0, perAbitante: 10, medianaSimili: 5 }]);
   assert.equal(medianaRendiconti([c, s, { istat: "3", abitanti: 1 }], finto, 2025, (k) => quotaRiscossa(k, "tari")), 25);
+});
+
+test("la variazione del disavanzo vuole il primo anno e uno più recente", () => {
+  const c = { istat: "1", abitanti: 10 };
+  const con = (anni) => ({ anni: [2023, 2024, 2025], missioni: {}, comuni: { 1: anni } });
+  assert.deepEqual(variazioneDisavanzo(c, con({ 2023: { disponibile: 50 }, 2024: { disponibile: -3_000 } })), { daAnno: 2023, aAnno: 2024, prima: 0, dopo: 300 });
+  assert.equal(variazioneDisavanzo(c, con({ 2023: { disponibile: -50 } })), null);
+  assert.equal(variazioneDisavanzo(c, con({ 2025: { disponibile: -50 } })), null);
 });

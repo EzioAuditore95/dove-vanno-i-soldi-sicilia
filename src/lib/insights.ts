@@ -3,7 +3,7 @@
 // Funzioni pure: i test le eseguono con Node sui dati reali.
 import { mediana, presenti } from "./calcoli.ts";
 import { articolo, euro, euroCompatto, numero, percentuale } from "./format.ts";
-import { anniGuardati, disavanzoPerAbitante, medianaRendiconti, quotaRiscossa, ultimoRendiconto } from "./rendiconti.ts";
+import { anniGuardati, disavanzoPerAbitante, medianaRendiconti, quotaRiscossa, ultimoRendiconto, variazioneDisavanzo } from "./rendiconti.ts";
 import type { Comune, DatiComuni, DatiRendiconti } from "./tipi.ts";
 
 export type Tono = "attenzione" | "positivo" | "contesto";
@@ -118,6 +118,20 @@ export const REGOLE: readonly Regola[] = [
       const r = ultimoRendiconto(c, x.rendiconti);
       const v = r && disavanzoPerAbitante(c, r.dati);
       return r && v !== null && v >= 300 ? { titolo: `Disavanzo di ${euro(v)} per abitante`, testo: `Tolti i soldi accantonati e quelli già vincolati, a fine ${r.anno} mancavano ${euroCompatto(-r.dati.disponibile!)}. Il Comune deve recuperarli negli anni successivi, quindi con meno risorse per i servizi.`, domanda: "In quanti anni si recupera il disavanzo, e quanto pesa ogni anno?" } : null;
+    },
+  },
+  {
+    id: "disavanzo-cresce", tono: "attenzione", nome: "Disavanzo in crescita", soglia: "Almeno 100 euro per abitante in più rispetto al primo dei tre rendiconti pubblicati", fonte: "rendiconti",
+    valuta: (c, x) => {
+      const t = variazioneDisavanzo(c, x.rendiconti);
+      return t && t.dopo - t.prima >= 100 ? { titolo: `Il disavanzo è salito a ${euro(t.dopo)} per abitante`, testo: `Nel ${t.daAnno} era ${t.prima === 0 ? "a zero" : `di ${euro(t.prima)}`}; nel ${t.aAnno} è cresciuto di ${euro(t.dopo - t.prima)}. Può dipendere da nuove perdite, ma anche da debiti o rischi registrati solo adesso.`, domanda: "Che cosa ha fatto crescere il disavanzo, e come si pensa di fermarlo?" } : null;
+    },
+  },
+  {
+    id: "disavanzo-cala", tono: "positivo", nome: "Disavanzo in calo", soglia: "Almeno 100 euro per abitante in meno rispetto al primo dei tre rendiconti pubblicati", fonte: "rendiconti",
+    valuta: (c, x) => {
+      const t = variazioneDisavanzo(c, x.rendiconti);
+      return t && t.prima - t.dopo >= 100 ? { titolo: t.dopo === 0 ? "Ha chiuso il disavanzo" : `Il disavanzo è sceso di ${euro(t.prima - t.dopo)} per abitante`, testo: `Era di ${euro(t.prima)} per abitante nel ${t.daAnno}; nel ${t.aAnno} ${t.dopo === 0 ? "non c'è più" : `è di ${euro(t.dopo)}`}.` } : null;
     },
   },
   {
