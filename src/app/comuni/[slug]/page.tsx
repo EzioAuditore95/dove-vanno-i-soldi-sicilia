@@ -7,7 +7,7 @@ import { IndicePagina } from "@/components/indice-pagina";
 import { ElencoInsights } from "@/components/insights";
 import { LineChart } from "@/components/line-chart";
 import { comuneDaSlug, comuni, comuniMappa, comuniVicini, contesto, dati, flussi, indicatori, inMappa, insightsDelComune, nomeProvincia, pnrr, v, type VoceFlusso } from "@/lib/dati";
-import { data, euro, euroCompatto, frase, numero, percentuale } from "@/lib/format";
+import { articolo, data, euro, euroCompatto, frase, numero, percentuale } from "@/lib/format";
 import { ANNO_CASSA, fascia, nomeFascia, nonClassificati, QUOTA_NON_CLASSIFICATA } from "@/lib/insights";
 import { formatta, medianaRegione } from "@/lib/mappa";
 
@@ -65,7 +65,7 @@ export default async function ComunePage({ params }: PageProps<"/comuni/[slug]">
         {insights.length ? <ElencoInsights insights={insights} /> : <p className="callout">Nessuna delle nostre regole scatta per {c.nome}: i valori sono vicini a quelli dei Comuni simili, oppure manca il dato.</p>}
         {incompleto && (
           <p className="callout warn">
-            <strong>Dati di cassa incompleti.</strong> Nel {ANNO_CASSA} una parte dei movimenti (il {percentuale(q.incassi)} degli incassi e il {percentuale(q.pagamenti)} dei pagamenti) non è attribuita a una voce precisa: le singole voci qui sotto possono essere più basse del vero.
+            <strong>Dati di cassa incompleti.</strong> Nel {ANNO_CASSA} una parte dei movimenti ({articolo("il", percentuale(q.incassi))}{percentuale(q.incassi)} degli incassi e {articolo("il", percentuale(q.pagamenti))}{percentuale(q.pagamenti)} dei pagamenti) non è attribuita a una voce precisa: le singole voci qui sotto possono essere più basse del vero.
           </p>
         )}
       </section>
@@ -151,11 +151,11 @@ export default async function ComunePage({ params }: PageProps<"/comuni/[slug]">
           <div className="grid-2">
             <div className="panel">
               <p>
-                <strong>{numero(sede.contratti)} contratti</strong>. {sede.inComune !== null && sede.localizzato > 0 && <>Alle imprese con sede a {c.nome} va il <strong>{percentuale((100 * sede.inComune) / sede.localizzato)}</strong> del valore di cui si conosce la sede.</>}
+                <strong>{numero(sede.contratti)} contratti</strong>. {sede.inComune !== null && sede.localizzato > 0 && <>Alle imprese con sede a {c.nome} va {articolo("il", percentuale((100 * sede.inComune) / sede.localizzato))}<strong>{percentuale((100 * sede.inComune) / sede.localizzato)}</strong> del valore di cui si conosce la sede.</>}
               </p>
               <p>
-                {senzaGara === null ? "Non ci sono abbastanza dati per calcolare la quota affidata senza gara aperta." : <>Tra le procedure da 40.000 euro in su, il <strong>{percentuale(senzaGara)}</strong> del valore è stato affidato senza gara aperta.</>}
-                {primo !== null && <> L&apos;impresa con gli importi più alti pesa per il <strong>{percentuale(primo)}</strong>, esclusi rifiuti, energia e acqua.</>}
+                {senzaGara === null ? "Non ci sono abbastanza dati per calcolare la quota affidata senza gara aperta." : <>Tra le procedure da 40.000 euro in su, {articolo("il", percentuale(senzaGara))}<strong>{percentuale(senzaGara)}</strong> del valore è stato affidato senza gara aperta.</>}
+                {primo !== null && <> L&apos;impresa con gli importi più alti pesa per {articolo("il", percentuale(primo))}<strong>{percentuale(primo)}</strong>, esclusi rifiuti, energia e acqua.</>}
               </p>
             </div>
             {sede.luoghi.length > 0 && (
@@ -218,7 +218,7 @@ export default async function ComunePage({ params }: PageProps<"/comuni/[slug]">
             <h3>Chi vive a {c.nome}</h3>
             <p>
               Il reddito medio dichiarato è di <strong>{euro(v(c, "reddito"))}</strong>.
-              {v(c, "redditiBassi") !== null && <> Il {percentuale(v(c, "redditiBassi")!)} di chi dichiara non supera 15.000 euro all&apos;anno.</>}
+              {v(c, "redditiBassi") !== null && <> {articolo("Il", percentuale(v(c, "redditiBassi")!))}{percentuale(v(c, "redditiBassi")!)} di chi dichiara non supera 15.000 euro all&apos;anno.</>}
             </p>
             <p>
               Ci sono <strong>{numero(v(c, "vecchiaia"))} persone di 65 anni e più ogni 100 ragazzi</strong> fino a 14 anni; dieci anni prima erano {numero(v(c, "vecchiaia", 2014))}.

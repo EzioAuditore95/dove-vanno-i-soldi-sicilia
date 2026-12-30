@@ -2,7 +2,7 @@
 // Un insight dice dove guardare e che cosa chiedere: non è un'accusa né un voto.
 // Funzioni pure: i test le eseguono con Node sui dati reali.
 import { mediana, presenti } from "./calcoli.ts";
-import { euro, numero, percentuale } from "./format.ts";
+import { articolo, euro, numero, percentuale } from "./format.ts";
 import type { Comune, DatiComuni } from "./tipi.ts";
 
 export type Tono = "attenzione" | "positivo" | "contesto";
@@ -114,14 +114,14 @@ export const REGOLE: readonly Regola[] = [
     id: "differenziata-bassa", tono: "attenzione", nome: "Raccolta differenziata sotto l'obiettivo di legge", soglia: "Meno del 65% nel 2023 (art. 205 del D.Lgs. 152/2006)", fonte: "rifiuti",
     valuta: (c, x) => {
       const v = valore(c, x.dati, "differenziata", 2023);
-      return v !== null && v < 65 ? { titolo: `Raccolta differenziata al ${percentuale(v, 1)}`, testo: `La legge chiede almeno il 65%. Nei Comuni simili il valore di mezzo è ${percentuale(x.medianaSimili("differenziata", 2023), 1)}. Il dato è del 2023.`, domanda: "Quanto costa in più portare i rifiuti indifferenziati in discarica?" } : null;
+      return v !== null && v < 65 ? { titolo: `Raccolta differenziata ${articolo("al", percentuale(v, 1))}${percentuale(v, 1)}`, testo: `La legge chiede almeno il 65%. Nei Comuni simili il valore di mezzo è ${percentuale(x.medianaSimili("differenziata", 2023), 1)}. Il dato è del 2023.`, domanda: "Quanto costa in più portare i rifiuti indifferenziati in discarica?" } : null;
     },
   },
   {
     id: "differenziata-alta", tono: "positivo", nome: "Raccolta differenziata molto alta", soglia: "Almeno l'80% nel 2023", fonte: "rifiuti",
     valuta: (c, x) => {
       const v = valore(c, x.dati, "differenziata", 2023);
-      return v !== null && v >= 80 ? { titolo: `Raccolta differenziata al ${percentuale(v, 1)}`, testo: "È molto sopra l'obiettivo di legge del 65%. Il dato è del 2023." } : null;
+      return v !== null && v >= 80 ? { titolo: `Raccolta differenziata ${articolo("al", percentuale(v, 1))}${percentuale(v, 1)}`, testo: "È molto sopra l'obiettivo di legge del 65%. Il dato è del 2023." } : null;
     },
   },
   {
@@ -161,7 +161,7 @@ export const REGOLE: readonly Regola[] = [
     valuta: (c, x) => {
       const a = valore(c, x.dati, "anticipazioni", ANNO_CASSA);
       const t = valore(c, x.dati, "incassi", ANNO_CASSA);
-      return a !== null && t && a / t > 0.05 ? { titolo: "Ha chiesto anticipi alla banca tesoriera", testo: `Nel 2025 risultano anticipi per ${euro(a)}, il ${percentuale((100 * a) / t)} di tutti gli incassi. Lo stesso anticipo può essere preso e restituito più volte.`, domanda: "Per quanti giorni il Comune è stato in anticipazione, e con quali interessi?" } : null;
+      return a !== null && t && a / t > 0.05 ? { titolo: "Ha chiesto anticipi alla banca tesoriera", testo: `Nel 2025 risultano anticipi per ${euro(a)}, ${articolo("il", percentuale((100 * a) / t))}${percentuale((100 * a) / t)} di tutti gli incassi. Lo stesso anticipo può essere preso e restituito più volte.`, domanda: "Per quanti giorni il Comune è stato in anticipazione, e con quali interessi?" } : null;
     },
   },
   {
@@ -176,7 +176,7 @@ export const REGOLE: readonly Regola[] = [
     id: "primo-fornitore", tono: "attenzione", nome: "Un solo fornitore pesa molto", soglia: "Almeno il 40% del valore aggiudicato nel 2025, esclusi rifiuti, energia e acqua", fonte: "anac",
     valuta: (c, x) => {
       const v = valore(c, x.dati, "primoFornitore", 2025);
-      return v !== null && v >= 40 ? { titolo: `Un'impresa ha il ${percentuale(v)} del valore aggiudicato`, testo: "Riguarda le procedure del 2025, esclusi rifiuti, energia e acqua. In un Comune piccolo può bastare un solo appalto grande.", domanda: "Quante imprese hanno partecipato alla gara più grande?" } : null;
+      return v !== null && v >= 40 ? { titolo: `Un'impresa ha ${articolo("il", percentuale(v))}${percentuale(v)} del valore aggiudicato`, testo: "Riguarda le procedure del 2025, esclusi rifiuti, energia e acqua. In un Comune piccolo può bastare un solo appalto grande.", domanda: "Quante imprese hanno partecipato alla gara più grande?" } : null;
     },
   },
   {
@@ -184,7 +184,7 @@ export const REGOLE: readonly Regola[] = [
     valuta: (c, x) => {
       const prima = valore(c, x.dati, "personale", 2015);
       const dopo = valore(c, x.dati, "personale", 2024);
-      return prima && dopo !== null && prima >= 10 && dopo <= 0.6 * prima ? { titolo: `Da ${numero(prima)} a ${numero(dopo)} dipendenti in nove anni`, testo: `Il personale è calato del ${percentuale(100 * (1 - dopo / prima))} tra il 2015 e il 2024, contratti flessibili compresi.`, domanda: "Quali uffici sono scoperti, e quali assunzioni sono previste?" } : null;
+      return prima && dopo !== null && prima >= 10 && dopo <= 0.6 * prima ? { titolo: `Da ${numero(prima)} a ${numero(dopo)} dipendenti in nove anni`, testo: `Il personale è calato ${articolo("del", percentuale(100 * (1 - dopo / prima)))}${percentuale(100 * (1 - dopo / prima))} tra il 2015 e il 2024, contratti flessibili compresi.`, domanda: "Quali uffici sono scoperti, e quali assunzioni sono previste?" } : null;
     },
   },
   {
@@ -216,7 +216,7 @@ export const REGOLE: readonly Regola[] = [
     valuta: (c, x) => {
       const prima = valore(c, x.dati, "popolazione", 2022);
       const dopo = valore(c, x.dati, "popolazione", 2024);
-      return prima && dopo !== null && dopo <= 0.97 * prima ? { titolo: `${numero(prima - dopo)} residenti in meno in due anni`, testo: `Tra il 2022 e il 2024 la popolazione è scesa del ${percentuale(100 * (1 - dopo / prima), 1)}: gli stessi servizi si dividono tra meno persone.` } : null;
+      return prima && dopo !== null && dopo <= 0.97 * prima ? { titolo: `${numero(prima - dopo)} residenti in meno in due anni`, testo: `Tra il 2022 e il 2024 la popolazione è scesa ${articolo("del", percentuale(100 * (1 - dopo / prima), 1))}${percentuale(100 * (1 - dopo / prima), 1)}: gli stessi servizi si dividono tra meno persone.` } : null;
     },
   },
 ];
