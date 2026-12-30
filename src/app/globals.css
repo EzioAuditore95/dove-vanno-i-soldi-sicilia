@@ -493,17 +493,18 @@ th[aria-sort="ascending"] .tc-freccia, th[aria-sort="descending"] .tc-freccia { 
 .section > h2[id] { scroll-margin-top: 96px; }
 
 /* ---------------------------------------------------------------- indice della pagina e torna su */
-.indice-pagina { margin-top: var(--space-8); display: grid; gap: var(--space-2); }
-.hero + .indice-pagina { margin-top: var(--space-6); }
-.indice-titolo { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
-.indice-pagina ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
-.indice-pagina a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-4); border: 1px solid var(--line-soft); border-radius: 999px; background: var(--raised); color: var(--text); font-weight: 600; font-size: 15px; text-decoration: none; box-shadow: var(--shadow); transition: border-color 0.2s var(--ease), color 0.2s var(--ease); }
-.indice-pagina a:hover { border-color: var(--data); color: var(--data); }
-/* Sul telefono l'indice scorre di lato su una riga invece di occupare mezza schermata. */
-@media (max-width: 620px) {
-  .indice-pagina ul { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(-1 * var(--space-4)); padding: 2px var(--space-4) 10px; scroll-padding-inline: var(--space-4); }
-  .indice-pagina li { flex: none; }
-}
+/* L'indice resta sotto la testata (60 px) mentre si scorre la pagina. */
+.indice-pagina { position: sticky; top: 60px; z-index: 12; margin-inline: calc(50% - 50vw); padding: 10px calc(50vw - 50%); background: var(--bg); border-bottom: 1px solid var(--line-soft); }
+.indice-pagina ul { position: relative; list-style: none; margin: 0; padding: 0; display: flex; gap: var(--space-1); overflow-x: auto; scrollbar-width: none; }
+.indice-pagina ul::-webkit-scrollbar { display: none; }
+.indice-pagina li { flex: none; }
+.indice-pagina a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 999px; color: var(--text-2); font-weight: 600; font-size: 15px; text-decoration: none; transition: background 0.2s var(--ease), color 0.2s var(--ease); }
+.indice-pagina a:hover { background: var(--surface); color: var(--text); }
+.indice-pagina a:focus-visible { outline-offset: -3px; border-radius: 999px; }
+.indice-pagina a[aria-current] { background: var(--brand); color: var(--on-brand); }
+.indice-pagina ~ .section { scroll-margin-top: 94px; }
+/* Sul telefono l'indice scorre di lato, fino al bordo dello schermo. */
+@media (max-width: 620px) { .indice-pagina { padding-inline: 0; } .indice-pagina ul { padding-inline: var(--space-3); } }
 main:focus { outline: none; }
 .torna-su { position: fixed; right: var(--space-4); bottom: calc(var(--space-4) + env(safe-area-inset-bottom)); z-index: 15; font: inherit; font-weight: 700; font-size: 15px; min-height: 48px; padding: 0 18px; border-radius: 999px; border: 0; background: var(--brand); color: var(--on-brand); box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.6); cursor: pointer; display: inline-flex; align-items: center; gap: 6px; opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity 0.2s var(--ease), transform 0.2s var(--ease), visibility 0.2s; }
 .torna-su.visibile { opacity: 1; visibility: visible; transform: none; }
@@ -529,9 +530,9 @@ main:focus { outline: none; }
 @media (max-width: 760px) {
   th, td { padding: 9px 10px; }
   /* Nelle tabelle a più colonne la prima (la voce) resta ferma mentre si scorrono gli anni. */
-  .table-wrap > table:not(.tc-tabella):not(.specchietto) :is(th, td):first-child { position: sticky; left: 0; z-index: 1; background: var(--raised); box-shadow: inset -1px 0 0 var(--line-soft); min-width: 120px; max-width: 46vw; }
-  .table-wrap > table:not(.tc-tabella):not(.specchietto) th:first-child { background: var(--surface); }
-  .table-wrap > table:not(.tc-tabella):not(.specchietto) tr.me td:first-child { background: var(--accent-tenue); }
+  .table-wrap > table:not(.tc-tabella):not(.specchietto):not(.schede) :is(th, td):first-child { position: sticky; left: 0; z-index: 1; background: var(--raised); box-shadow: inset -1px 0 0 var(--line-soft); min-width: 120px; max-width: 46vw; }
+  .table-wrap > table:not(.tc-tabella):not(.specchietto):not(.schede) th:first-child { background: var(--surface); }
+  .table-wrap > table:not(.tc-tabella):not(.specchietto):not(.schede) tr.me td:first-child { background: var(--accent-tenue); }
 }
 
 /* Tabelle con ricerca: sul telefono ogni riga è una scheda e i filtri stanno dietro un pulsante. */
@@ -582,8 +583,8 @@ main:focus { outline: none; }
 .ricerca-elenchi a { display: inline-flex; min-height: 36px; align-items: center; }
 
 /* Pulsante della ricerca nella testata. */
-.cerca-link { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; min-width: 44px; padding: 0 12px; border-radius: 999px; color: var(--on-brand); text-decoration: none; font-weight: 600; font-size: 15px; }
-.cerca-link:hover, .cerca-link[aria-current="page"] { color: var(--on-brand); background: rgba(255, 255, 255, 0.12); }
+.cerca-link { font: inherit; background: none; border: 0; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; min-width: 44px; padding: 0 12px; border-radius: 999px; color: var(--on-brand); text-decoration: none; font-weight: 600; font-size: 15px; }
+.cerca-link:hover { color: var(--on-brand); background: rgba(255, 255, 255, 0.12); }
 .cerca-link svg { width: 20px; height: 20px; flex: none; }
 @media (max-width: 1100px) { .cerca-testo { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } .cerca-link { padding: 0; } }
 
@@ -675,5 +676,46 @@ textarea.fb-input { resize: vertical; min-height: 160px; line-height: 1.5; }
 .cerca-comune .suggerimenti a:hover, .cerca-comune .suggerimenti a:focus-visible { background: var(--surface); color: var(--text); outline-color: var(--focus); }
 .cerca-comune .suggerimenti small { color: var(--muted); }
 .hero:has(.cerca-comune) { z-index: 5; }
+/* Ricerca aperta dalla testata: in alto, così la tastiera del telefono non copre i risultati. */
+.cerca-riquadro { width: min(600px, calc(100vw - 24px)); max-width: none; margin: 72px auto auto; padding: 0; border: 0; border-radius: var(--radius-lg); background: var(--raised); color: var(--text); box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.6); }
+.cerca-riquadro::backdrop { background: rgba(0, 0, 0, 0.55); }
+.cerca-dentro { position: relative; padding: var(--space-5); }
+.cerca-riquadro .cerca-comune { margin: 0; max-width: none; }
+.cerca-riquadro .cerca-comune label { min-height: 44px; display: flex; align-items: center; font-size: 18px; }
+.cerca-riquadro .cerca-comune .suggerimenti { position: static; margin-top: var(--space-3); padding: 0; border: 0; box-shadow: none; }
+.cerca-riquadro :focus-visible { outline-color: var(--focus); }
+.cerca-chiudi { position: absolute; right: var(--space-5); top: var(--space-5); z-index: 1; font: inherit; font-weight: 700; font-size: 15px; min-height: 44px; padding: 0 14px; border: 0; border-radius: 999px; background: var(--surface); color: var(--text); cursor: pointer; }
+.cerca-dentro > [role="status"] { min-height: 44px; padding-right: 96px; display: flex; align-items: center; }
 .legenda-tacca { display: inline-block; width: 2px; height: 14px; background: var(--reference); vertical-align: -2px; margin: 0 4px; }
 .table-wrap td a { font-weight: 600; }
+
+/* ---------------------------------------------------------------- tabelle strette e a schede */
+.solo-stretto { display: none; }
+@media (max-width: 760px) {
+  .solo-largo { display: none; }
+  .solo-stretto { display: inline; }
+  /* Tabelle di soli numeri: titoli e spazi più stretti, così tutte le colonne stanno nello schermo. */
+  .fitta :is(th, td) { padding: 9px 5px; font-size: 14px; }
+  .fitta th { font-size: 13px; letter-spacing: 0; text-transform: none; }
+  .fitta :is(th, td), .fitta :is(td, th).n { white-space: normal; vertical-align: top; }
+  .table-wrap.fitta > table:not(.tc-tabella):not(.specchietto):not(.schede) :is(th, td):first-child { min-width: 84px; max-width: 34vw; padding-left: 12px; overflow-wrap: break-word; }
+  .fitta :is(th, td):last-child { padding-right: 12px; }
+}
+@media (max-width: 640px) {
+  /* Tabelle con testi lunghi: ogni riga è una scheda, con il nome della colonna accanto al valore. */
+  .schede thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .schede, .schede tbody, .schede caption { display: block; width: 100%; }
+  .schede tr { display: grid; gap: 6px; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+  .schede tbody tr:last-child { border-bottom: 0; }
+  .schede td, .schede td.n { display: grid; grid-template-columns: 112px 1fr; gap: var(--space-3); padding: 0; border: 0; text-align: left; white-space: normal; overflow-wrap: anywhere; }
+  .schede td:first-child { display: block; font-weight: 600; }
+  .schede td.n { font-weight: 700; }
+  .schede td[data-label]::before { content: attr(data-label); font-size: 14px; font-weight: 400; color: var(--muted); }
+  .schede tbody tr:hover td { background: none; }
+
+  /* Elenco dei Comuni: i valori su due colonne, per far stare più Comuni in una schermata. */
+  .tc-tabella tr { grid-template-columns: 1fr 1fr; gap: 10px var(--space-3); }
+  .tc-tabella td.tc-principale { grid-column: 1 / -1; margin: 0; }
+  .tc-tabella td, .tc-tabella tr.me td, .tc-tabella tbody tr:hover td { grid-template-columns: 1fr; gap: 0; align-content: start; }
+  .tc-tabella td::before { font-size: 13.5px; font-weight: 400; text-transform: none; letter-spacing: 0; line-height: 1.3; }
+}
