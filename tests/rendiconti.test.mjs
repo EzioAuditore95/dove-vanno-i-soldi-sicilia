@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { anniGuardati, disavanzoPerAbitante, medianaRendiconti, quotaRiscossa, settoriDi, ultimoRendiconto, variazioneDisavanzo } from "../src/lib/rendiconti.ts";
+import { anniGuardati, centoMonete, disavanzoPerAbitante, medianaRendiconti, moneteDi, quotaRiscossa, settoriDi, ultimoRendiconto, variazioneDisavanzo } from "../src/lib/rendiconti.ts";
 
 const leggi = (f) => JSON.parse(readFileSync(new URL(`../src/data/${f}.json`, import.meta.url)));
 const { comuni } = leggi("comuni");
@@ -56,4 +56,22 @@ test("la variazione del disavanzo vuole il primo anno e uno più recente", () =>
   assert.deepEqual(variazioneDisavanzo(c, con({ 2023: { disponibile: 50 }, 2024: { disponibile: -3_000 } })), { daAnno: 2023, aAnno: 2024, prima: 0, dopo: 300 });
   assert.equal(variazioneDisavanzo(c, con({ 2023: { disponibile: -50 } })), null);
   assert.equal(variazioneDisavanzo(c, con({ 2025: { disponibile: -50 } })), null);
+});
+
+test("le monete sono sempre cento, nel Comune e nei simili", () => {
+  assert.deepEqual(centoMonete([1, 1, 1]), [34, 33, 33]);
+  assert.deepEqual(centoMonete([0, 5]), [0, 100]);
+  for (const c of comuni) {
+    const u = ultimoRendiconto(c, r);
+    if (!u) continue;
+    const m = moneteDi(c, comuni.slice(0, 40), r, u.anno);
+    if (!m) { assert.ok(!u.dati.settori || Object.values(u.dati.settori).every(([x]) => x <= 0), c.nome); continue; }
+    for (const k of ["monete", "simili"]) assert.equal(m.voci.reduce((t, v) => t + v[k], 0), 100, `${c.nome} ${k}`);
+    assert.ok(m.voci.every((v) => v.monete >= 0 && v.simili >= 0), c.nome);
+  }
+});
+
+test("senza rendiconto non ci sono monete", () => {
+  const c = { istat: "1", abitanti: 1 };
+  assert.equal(moneteDi(c, [c], { anni: [2025], missioni: {}, comuni: { 1: {} } }, 2025), null);
 });

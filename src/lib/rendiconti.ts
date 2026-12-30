@@ -1,6 +1,6 @@
 // I rendiconti dei Comuni (OpenBDAP): che cosa si legge e quale anno vale per ognuno.
 // Funzioni pure, usate dalle regole degli insights, dalle pagine e dai test.
-import { mediana, presenti } from "./calcoli.ts";
+import { mediana, presenti, somma } from "./calcoli.ts";
 import type { Comune, DatiRendiconti, Rendiconto, VoceRiscossa } from "./tipi.ts";
 
 /** Si guardano gli ultimi due anni pubblicati: chi non ha trasmesso l'ultimo si legge su quello prima. */
@@ -59,6 +59,44 @@ export function settoriDi(c: Comune, simili: Comune[], r: DatiRendiconti, anno: 
       medianaSimili: medianaRendiconti(simili, r, anno, (x, s) => (x.settori ? (x.settori[codice]?.[0] ?? 0) / s.abitanti : null)),
     }))
     .sort((a, b) => b.corrente - a.corrente);
+}
+
+/** I gruppi delle «100 monete»: gli stessi per tutti i Comuni, così le schede si confrontano. */
+const GRUPPI_MONETE: [nome: string, missioni: string[]][] = [
+  ["Uffici e funzionamento del Comune", ["01"]], ["Rifiuti, acqua e ambiente", ["09"]], ["Servizi sociali, asili nido e cimiteri", ["12"]], ["Strade e trasporti", ["10"]],
+  ["Scuole e diritto allo studio", ["04"]], ["Polizia locale e sicurezza", ["03"]], ["Cultura, sport e turismo", ["05", "06", "07"]],
+];
+const ALTRO_MONETE = "Tutto il resto";
+
+/** Divide 100 monete intere secondo le quote: prima le parti intere, poi le monete rimaste a chi ha il resto più grande. */
+export function centoMonete(quote: readonly number[]): number[] {
+  const totale = somma(quote);
+  const esatte = quote.map((q) => (100 * q) / totale);
+  const monete = esatte.map(Math.floor);
+  const resti = esatte.map((e, i) => ({ i, resto: e - monete[i] })).sort((a, b) => b.resto - a.resto || a.i - b.i);
+  for (const { i } of resti.slice(0, 100 - somma(monete))) monete[i]++;
+  return monete;
+}
+
+const quoteMonete = (x: Rendiconto | undefined): number[] | null => {
+  if (!x?.settori) return null;
+  const totale = somma(Object.values(x.settori).map(([corrente]) => corrente));
+  if (totale <= 0) return null;
+  const gruppi = GRUPPI_MONETE.map(([, missioni]) => somma(missioni.map((m) => x.settori![m]?.[0] ?? 0)) / totale);
+  return [...gruppi, Math.max(0, 1 - somma(gruppi))];
+};
+
+export type Monete = { nome: string; monete: number; simili: number };
+/** Ogni 100 euro di spesa corrente, quanti vanno a ogni gruppo di settori: nel Comune e nella media dei simili (ognuno pesa uguale, stesso anno). */
+export function moneteDi(c: Comune, simili: Comune[], r: DatiRendiconti, anno: number): { voci: Monete[]; simili: number } | null {
+  const mie = quoteMonete(r.comuni[c.istat]?.[anno]);
+  if (!mie) return null;
+  const altre = simili.filter((s) => s !== c).flatMap((s) => { const q = quoteMonete(r.comuni[s.istat]?.[anno]); return q ? [q] : []; });
+  if (altre.length === 0) return null;
+  const monete = centoMonete(mie);
+  const medie = centoMonete(mie.map((_, i) => somma(altre.map((q) => q[i])) / altre.length));
+  const voci = monete.map((m, i) => ({ nome: GRUPPI_MONETE[i]?.[0] ?? ALTRO_MONETE, monete: m, simili: medie[i] }));
+  return { voci: [...voci.slice(0, -1).sort((a, b) => b.monete - a.monete || b.simili - a.simili), voci.at(-1)!], simili: altre.length };
 }
 
 /** Gli otto parametri di legge (decreto del Ministero dell'Interno del 4 agosto 2023), detti in parole semplici. */

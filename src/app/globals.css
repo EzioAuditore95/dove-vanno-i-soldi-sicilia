@@ -626,6 +626,69 @@ textarea.fb-input { resize: vertical; min-height: 160px; line-height: 1.5; }
 .flusso-centro { fill: var(--text); }
 @media (max-width: 860px) { .flusso-pannello { display: none; } }
 
+/* Racconto in home: il disegno resta fermo mentre il testo scorre. I colori delle bolle dicono la
+   procedura del Comune e restano gli stessi in tutti i passi. */
+:root { --b0: #5f8fd0; --b1: #c48600; --b2: #7a3300; }
+@media (prefers-color-scheme: dark) { :root { --b0: #4f7fc0; --b1: #c98500; --b2: #ffe9a8; } }
+.racconto { display: grid; position: relative; }
+.racconto-palco { position: sticky; top: 60px; z-index: 3; height: 58svh; min-height: 320px; margin-inline: calc(-1 * var(--space-4)); padding: var(--space-2) var(--space-4); background: var(--bg); border-bottom: 1px solid var(--line); display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto; gap: 4px; }
+.racconto-comandi { display: flex; align-items: center; gap: var(--space-3); font-size: 14px; font-weight: 700; }
+.racconto-comandi label { flex: none; }
+.racconto-comandi .input { min-width: 0; min-height: 44px; padding: 6px 10px; font-size: 16px; }
+.racconto-disegno { position: relative; min-height: 0; }
+.racconto-disegno svg { display: block; width: 100%; height: 100%; overflow: visible; cursor: pointer; }
+.racconto-disegno text { fill: var(--text); font-size: 32px; paint-order: stroke; stroke: var(--bg); stroke-width: 7px; stroke-linejoin: round; pointer-events: none; }
+.racconto-disegno .forte { font-weight: 700; }
+.bolla { stroke: var(--bg); stroke-width: 1; transition: transform 0.9s var(--ease), fill 0.5s var(--ease); }
+.s0 { fill: var(--b0); background: var(--b0); }
+.s1 { fill: var(--b1); background: var(--b1); }
+.s2 { fill: var(--b2); background: var(--b2); }
+.bolla-scelta { fill: none; stroke: var(--scelto); stroke-width: 7; pointer-events: none; transition: transform 0.9s var(--ease); }
+.bolle-contorni { fill: none; stroke: var(--line); transition: opacity 0.5s var(--ease); }
+.bolle-contorni > * { stroke-width: 2.5; }
+.bolle-contorni.via { opacity: 0; }
+.bolle-asse line { stroke: var(--muted); stroke-width: 2; }
+.bolle-asse .mezzo { stroke: var(--reference); stroke-dasharray: 8 7; }
+.bolle-asse, .bolle-scritte { animation: compare 0.5s 0.5s var(--ease) backwards; }
+@keyframes compare { from { opacity: 0; } }
+.racconto-legenda { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 14px; font-size: 13px; color: var(--text-2); }
+.racconto-legenda li { display: flex; align-items: center; gap: 6px; }
+.bolla-campione { width: 12px; height: 12px; border-radius: 50%; }
+.racconto-passi { display: flex; justify-content: center; gap: 2px; }
+.racconto-passi a { min-height: 40px; padding: 0 7px; display: inline-flex; align-items: center; font-size: 13.5px; font-weight: 600; text-decoration: none; color: var(--text-2); border-bottom: 3px solid transparent; }
+.racconto-passi a:hover { color: var(--text); border-color: var(--line); }
+.racconto-passi a[aria-current] { color: var(--text); border-color: var(--data); }
+.racconto-testi { max-width: 62ch; }
+.racconto-testi article { min-height: 62svh; padding: var(--space-6) 0; display: grid; gap: var(--space-3); align-content: start; scroll-margin-top: calc(60px + 58svh); font-size: 17px; }
+.racconto-testi article:last-child { min-height: 40svh; }
+.racconto-testi h3 { font-size: clamp(24px, 6vw, 34px); }
+.racconto-mio { border-left: 4px solid var(--scelto); padding-left: var(--space-3); }
+.racconto-azioni { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-5); }
+@media (min-width: 900px) {
+  .racconto { grid-template-columns: minmax(0, 0.62fr) minmax(0, 1fr); gap: var(--space-8); align-items: start; }
+  .racconto-palco { grid-column: 2; grid-row: 1; top: 72px; height: calc(100svh - 88px); max-height: 760px; margin: 0; padding: var(--space-4); background: var(--raised); border: 1px solid var(--line-soft); border-radius: var(--radius-lg); box-shadow: var(--shadow); }
+  .racconto-disegno text { font-size: 23px; stroke: var(--raised); stroke-width: 6px; }
+  .bolla { stroke: var(--raised); }
+  .bolla-scelta { stroke-width: 5; }
+  .racconto-legenda, .racconto-passi a { font-size: 14.5px; }
+  .racconto-passi a { padding: 0 12px; }
+  .racconto-testi { grid-column: 1; grid-row: 1; }
+  .racconto-testi article { min-height: 85svh; padding: 0; align-content: center; scroll-margin-top: 12svh; font-size: 18px; opacity: 1; }
+  .racconto-testi article:last-child { min-height: 85svh; }
+}
+
+/* 100 monete: piene quelle del Comune, vuote quelle che i Comuni simili spendono in più. */
+.monete { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-4) var(--space-8); grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); }
+.monete li { display: grid; gap: 6px; align-content: start; }
+.monete-fila { display: grid; grid-template-columns: repeat(20, minmax(0, 1fr)); gap: 2px; max-width: 420px; }
+.moneta { aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ffe48a, #f2b705 70%); border: 1.5px solid #8f6400; }
+.moneta.vuota { background: none; border: 1.5px dashed var(--muted); }
+.monete-legenda { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 14px; color: var(--text-2); }
+.monete-legenda span { display: inline-flex; align-items: center; gap: 6px; }
+.monete-legenda .moneta { width: 16px; }
+.monete.cadono .moneta { animation: cade 0.45s var(--ease) backwards; animation-delay: calc(var(--i) * 14ms); }
+@keyframes cade { from { opacity: 0; transform: translateY(-26px); } }
+
 /* Mappa dei Comuni: una sola tinta (blu) dal chiaro allo scuro, per non dare un giudizio con il colore;
    il Comune scelto ha un contorno a parte (rosso, giallo sul fondo scuro). */
 :root { --m1: #b9cbe3; --m2: #8caad0; --m3: #5f86b8; --m4: #345f98; --m5: #143563; }
