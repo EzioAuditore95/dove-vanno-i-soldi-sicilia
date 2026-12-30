@@ -12,14 +12,16 @@ import { LineChart } from "@/components/line-chart";
 import { RichiestaAccesso } from "@/components/richiesta-accesso";
 import { Simulatore } from "@/components/simulatore";
 import { cartolinaDi, chiaviFonti, descriviCartolina } from "@/lib/cartolina";
-import { comuneDaSlug, comuni, comuniMappa, comuniVicini, contesto, dati, flussi, indicatori, inMappa, insightsDelComune, nomeProvincia, pecDi, pnrr, rendiconti, scenariDi, v, type VoceFlusso } from "@/lib/dati";
+import { comuneDaSlug, comuni, comuniMappa, comuniVicini, contesto, dati, flussi, indicatori, inMappa, insightsDelComune, nomeProvincia, pecDi, pnrr, popolazione, rendiconti, scenariDi, v, type VoceFlusso } from "@/lib/dati";
 import { FONTI } from "@/lib/fonti";
 import { articolo, data, euro, euroCompatto, frase, numero, percentuale } from "@/lib/format";
 import { ANNO_CASSA, fascia, nomeFascia, nonClassificati, QUOTA_NON_CLASSIFICATA, REGOLE } from "@/lib/insights";
 import { formatta, medianaRegione } from "@/lib/mappa";
 import { anniGuardati, medianaRendiconti, moneteDi, PARAMETRI, quotaRiscossa, settoriDi, ultimoRendiconto } from "@/lib/rendiconti";
 import { SITE_URL } from "@/lib/regione";
-import type { Rendiconto, VoceRiscossa } from "@/lib/tipi";
+import { giovani, saldoComuni, totale } from "@/lib/popolazione";
+import { serviziDi, soggiornoETurismo } from "@/lib/servizi";
+import type { Flussi, Rendiconto, VoceRiscossa } from "@/lib/tipi";
 
 export const dynamicParams = false;
 export const generateStaticParams = () => comuni.map((c) => ({ slug: c.slug }));
@@ -29,6 +31,8 @@ export async function generateMetadata({ params }: PageProps<"/comuni/[slug]">):
   if (!c) return {};
   return { title: `${c.nome}: dove vanno i soldi`, description: `Quanto spende il Comune di ${c.nome} (${c.provincia}), chi lo paga, appalti, PNRR e che cosa guardare. Dati ufficiali.` };
 }
+
+const conSegno = (n: number) => (n > 0 ? `+${numero(n)}` : numero(n).replace("-", "−"));
 
 const barre = (voci: VoceFlusso[]) =>
   voci.map((x) => ({ id: x.id, label: x.nome, value: x.perAbitante, display: `${euro(x.perAbitante)} a testa`, ref: x.medianaSimili, sub: `${euroCompatto(x.euro)} in tutto`, alt: x.id === "altro" }));
@@ -57,6 +61,8 @@ export default async function ComunePage({ params }: PageProps<"/comuni/[slug]">
     return quota === null ? [] : [{ id, label: nome, value: quota, display: percentuale(quota), ref: medianaRendiconti(simili, rendiconti, rend.anno, (x) => quotaRiscossa(x, id)), sub: `${euroCompatto(incassato)} su ${euroCompatto(accertato)}` }];
   }) : [];
   const settori = rend ? settoriDi(c, simili, rendiconti, rend.anno) : [];
+  const servizi = rend && serviziDi(c, simili, rendiconti, rend.anno);
+  const soggiorno = rend && soggiornoETurismo(rend.dati);
   const monete = rend && moneteDi(c, simili, rendiconti, rend.anno);
   const daChiedere = insights.filter((i) => i.tono === "attenzione").map((i) => ({ regola: i.regola, titolo: i.titolo, fonte: FONTI[REGOLE.find((x) => x.id === i.regola)!.fonte].ente }));
   const pec = pecDi(c);
@@ -70,6 +76,12 @@ export default async function ComunePage({ params }: PageProps<"/comuni/[slug]">
     ["TARI incassata entro l'anno", (x) => { const y = quotaRiscossa(x, "tari"); return y === null ? "dato assente" : percentuale(y); }],
     ["Parametri di legge fuori soglia, su 8", (x) => (x.parametri ? numero(x.parametri.fuori.length) : "dato assente")],
   ];
+  const flussiAnno = popolazione.comuni[c.istat].flussi;
+  const eta = giovani(c, popolazione);
+  const saldo = saldoComuni(c, popolazione).persone;
+  const estero = { arrivi: totale(c, popolazione, "daEstero"), partenze: totale(c, popolazione, "versoEstero") };
+  const [primoAnno, ultimoAnno] = [popolazione.anni[0], popolazione.anni.at(-1)!];
+  const RIGHE_PERSONE: [string, keyof Flussi][] = [["Nati", "nati"], ["Morti", "morti"], ["Arrivati da altri Comuni", "daComuni"], ["Partiti per altri Comuni", "versoComuni"], ["Arrivati dall'estero", "daEstero"], ["Partiti per l'estero", "versoEstero"], ["Residenti a fine anno", "fine"]];
   const anniCassa = dati.anni.correnti;
   const RIGHE_CASSA = [["correnti", "Spese correnti"], ["investimenti", "Investimenti"], ["prestiti", "Rimborso di prestiti"], ["tributi", "Tributi e fondo di solidarietà"], ["trasferimenti", "Trasferimenti correnti"], ["extratributarie", "Tariffe, multe e affitti"], ["incassiCapitale", "Contributi per investimenti e vendite"], ["anticipazioni", "Anticipi della banca tesoriera"]] as const;
   return (
@@ -85,7 +97,7 @@ export default async function ComunePage({ params }: PageProps<"/comuni/[slug]">
         </p>
         <p><a className="btn btn-primary" href="#cartolina">Condividi la cartolina</a></p>
       </section>
-      <IndicePagina voci={[["insights", "Cosa emerge"], ["soldi", "Entrate e uscite"], ["anni", "Anno per anno"], ["conti", "I conti"], ["scenari", "E se…?"], ["confronto", "Confronto"], ["appalti", "Appalti"], ["pnrr", "PNRR"], ["persone", "Persone"], ...(daChiedere.length > 0 ? [["chiedi", "Chiedi"] as [string, string]] : []), ["cartolina", "Condividi"]]} />
+      <IndicePagina voci={[["insights", "Cosa emerge"], ["soldi", "Entrate e uscite"], ["anni", "Anno per anno"], ["conti", "I conti"], ["servizi", "Servizi"], ["scenari", "E se…?"], ["confronto", "Confronto"], ["appalti", "Appalti"], ["pnrr", "PNRR"], ["movimenti", "Chi resta e chi parte"], ["persone", "Persone"], ...(daChiedere.length > 0 ? [["chiedi", "Chiedi"] as [string, string]] : []), ["cartolina", "Condividi"]]} />
 
       <section className="section" id="insights">
         <div className="section-head">
@@ -223,6 +235,39 @@ export default async function ComunePage({ params }: PageProps<"/comuni/[slug]">
         <Fonte di="rendiconti" />
       </section>
 
+      <section className="section" id="servizi">
+        <div className="section-head">
+          <h2>Quanto spende per ogni servizio{servizi && `, ${rend.anno}`}</h2>
+          <p>
+            Dalla mensa agli autobus: euro per abitante di spesa corrente.
+            {servizi && <> La tacca <span className="legenda-tacca" aria-hidden="true" /> segna il valore di mezzo dei Comuni simili.</>}
+          </p>
+        </div>
+        {servizi ? (
+          <>
+            <div className="grid-2">
+              {servizi.ambiti.map((a) => (
+                <div key={a.nome} className="panel">
+                  <h3>{a.nome}</h3>
+                  <BarList label={`${a.nome}: spesa corrente ${rend.anno} per abitante`} items={a.servizi.map((s) => ({ id: s.codice, label: s.nome, value: s.perAbitante, display: `${euro(s.perAbitante, s.perAbitante < 1)} a testa`, ref: s.medianaSimili, sub: `${euroCompatto(s.corrente)}${s.investimenti > 0 ? `, più ${euroCompatto(s.investimenti)} di investimenti` : ""}` }))} />
+                  {a.nome === "Turismo e cultura" && soggiorno && (
+                    <p className="note">L&apos;imposta di soggiorno del {rend.anno} vale {euroCompatto(soggiorno.imposta)}; per il turismo risultano {euroCompatto(soggiorno.turismo)}, investimenti compresi. La legge consente anche altri usi, come beni culturali e servizi locali.</p>
+                  )}
+                </div>
+              ))}
+            </div>
+            {servizi.senzaSpesa.length > 0 && (
+              <p className="callout">
+                <strong>Nessuna spesa registrata per:</strong> {servizi.senzaSpesa.map((s) => s.charAt(0).toLowerCase() + s.slice(1)).join("; ")}. Non vuol dire che il servizio manchi: può pagarlo un altro ente, oppure la spesa è scritta sotto un&apos;altra voce.
+              </p>
+            )}
+          </>
+        ) : (
+          <p className="callout warn">Senza la spesa di un rendiconto recente non si può dire quanto va a ogni servizio.</p>
+        )}
+        <Fonte di="rendiconti" limiti={false} />
+      </section>
+
       <section className="section" id="scenari">
         <div className="section-head">
           <h2>E se…?</h2>
@@ -270,7 +315,7 @@ export default async function ComunePage({ params }: PageProps<"/comuni/[slug]">
             </tbody>
           </table>
         </div>
-        <Fonte di={["siope", "ritardi", "crisi", "rendiconti", "rifiuti"]} limiti={false} />
+        <Fonte di={["siope", "ritardi", "crisi", "rendiconti", "rifiuti", "movimenti"]} limiti={false} />
       </section>
 
       <section className="section" id="appalti">
@@ -339,6 +384,50 @@ export default async function ComunePage({ params }: PageProps<"/comuni/[slug]">
           </table>
         </div>
         <Fonte di="pnrr" />
+      </section>
+
+      <section className="section" id="movimenti">
+        <div className="section-head">
+          <h2>Chi resta e chi parte</h2>
+          <p>Meno residenti vuol dire meno persone a pagare gli stessi servizi. Qui nascite, arrivi e partenze dal {primoAnno} al {ultimoAnno}.</p>
+        </div>
+        <div className="grid-2">
+          <div className="panel">
+            <h3>In tre anni</h3>
+            <dl className="conti">
+              <div><dt>Nati meno morti</dt><dd>{conSegno(totale(c, popolazione, "nati") - totale(c, popolazione, "morti"))}</dd></div>
+              <div><dt>Arrivi meno partenze con altri Comuni</dt><dd>{conSegno(saldo)}</dd></div>
+              <div><dt>Arrivi meno partenze con l&apos;estero</dt><dd>{conSegno(estero.arrivi - estero.partenze)}</dd></div>
+            </dl>
+            <p className="note">Con l&apos;estero: {numero(estero.arrivi)} arrivi e {numero(estero.partenze)} partenze, di italiani e stranieri.</p>
+          </div>
+          <div className="panel">
+            <h3>I giovani</h3>
+            <p>
+              Al 1° gennaio {popolazione.date[1]} i residenti tra 18 e 34 anni erano <strong>{numero(eta.dopo)}</strong>, {articolo("il", percentuale(eta.quota))}{percentuale(eta.quota)} del totale. Tre anni prima erano {numero(eta.prima)}.
+            </p>
+          </div>
+        </div>
+        <div className="table-wrap fitta" tabIndex={0}>
+          <table>
+            <caption>Le persone, anno per anno.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Voce</th>
+                {popolazione.anni.map((a) => <th key={a} scope="col" className="n">{a}</th>)}
+              </tr>
+            </thead>
+            <tbody>
+              {RIGHE_PERSONE.map(([nome, id]) => (
+                <tr key={id}>
+                  <td>{nome}</td>
+                  {popolazione.anni.map((a) => <td key={a} className="n">{numero(flussiAnno[a][id])}</td>)}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <Fonte di="movimenti" />
       </section>
 
       <section className="section" id="persone">

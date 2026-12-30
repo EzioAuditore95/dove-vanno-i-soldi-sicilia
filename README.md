@@ -32,7 +32,7 @@ I dati vengono dal progetto nazionale [DoveVannoINostriSoldi](https://github.com
 npm run dati:aggiorna   # riscarica ed estrae tutto in src/data/
 ```
 
-Due fonti si leggono direttamente: i rendiconti dei Comuni da OpenBDAP (`npm run dati:rendiconti`) e le PEC dei Comuni dall'Indice PA (`npm run dati:recapiti`). Stanno fuori da `dati:aggiorna` perché a volte non rispondono.
+Tre fonti si leggono direttamente: i rendiconti dei Comuni da OpenBDAP (`npm run dati:rendiconti`), le PEC dei Comuni dall'Indice PA (`npm run dati:recapiti`) e nascite, arrivi, partenze ed età da ISTAT (`npm run dati:popolazione`). Stanno fuori da `dati:aggiorna` perché a volte non rispondono.
 
 Il workflow `aggiorna-dati` lo fa ogni lunedì e salva solo se i numeri cambiano.
 
@@ -49,6 +49,12 @@ Dagli insights «da guardare» ogni scheda prepara il testo di una richiesta di 
 ## Cartolina
 
 Ogni scheda ha un'immagine da condividere (`/comuni/[nome]/cartolina.png`) e un'anteprima per i link (`opengraph-image`). I numeri sono i primi quattro disponibili di un elenco fisso, uguale per tutti: `src/lib/cartolina.ts`. Il disegno è in `src/lib/immagine-cartolina.tsx`, con i caratteri in `assets/caratteri/` (licenza OFL). Le immagini si creano alla prima richiesta, non durante la build.
+
+## Servizi e popolazione
+
+La spesa per servizio (mensa, asili, autobus, turismo…) viene dai programmi di bilancio dei rendiconti: l'elenco sta in `PROGRAMMI` di `scripts/estrai-rendiconti.py` e, con i nomi semplici, in `src/lib/servizi.ts`. Un servizio senza spesa si scrive «nessuna spesa registrata», mai «assente».
+
+Arrivi e partenze sono in `src/lib/popolazione.ts`. Le regole usano solo gli scambi con gli altri Comuni: l'estero, nei paesi piccoli, è gonfiato in tutte e due le direzioni.
 
 ## Scenari
 

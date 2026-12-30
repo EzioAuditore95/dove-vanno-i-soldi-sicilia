@@ -19,7 +19,7 @@ export function formatta(v: number | null | undefined, unita: Unita): string {
   if (unita === "euro") return euro(v);
   if (unita === "percento") return percentuale(v);
   if (unita === "giorni") return Math.round(v) === 1 ? "1 giorno" : `${numero(Math.round(v))} giorni`;
-  if (unita === "decimale") return v.toFixed(1).replace(".", ",");
+  if (unita === "decimale") return v.toFixed(1).replace(".", ",").replace("-", "−");
   return numero(Math.round(v));
 }
 

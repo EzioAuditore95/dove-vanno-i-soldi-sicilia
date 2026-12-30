@@ -1,6 +1,7 @@
 // I dati estratti, letti solo dal server. Le pagine prendono tutto da qui.
 import comuniJson from "@/data/comuni.json";
 import confiniJson from "@/data/confini.json";
+import popolazioneJson from "@/data/popolazione.json";
 import pnrrJson from "@/data/pnrr.json";
 import recapitiJson from "@/data/recapiti.json";
 import regioneJson from "@/data/regione.json";
@@ -9,21 +10,24 @@ import { mediana, presenti, somma } from "@/lib/calcoli";
 import { ANNO_CASSA, creaContesti, insightsDi, REGOLE, valore, type Insight } from "@/lib/insights";
 import type { ComuneMappa, Confini, Indicatore } from "@/lib/mappa";
 import { quotaRiscossa } from "@/lib/rendiconti";
+import { giovani, saldoComuni } from "@/lib/popolazione";
 import { baseScenari } from "@/lib/scenari";
-import type { Comune, DatiComuni, DatiPnrr, DatiRegione, DatiRendiconti } from "@/lib/tipi";
+import { servizioPerAbitante } from "@/lib/servizi";
+import type { Comune, DatiComuni, DatiPnrr, DatiPopolazione, DatiRegione, DatiRendiconti } from "@/lib/tipi";
 
 export const dati = comuniJson as unknown as DatiComuni;
 export const comuni: Comune[] = dati.comuni;
 export const pnrr = pnrrJson as unknown as DatiPnrr;
 export const regione = regioneJson as unknown as DatiRegione;
 export const rendiconti = rendicontiJson as unknown as DatiRendiconti;
+export const popolazione = popolazioneJson as unknown as DatiPopolazione;
 /** La PEC del Comune, null se l'Indice PA non ce l'ha. */
 export const pecDi = (c: Comune) => (recapitiJson.pec as Record<string, string | null>)[c.istat] ?? null;
 export const confini = confiniJson as unknown as Confini;
 
 const perSlug = new Map(comuni.map((c) => [c.slug, c]));
 export const comuneDaSlug = (slug: string) => perSlug.get(slug);
-export const contesto = creaContesti(dati, rendiconti);
+export const contesto = creaContesti(dati, rendiconti, popolazione);
 const insights = new Map(comuni.map((c) => [c.istat, insightsDi(c, contesto(c))]));
 export const insightsDelComune = (c: Comune): Insight[] => insights.get(c.istat)!;
 /** Il punto di partenza del simulatore, null senza un rendiconto recente. */
@@ -74,6 +78,9 @@ const DEFINIZIONI: Def[] = [
   { id: "reddito", serie: "reddito", nome: "Reddito medio dichiarato", unita: "euro", ente: "MEF, Dipartimento delle Finanze", spiegazione: "Reddito complessivo diviso per le persone che lo dichiarano." },
   { id: "personale", serie: "personale", per: true, nome: "Dipendenti ogni 1.000 abitanti", unita: "decimale", ente: "Ragioneria Generale dello Stato", spiegazione: "Personale del Comune, contratti flessibili compresi." },
   { id: "vecchiaia", serie: "vecchiaia", nome: "Indice di vecchiaia", unita: "numero", ente: "ISTAT", spiegazione: "Persone di 65 anni e più ogni 100 ragazzi fino a 14 anni." },
+  { id: "mensa", serie: "", annoFisso: ANNO_RENDICONTI, leggi: (c) => servizioPerAbitante(c, rendiconti.comuni[c.istat]?.[ANNO_RENDICONTI], "0406"), nome: "Mensa, scuolabus e aiuti agli alunni, per abitante", unita: "euro", ente: "Ragioneria Generale dello Stato (OpenBDAP)", spiegazione: "Spesa corrente impegnata per i servizi che accompagnano la scuola. Manca chi non ha ancora trasmesso il rendiconto." },
+  { id: "saldo", serie: "", annoFisso: popolazione.anni.at(-1)!, leggi: (c) => saldoComuni(c, popolazione).ogniMille, nome: "Arrivi meno partenze ogni 1.000 residenti, in tre anni", unita: "decimale", ente: "ISTAT", spiegazione: "Persone arrivate da altri Comuni italiani meno quelle partite, negli ultimi tre anni. Sotto zero il Comune perde residenti. L'estero è escluso." },
+  { id: "giovani", serie: "", annoFisso: popolazione.date[1], leggi: (c) => giovani(c, popolazione).quota, nome: "Giovani tra 18 e 34 anni", unita: "percento", ente: "ISTAT", spiegazione: "Parte dei residenti che al 1° gennaio aveva tra 18 e 34 anni." },
 ];
 const valoreIndicatore = (c: Comune, i: Def): number | null =>
   i.leggi ? i.leggi(c) : i.unita === "stato" ? (c.crisi?.some((k) => k[0] === "D") ? 2 : c.crisi ? 1 : 0) : v(c, i.serie, i.annoFisso, i.per);
@@ -121,4 +128,4 @@ export function comuniVicini(c: Comune): Comune[] {
     .sort((a, b) => Number(a.provincia !== c.provincia) - Number(b.provincia !== c.provincia) || Math.abs(a.abitanti - c.abitanti) - Math.abs(b.abitanti - c.abitanti))
     .slice(0, 5);
 }
-export const ultimoAggiornamento = [dati.generato, pnrr.generato, regione.generato, rendiconti.generato].sort().at(-1)!;
+export const ultimoAggiornamento = [dati.generato, pnrr.generato, regione.generato, rendiconti.generato, popolazione.generato].sort().at(-1)!;

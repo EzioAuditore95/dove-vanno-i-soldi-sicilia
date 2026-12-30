@@ -6,7 +6,8 @@ import { creaContesti, descriviRitardo, fascia, insightsDi, REGOLE, valore } fro
 
 const dati = JSON.parse(readFileSync(new URL("../src/data/comuni.json", import.meta.url)));
 const rendiconti = JSON.parse(readFileSync(new URL("../src/data/rendiconti.json", import.meta.url)));
-const contesto = creaContesti(dati, rendiconti);
+const popolazione = JSON.parse(readFileSync(new URL("../src/data/popolazione.json", import.meta.url)));
+const contesto = creaContesti(dati, rendiconti, popolazione);
 const tutti = dati.comuni.map((c) => ({ c, trovati: insightsDi(c, contesto(c)) }));
 const conRegola = (id) => tutti.filter((t) => t.trovati.some((i) => i.regola === id)).map((t) => t.c);
 
@@ -29,7 +30,7 @@ test("nessun testo con valori mancanti; chi è da guardare ha una domanda", () =
 });
 
 test("le regole opposte non scattano insieme", () => {
-  for (const [a, b] of [["ritardo", "puntuale"], ["differenziata-bassa", "differenziata-alta"], ["pnrr-basso", "pnrr-alto"], ["investimenti-bassi", "investimenti-alti"], ["dissesto", "riequilibrio"], ["tari-bassa", "tari-alta"], ["disavanzo-cresce", "disavanzo-cala"], ["rendiconto-assente", "disavanzo"], ["rendiconto-assente", "tari-bassa"], ["rendiconto-assente", "deficitario"]]) {
+  for (const [a, b] of [["ritardo", "puntuale"], ["differenziata-bassa", "differenziata-alta"], ["pnrr-basso", "pnrr-alto"], ["investimenti-bassi", "investimenti-alti"], ["dissesto", "riequilibrio"], ["tari-bassa", "tari-alta"], ["disavanzo-cresce", "disavanzo-cala"], ["partenze", "arrivi"], ["rendiconto-assente", "disavanzo"], ["rendiconto-assente", "tari-bassa"], ["rendiconto-assente", "deficitario"], ["rendiconto-assente", "asili-assenti"], ["rendiconto-assente", "soggiorno"]]) {
     const primi = new Set(conRegola(a));
     assert.deepEqual(conRegola(b).filter((c) => primi.has(c)).map((c) => c.nome), [], `${a} e ${b}`);
   }

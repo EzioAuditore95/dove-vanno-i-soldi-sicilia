@@ -37,6 +37,10 @@ jobs:
         continue-on-error: true
         timeout-minutes: 5
         run: npm run dati:recapiti
+      - name: Nascite, arrivi e partenze
+        continue-on-error: true
+        timeout-minutes: 10
+        run: npm run dati:popolazione
       - id: dati
         # -N: anche un file nuovo conta come cambiamento.
         run: git add -N src/data && echo "cambiati=$(node scripts/dati-cambiati.mjs)" >> "$GITHUB_OUTPUT"

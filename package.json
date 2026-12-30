@@ -16,6 +16,7 @@
     "dati:pnrr": "python3 -I scripts/estrai-pnrr.py",
     "dati:rendiconti": "python3 -I scripts/estrai-rendiconti.py",
     "dati:recapiti": "python3 -I scripts/estrai-recapiti.py",
+    "dati:popolazione": "python3 -I scripts/estrai-popolazione.py",
     "dati:aggiorna": "npm run dati:comuni && npm run dati:scarica && npm run dati:regione && npm run dati:pnrr"
   },
   "dependencies": {

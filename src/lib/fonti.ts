@@ -27,6 +27,7 @@ export const FONTI = {
       "Manca chi non ha trasmesso il rendiconto, spesso chi è in dissesto. I confronti si fanno solo tra chi c'è, nello stesso anno.",
       "La quota incassata conta i soldi arrivati entro il 31 dicembre: una parte del resto arriva dopo. Chi registra solo quello che incassa risulta vicino al 100%.",
       "La spesa per settore è quella impegnata, cioè decisa e vincolata nell'anno: non coincide con i pagamenti di cassa SIOPE.",
+      "La spesa di un servizio è quella scritta nel suo programma di bilancio. Se manca, il servizio può essere pagato da un'unione di Comuni, dal distretto o da un altro ente, oppure registrato sotto un'altra voce.",
       "Il disavanzo può comprendere le anticipazioni di liquidità ricevute dallo Stato per pagare i vecchi debiti, che si restituiscono in molti anni.",
     ],
   },
@@ -77,6 +78,14 @@ export const FONTI = {
   recapiti: {
     nome: "PEC dei Comuni", ente: "AgID, Indice dei domicili digitali della Pubblica Amministrazione (IndicePA)", url: "https://indicepa.gov.it/ipa-dati/dataset/enti", licenza: "CC BY 4.0", periodo: "elenco aggiornato ogni giorno, letto ogni lunedì",
     limiti: ["Se il Comune ha più indirizzi si usa quello del protocollo, altrimenti il primo dell'elenco. Lo comunica il Comune stesso."],
+  },
+  movimenti: {
+    nome: "Nascite, arrivi e partenze", ente: "ISTAT, bilancio demografico e popolazione per età", url: "https://demo.istat.it/", licenza: "uso con citazione della fonte", periodo: "anni 2023, 2024 e 2025; età al 1° gennaio 2023 e 2026",
+    limiti: [
+      "Contano i cambi di residenza registrati: chi parte senza spostare la residenza non compare.",
+      "Arrivi e partenze con l'estero comprendono cittadini italiani e stranieri. In alcuni paesi piccoli sono molto alti in tutte e due le direzioni: vanno letti insieme.",
+      "Gli ultimi dati possono essere rivisti da ISTAT dopo il censimento.",
+    ],
   },
   popolazione: {
     nome: "Popolazione ed età", ente: "ISTAT", url: "https://www.istat.it/", licenza: "uso con citazione della fonte", periodo: "31 dicembre, fino al 2024",

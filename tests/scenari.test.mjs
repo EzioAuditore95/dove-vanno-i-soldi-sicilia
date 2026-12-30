@@ -8,7 +8,7 @@ import { anniPerChiudere, baseScenari, COME_OGGI, effetti, percorso, quantile, Q
 const leggi = (f) => JSON.parse(readFileSync(new URL(`../src/data/${f}.json`, import.meta.url)));
 const dati = leggi("comuni");
 const r = leggi("rendiconti");
-const contesto = creaContesti(dati, r);
+const contesto = creaContesti(dati, r, leggi("popolazione"));
 const basi = dati.comuni.flatMap((c) => { const b = baseScenari(c, contesto(c).simili, r); return b ? [{ c, b }] : []; });
 
 test("degli incassi in più conta solo la parte che altrimenti non arriverebbe", () => {

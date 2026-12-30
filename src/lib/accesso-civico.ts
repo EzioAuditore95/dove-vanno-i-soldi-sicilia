@@ -22,6 +22,8 @@ export const DOCUMENTI: Record<string, readonly string[]> = {
   personale: ["la dotazione organica e il piano dei fabbisogni di personale in vigore", "il numero di cessazioni e di assunzioni degli ultimi tre anni, per area"],
   "immobili-vuoti": ["l'elenco degli immobili comunali non utilizzati, con superficie, stato e destinazione prevista", "il piano delle alienazioni e valorizzazioni immobiliari in vigore"],
   "pnrr-basso": ["l'elenco delle domande di finanziamento PNRR presentate dal Comune, con l'esito di ognuna"],
+  "asili-assenti": ["il numero di posti di asilo nido e di servizi per la prima infanzia nel territorio comunale, con gestore e costo per il Comune", "gli atti con cui il Comune o il distretto socio-sanitario programma questi servizi"],
+  soggiorno: ["l'elenco degli interventi finanziati con l'imposta di soggiorno negli ultimi due anni, con gli importi", "il regolamento comunale dell'imposta di soggiorno in vigore"],
 };
 
 export type VoceRichiesta = { regola: string; titolo: string; fonte: string };
