@@ -1,11 +1,10 @@
 // I rendiconti OpenBDAP: coerenza dei dati e funzioni che li leggono.
 import assert from "node:assert/strict";
-import { existsSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { anniGuardati, disavanzoPerAbitante, medianaRendiconti, quotaRiscossa, settoriDi, ultimoRendiconto } from "../src/lib/rendiconti.ts";
 
-const url = (f) => new URL(`../src/data/${f}.json`, import.meta.url);
-const leggi = (f) => JSON.parse(readFileSync(url(f)));
+const leggi = (f) => JSON.parse(readFileSync(new URL(`../src/data/${f}.json`, import.meta.url)));
 const { comuni } = leggi("comuni");
 const r = leggi("rendiconti");
 const tutti = Object.entries(r.comuni).flatMap(([istat, anni]) => Object.entries(anni).map(([anno, x]) => ({ istat, anno, x })));
@@ -49,14 +48,4 @@ test("quote, disavanzi e settori su un caso inventato", () => {
   assert.equal(disavanzoPerAbitante(c, { ...x, disponibile: 10 }), 0);
   assert.deepEqual(settoriDi(c, [c, s], finto, 2025), [{ codice: "04", nome: "Scuole e diritto allo studio", corrente: 1_000, investimenti: 0, perAbitante: 10, medianaSimili: 5 }]);
   assert.equal(medianaRendiconti([c, s, { istat: "3", abitanti: 1 }], finto, 2025, (k) => quotaRiscossa(k, "tari")), 25);
-});
-
-test("entrate della Regione: i gruppi sommano al totale dell'anno", { skip: !existsSync(url("entrate-regione")) }, () => {
-  const e = leggi("entrate-regione");
-  assert.ok(e.anni.some((a) => a.completo));
-  for (const a of e.anni) {
-    const somma = Object.values(a.gruppi).reduce((p, q) => p + q, 0);
-    assert.ok(Math.abs(somma - a.totale) <= 20, `${a.anno}: ${somma} contro ${a.totale}`);
-    assert.ok(a.totale > 1e9, `${a.anno}: totale troppo basso`);
-  }
 });

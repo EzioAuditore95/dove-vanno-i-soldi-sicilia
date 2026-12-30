@@ -59,4 +59,3 @@ export type Rendiconto = {
   settori: Record<string, readonly [number, number]> | null;
 };
 export type DatiRendiconti = { anni: number[]; missioni: Record<string, string>; comuni: Record<string, Record<string, Rendiconto>>; generato: string };
-export type DatiEntrateRegione = { gruppi: { id: string; nome: string }[]; anni: Omit<AnnoRegione, "contoSanita">[]; generato: string };

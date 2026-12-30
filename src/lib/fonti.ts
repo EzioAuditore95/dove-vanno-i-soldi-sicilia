@@ -17,14 +17,7 @@ export const FONTI = {
     limiti: [
       "I soldi passano da un ente all'altro: i pagamenti della Regione ai Comuni diventano poi spesa dei Comuni. Per questo i totali di enti diversi non si sommano.",
       "Il conto della sanità della Regione è separato: qui si vede quanto ci viene trasferito, non come viene speso.",
-    ],
-  },
-  entrateRegione: {
-    nome: "Incassi della Regione", ente: "SIOPE, Banca d'Italia e Ragioneria Generale dello Stato", url: "https://www.siope.it/Siope/", licenza: "IODL 2.0 / CC BY",
-    periodo: "2024 e 2025 interi; 2026 non ancora chiuso",
-    limiti: [
-      "Sono soldi entrati nell'anno, anche se riferiti ad anni precedenti. Partite di giro, anticipi di cassa e somme da regolarizzare restano fuori.",
-      "La differenza tra incassi e pagamenti di un anno non è un avanzo né un disavanzo: quelli li stabilisce il rendiconto della Regione.",
+      "Mancano gli incassi della Regione: non sono ancora in questa prima versione.",
     ],
   },
   rendiconti: {

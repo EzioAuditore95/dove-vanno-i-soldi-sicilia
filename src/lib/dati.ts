@@ -3,19 +3,17 @@ import comuniJson from "@/data/comuni.json";
 import confiniJson from "@/data/confini.json";
 import pnrrJson from "@/data/pnrr.json";
 import regioneJson from "@/data/regione.json";
-import entrateJson from "@/data/entrate-regione.json";
 import rendicontiJson from "@/data/rendiconti.json";
 import { mediana, presenti, somma } from "@/lib/calcoli";
 import { ANNO_CASSA, creaContesti, insightsDi, REGOLE, valore, type Insight } from "@/lib/insights";
 import type { ComuneMappa, Confini, Indicatore } from "@/lib/mappa";
 import { quotaRiscossa } from "@/lib/rendiconti";
-import type { Comune, DatiComuni, DatiEntrateRegione, DatiPnrr, DatiRegione, DatiRendiconti } from "@/lib/tipi";
+import type { Comune, DatiComuni, DatiPnrr, DatiRegione, DatiRendiconti } from "@/lib/tipi";
 
 export const dati = comuniJson as unknown as DatiComuni;
 export const comuni: Comune[] = dati.comuni;
 export const pnrr = pnrrJson as unknown as DatiPnrr;
 export const regione = regioneJson as unknown as DatiRegione;
-export const entrateRegione = entrateJson as unknown as DatiEntrateRegione;
 export const rendiconti = rendicontiJson as unknown as DatiRendiconti;
 export const confini = confiniJson as unknown as Confini;
 
@@ -117,4 +115,4 @@ export function comuniVicini(c: Comune): Comune[] {
     .sort((a, b) => Number(a.provincia !== c.provincia) - Number(b.provincia !== c.provincia) || Math.abs(a.abitanti - c.abitanti) - Math.abs(b.abitanti - c.abitanti))
     .slice(0, 5);
 }
-export const ultimoAggiornamento = [dati.generato, pnrr.generato, regione.generato, entrateRegione.generato, rendiconti.generato].sort().at(-1)!;
+export const ultimoAggiornamento = [dati.generato, pnrr.generato, regione.generato, rendiconti.generato].sort().at(-1)!;
