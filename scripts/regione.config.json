@@ -1,0 +1,6 @@
+{
+  "_nota": "Unico punto in cui si sceglie la Regione: lo leggono gli script e le pagine. codice è quello ISTAT (Sicilia: 19); ipaRegione è il codice dell'ente Regione nell'Indice PA. mappa.riquadri elenca i codici ISTAT delle isole lontane da disegnare in un riquadro.",
+  "sito": { "dominio": null, "repository": "https://github.com/EzioAuditore95/dove-vanno-i-soldi-sicilia" },
+  "regione": { "nome": "Sicilia", "codice": "19", "ente": "Regione Siciliana", "ipa": "r_sicili", "deiAbitanti": "dei siciliani" },
+  "mappa": { "riquadri": ["084020", "081014"] }
+}

@@ -1,0 +1,46 @@
+# Ogni lunedì riscarica i dati dal progetto nazionale e rifà l'estrazione.
+# Salva solo se i numeri sono cambiati e tutti i controlli passano.
+name: Aggiorna dati
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: aggiorna-dati
+  cancel-in-progress: false
+
+jobs:
+  aggiorna:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: npm ci
+      - run: npm run dati:aggiorna
+      - id: dati
+        run: echo "cambiati=$(node scripts/dati-cambiati.mjs)" >> "$GITHUB_OUTPUT"
+      - name: Controlli
+        if: steps.dati.outputs.cambiati == 'si'
+        run: |
+          npm test
+          npm run typecheck
+          npm run build
+      - name: Salva
+        if: steps.dati.outputs.cambiati == 'si'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898233+github-actions[bot]@users.noreply.github.com"
+          git add src/data
+          git commit -m "Aggiornamento dati ufficiali ($(date -u +%Y-%m-%d))"
+          git push

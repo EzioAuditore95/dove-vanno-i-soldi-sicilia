@@ -1,1 +1,56 @@
-# dove-vanno-i-soldi-sicilia
+# Dove vanno i soldi dei siciliani
+
+Sito civico che mostra come spendono la Regione Siciliana e tutti i 391 Comuni dell'isola, con dati ufficiali, fonti e limiti di ogni numero. Per ogni Comune c'è una scheda con entrate, uscite, appalti, PNRR, personale, confronto con i Comuni della stessa dimensione e insights: che cosa guardare e che cosa chiedere.
+
+Non è un sito della Regione né di un Comune. Nasce da [Dove vanno i soldi dei caltagironesi](https://github.com/EzioAuditore95/dove-vanno-i-soldi-caltagirone).
+
+## Avvio
+
+```bash
+npm ci          # Node >= 22.19
+npm run dev     # http://localhost:3000
+```
+
+## Pagine
+
+| Pagina | Contenuto |
+| --- | --- |
+| `/` | Ricerca del Comune, numeri regionali, confronto tra province |
+| `/regione` | Pagamenti della Regione, aziende sanitarie, Città metropolitane, Liberi consorzi |
+| `/comuni` | Elenco con ricerca, filtri e ordinamento |
+| `/comuni/[nome]` | Scheda del Comune |
+| `/mappa` | Mappa per indicatore e confronto tra due Comuni |
+| `/cosa-emerge` | Le regole degli insights, con soglie e Comuni in cui scattano |
+| `/fonti`, `/dati` | Fonti e metodo; CSV da scaricare |
+
+## Dati
+
+I dati vengono dal progetto nazionale [DoveVannoINostriSoldi](https://github.com/Italian-Builders-Org/DoveVannoINostriSoldi), che raccoglie e verifica SIOPE, Corte dei conti, ANAC, Italia Domani, ISPRA, MEF, Ragioneria dello Stato e ISTAT.
+
+```bash
+npm run dati:aggiorna   # riscarica ed estrae tutto in src/data/
+```
+
+Il workflow `aggiorna-dati` lo fa ogni lunedì e salva solo se i numeri cambiano.
+
+Limiti noti: mancano le entrate della Regione e le aziende ospedaliere; il 2026 non è un anno chiuso; il valore degli appalti aggiudicati della fonte ANAC contiene errori evidenti e non è usato.
+
+## Insights
+
+Regole e soglie sono in `src/lib/insights.ts`: fisse, uguali per tutti, confrontate con i Comuni siciliani della stessa fascia di abitanti. Un dato insolito non è un'accusa.
+
+## Controlli
+
+```bash
+npm test && npm run typecheck && npm run lint && npm run build
+npm start                  # in un'altra finestra
+npm run controlla:sito     # link, console, accessibilità, telefono (TUTTE=1 per tutte le schede)
+```
+
+## Pubblicazione
+
+Su Vercel basta importare il repository. Il dominio e l'indirizzo pubblico del codice si scrivono in `scripts/regione.config.json`.
+
+## Licenza
+
+Codice: GNU AGPL v3 o successiva. Dati: licenze dei singoli enti, elencate in `/fonti`.
