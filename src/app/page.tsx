@@ -3,7 +3,7 @@ import { BarList } from "@/components/bar-list";
 import { CercaComune } from "@/components/cerca-comune";
 import { Fonte } from "@/components/fonte";
 import { comuni, emerge, regione, riepilogoProvince, riepilogoRegione } from "@/lib/dati";
-import { euro, euroCompatto, numero, percentuale } from "@/lib/format";
+import { articolo, euro, euroCompatto, numero, percentuale } from "@/lib/format";
 import { ANNO_CASSA, descriviRitardo } from "@/lib/insights";
 
 export default function Home() {
@@ -43,7 +43,7 @@ export default function Home() {
             <span className="a">
               {inCrisi} su {r.comuni}
             </span>
-            <span className="s">ci vive il {percentuale((100 * r.abitantiInCrisi) / r.abitanti)} dei siciliani</span>
+            <span className="s">ci vive {articolo("il", percentuale((100 * r.abitantiInCrisi) / r.abitanti))}{percentuale((100 * r.abitantiInCrisi) / r.abitanti)} dei siciliani</span>
             <span className="go">Vedi quali sono</span>
           </Link>
           <Link className="tile" href="/cosa-emerge#differenziata-bassa">
