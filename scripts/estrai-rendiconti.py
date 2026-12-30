@@ -231,7 +231,8 @@ def main():
         print("= rendiconti.json (i file di OpenBDAP non sono cambiati)")
         return
 
-    with ThreadPoolExecutor(8) as gruppo:
+    # Due file alla volta: con più connessioni insieme OpenBDAP smette di rispondere.
+    with ThreadPoolExecutor(2) as gruppo:
         lavori = {(a, k): gruppo.submit(LETTORI[k], a, i) for a in file for k, i in file[a].items()}
         letti = {k: f.result() for k, f in lavori.items()}
     missioni, comuni = {}, {i: {} for i in sorted(noti)}

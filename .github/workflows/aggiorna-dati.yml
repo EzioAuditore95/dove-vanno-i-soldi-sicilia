@@ -28,9 +28,14 @@ jobs:
           python-version: "3.12"
       - run: npm ci
       - run: npm run dati:aggiorna
-      # www.siope.it a volte chiude la connessione: in quel caso restano le entrate già estratte.
+      # Queste due fonti a volte non rispondono: in quel caso restano i dati già estratti.
+      - name: Rendiconti dei Comuni
+        continue-on-error: true
+        timeout-minutes: 25
+        run: npm run dati:rendiconti
       - name: Entrate della Regione
         continue-on-error: true
+        timeout-minutes: 15
         run: npm run dati:entrate
       - id: dati
         # -N: anche un file nuovo conta come cambiamento.

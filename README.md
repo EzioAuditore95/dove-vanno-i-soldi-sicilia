@@ -31,7 +31,7 @@ I dati vengono dal progetto nazionale [DoveVannoINostriSoldi](https://github.com
 npm run dati:aggiorna   # riscarica ed estrae tutto in src/data/
 ```
 
-Due fonti si leggono direttamente: i rendiconti dei Comuni da OpenBDAP (`npm run dati:rendiconti`, compreso in `dati:aggiorna`) e gli incassi della Regione da SIOPE (`npm run dati:entrate`, a parte perché `www.siope.it` da alcune reti chiude la connessione; il workflow di GitHub ci arriva).
+Due fonti si leggono direttamente: i rendiconti dei Comuni da OpenBDAP (`npm run dati:rendiconti`) e gli incassi della Regione da SIOPE (`npm run dati:entrate`). Stanno fuori da `dati:aggiorna` perché a volte non rispondono: `www.siope.it`, per esempio, da alcune reti chiude la connessione, mentre il workflow di GitHub ci arriva.
 
 Il workflow `aggiorna-dati` lo fa ogni lunedì e salva solo se i numeri cambiano.
 
