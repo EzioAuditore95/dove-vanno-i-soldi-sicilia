@@ -29,7 +29,7 @@ test("nessun testo con valori mancanti; chi è da guardare ha una domanda", () =
 });
 
 test("le regole opposte non scattano insieme", () => {
-  for (const [a, b] of [["ritardo", "puntuale"], ["differenziata-bassa", "differenziata-alta"], ["pnrr-basso", "pnrr-alto"], ["investimenti-bassi", "investimenti-alti"], ["dissesto", "riequilibrio"], ["tari-bassa", "tari-alta"], ["rendiconto-assente", "disavanzo"], ["rendiconto-assente", "tari-bassa"], ["rendiconto-assente", "deficitario"]]) {
+  for (const [a, b] of [["ritardo", "puntuale"], ["differenziata-bassa", "differenziata-alta"], ["pnrr-basso", "pnrr-alto"], ["investimenti-bassi", "investimenti-alti"], ["dissesto", "riequilibrio"], ["tari-bassa", "tari-alta"], ["disavanzo-cresce", "disavanzo-cala"], ["rendiconto-assente", "disavanzo"], ["rendiconto-assente", "tari-bassa"], ["rendiconto-assente", "deficitario"]]) {
     const primi = new Set(conRegola(a));
     assert.deepEqual(conRegola(b).filter((c) => primi.has(c)).map((c) => c.nome), [], `${a} e ${b}`);
   }

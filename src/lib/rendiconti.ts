@@ -27,6 +27,17 @@ export function disavanzoPerAbitante(c: Comune, x: Rendiconto): number | null {
   return x.disponibile === null ? null : Math.max(0, -x.disponibile) / c.abitanti;
 }
 
+/** Il disavanzo per abitante nel primo rendiconto pubblicato e nel più recente; null se ne manca uno. */
+export function variazioneDisavanzo(c: Comune, r: DatiRendiconti): { daAnno: number; aAnno: number; prima: number; dopo: number } | null {
+  const daAnno = r.anni[0];
+  const primo = r.comuni[c.istat]?.[daAnno];
+  const ultimo = ultimoRendiconto(c, r);
+  if (!primo || !ultimo || ultimo.anno === daAnno) return null;
+  const prima = disavanzoPerAbitante(c, primo);
+  const dopo = disavanzoPerAbitante(c, ultimo.dati);
+  return prima === null || dopo === null ? null : { daAnno, aAnno: ultimo.anno, prima, dopo };
+}
+
 /** La mediana dei Comuni simili che hanno il dato, tutti nello stesso anno. */
 export function medianaRendiconti(simili: Comune[], r: DatiRendiconti, anno: number, leggi: (x: Rendiconto, c: Comune) => number | null): number {
   return mediana(presenti(simili.map((c) => { const x = r.comuni[c.istat]?.[anno]; return x ? leggi(x, c) : null; })));
