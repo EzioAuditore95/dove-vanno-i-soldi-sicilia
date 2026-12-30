@@ -8,6 +8,17 @@ import { REGIONE } from "@/lib/regione";
 
 export const metadata: Metadata = { title: `Come spende la ${REGIONE.ente}`, description: "I pagamenti della Regione Siciliana voce per voce, e quelli di aziende sanitarie, Città metropolitane e Liberi consorzi." };
 
+/** Importo in milioni. Sul telefono senza unità, scritta sopra la tabella: così le tre colonne stanno nello schermo. */
+function Milioni({ x }: { x: number }) {
+  const testo = euroMln(x);
+  return (
+    <>
+      <span className="solo-largo">{testo}</span>
+      <span className="solo-stretto">{testo.replace(/\smln\s€$/, "")}</span>
+    </>
+  );
+}
+
 export default function RegionePage() {
   const chiusi = regione.anni.filter((a) => a.completo);
   const a = chiusi.at(-1)!;
@@ -41,7 +52,8 @@ export default function RegionePage() {
 
       <section className="section" id="anni">
         <h2>Anno per anno</h2>
-        <div className="table-wrap" tabIndex={0}>
+        <p className="note solo-stretto">Importi in milioni di euro.</p>
+        <div className="table-wrap fitta" tabIndex={0}>
           <table>
             <thead>
               <tr>
@@ -53,16 +65,16 @@ export default function RegionePage() {
               {gruppi.map(([id]) => (
                 <tr key={id}>
                   <td>{nomi.get(id)}</td>
-                  {regione.anni.map((x) => <td key={x.anno} className="n">{euroMln(x.gruppi[id])}</td>)}
+                  {regione.anni.map((x) => <td key={x.anno} className="n"><Milioni x={x.gruppi[id]} /></td>)}
                 </tr>
               ))}
               <tr className="me">
                 <td>Totale</td>
-                {regione.anni.map((x) => <td key={x.anno} className="n">{euroMln(x.totale)}</td>)}
+                {regione.anni.map((x) => <td key={x.anno} className="n"><Milioni x={x.totale} /></td>)}
               </tr>
               <tr>
                 <td>A parte: girati al conto della sanità</td>
-                {regione.anni.map((x) => <td key={x.anno} className="n">{x.contoSanita ? euroMln(x.contoSanita) : "non registrato"}</td>)}
+                {regione.anni.map((x) => <td key={x.anno} className="n">{x.contoSanita ? <Milioni x={x.contoSanita} /> : "non registrato"}</td>)}
               </tr>
             </tbody>
           </table>
@@ -76,7 +88,7 @@ export default function RegionePage() {
           <p>Le venti voci più alte, con il nome usato nella classificazione ufficiale.</p>
         </div>
         <div className="table-wrap" tabIndex={0}>
-          <table>
+          <table className="schede">
             <thead>
               <tr>
                 <th scope="col">Voce ufficiale</th>
@@ -90,8 +102,8 @@ export default function RegionePage() {
                   <td>
                     {x.nome.replace(/ n\.\s?a\.\s?[cf]\.$/, "")} <span className="muted">{x.codice}</span>
                   </td>
-                  <td>{nomi.get(x.gruppo)}</td>
-                  <td className="n">{euroMln(x.euro)}</td>
+                  <td data-label="Destinazione">{nomi.get(x.gruppo)}</td>
+                  <td className="n" data-label="Importo">{euroMln(x.euro)}</td>
                 </tr>
               ))}
             </tbody>
@@ -104,8 +116,9 @@ export default function RegionePage() {
           <h2>Sanità e altri enti del territorio</h2>
           <p>Pagamenti totali di ogni ente. Non si sommano a quelli della Regione: in buona parte sono gli stessi soldi, un passaggio dopo.</p>
         </div>
+        <p className="note solo-stretto">Importi in milioni di euro.</p>
         {tipi.map((t) => (
-          <div key={t} className="table-wrap" tabIndex={0}>
+          <div key={t} className="table-wrap fitta" tabIndex={0}>
             <table>
               <thead>
                 <tr>
@@ -117,7 +130,7 @@ export default function RegionePage() {
                 {regione.enti.filter((e) => e.tipo === t).map((e) => (
                   <tr key={e.nome}>
                     <td>{e.nome}</td>
-                    {anni.map((x) => <td key={x} className="n">{e.anni[x] === undefined ? "dato assente" : euroMln(e.anni[x])}</td>)}
+                    {anni.map((x) => <td key={x} className="n">{e.anni[x] === undefined ? "dato assente" : <Milioni x={e.anni[x]} />}</td>)}
                   </tr>
                 ))}
               </tbody>

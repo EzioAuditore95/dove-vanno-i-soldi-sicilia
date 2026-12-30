@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Barlow, Barlow_Condensed, IBM_Plex_Mono } from "next/font/google";
 import Link from "next/link";
+import { CercaTestata } from "@/components/cerca-testata";
 import { LogoGitHub } from "@/components/logo-github";
 import { Marchio } from "@/components/marchio";
 import { Nav } from "@/components/nav";
@@ -43,6 +44,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               </span>
               <span className="sr-only">: pagina iniziale</span>
             </Link>
+            <CercaTestata />
             <Nav />
           </div>
         </header>
