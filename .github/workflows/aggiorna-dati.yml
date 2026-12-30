@@ -28,8 +28,14 @@ jobs:
           python-version: "3.12"
       - run: npm ci
       - run: npm run dati:aggiorna
+      # OpenBDAP a volte non risponde: in quel caso restano i rendiconti già estratti.
+      - name: Rendiconti dei Comuni
+        continue-on-error: true
+        timeout-minutes: 25
+        run: npm run dati:rendiconti
       - id: dati
-        run: echo "cambiati=$(node scripts/dati-cambiati.mjs)" >> "$GITHUB_OUTPUT"
+        # -N: anche un file nuovo conta come cambiamento.
+        run: git add -N src/data && echo "cambiati=$(node scripts/dati-cambiati.mjs)" >> "$GITHUB_OUTPUT"
       - name: Controlli
         if: steps.dati.outputs.cambiati == 'si'
         run: |

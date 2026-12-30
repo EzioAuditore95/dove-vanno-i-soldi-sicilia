@@ -1,0 +1,51 @@
+// I rendiconti OpenBDAP: coerenza dei dati e funzioni che li leggono.
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { test } from "node:test";
+import { anniGuardati, disavanzoPerAbitante, medianaRendiconti, quotaRiscossa, settoriDi, ultimoRendiconto } from "../src/lib/rendiconti.ts";
+
+const leggi = (f) => JSON.parse(readFileSync(new URL(`../src/data/${f}.json`, import.meta.url)));
+const { comuni } = leggi("comuni");
+const r = leggi("rendiconti");
+const tutti = Object.entries(r.comuni).flatMap(([istat, anni]) => Object.entries(anni).map(([anno, x]) => ({ istat, anno, x })));
+
+test("tre anni e tutti i Comuni, anche quelli senza rendiconto", () => {
+  assert.equal(r.anni.length, 3);
+  assert.deepEqual(Object.keys(r.comuni).sort(), comuni.map((c) => c.istat).sort());
+  for (const a of r.anni) assert.ok(tutti.filter((t) => t.anno === String(a)).length > 200, `${a}: troppi rendiconti assenti`);
+});
+
+test("deficitario vuol dire almeno 4 parametri su 8 fuori soglia", () => {
+  for (const { istat, anno, x } of tutti) if (x.parametri) assert.equal(x.parametri.deficitario, x.parametri.fuori.length >= 4, `${istat} ${anno}`);
+});
+
+test("nell'anno non si incassa più dell'accertato, e senza accertato la voce manca", () => {
+  for (const { istat, anno, x } of tutti) {
+    for (const [voce, [accertato, incassato]] of Object.entries(x.riscossione)) {
+      assert.ok(accertato >= 0 && incassato <= accertato + 1, `${istat} ${anno} ${voce}`);
+    }
+  }
+});
+
+test("vale il rendiconto più recente; chi non ne ha resta senza", () => {
+  const [penultimo, ultimo] = anniGuardati(r);
+  for (const c of comuni) {
+    const u = ultimoRendiconto(c, r);
+    const attesi = r.comuni[c.istat];
+    assert.equal(u?.anno ?? null, attesi[ultimo] ? ultimo : attesi[penultimo] ? penultimo : null, c.nome);
+  }
+});
+
+test("quote, disavanzi e settori su un caso inventato", () => {
+  const c = { istat: "1", abitanti: 100 };
+  const s = { istat: "2", abitanti: 200 };
+  const x = { disponibile: -5_000, riscossione: { tari: [200, 50, 10] }, settori: { "04": [1_000, 0] } };
+  const finto = { anni: [2024, 2025], missioni: { "04": "Istruzione" }, comuni: { 1: { 2025: x }, 2: { 2025: { ...x, settori: {} } }, 3: {} } };
+  assert.equal(quotaRiscossa(x, "tari"), 25);
+  assert.equal(quotaRiscossa(x, "imu"), null);
+  assert.equal(disavanzoPerAbitante(c, x), 50);
+  assert.equal(disavanzoPerAbitante(c, { ...x, disponibile: null }), null);
+  assert.equal(disavanzoPerAbitante(c, { ...x, disponibile: 10 }), 0);
+  assert.deepEqual(settoriDi(c, [c, s], finto, 2025), [{ codice: "04", nome: "Scuole e diritto allo studio", corrente: 1_000, investimenti: 0, perAbitante: 10, medianaSimili: 5 }]);
+  assert.equal(medianaRendiconti([c, s, { istat: "3", abitanti: 1 }], finto, 2025, (k) => quotaRiscossa(k, "tari")), 25);
+});

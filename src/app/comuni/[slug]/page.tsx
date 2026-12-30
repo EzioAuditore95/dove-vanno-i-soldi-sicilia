@@ -6,10 +6,12 @@ import { Fonte } from "@/components/fonte";
 import { IndicePagina } from "@/components/indice-pagina";
 import { ElencoInsights } from "@/components/insights";
 import { LineChart } from "@/components/line-chart";
-import { comuneDaSlug, comuni, comuniMappa, comuniVicini, contesto, dati, flussi, indicatori, inMappa, insightsDelComune, nomeProvincia, pnrr, v, type VoceFlusso } from "@/lib/dati";
+import { comuneDaSlug, comuni, comuniMappa, comuniVicini, contesto, dati, flussi, indicatori, inMappa, insightsDelComune, nomeProvincia, pnrr, rendiconti, v, type VoceFlusso } from "@/lib/dati";
 import { articolo, data, euro, euroCompatto, frase, numero, percentuale } from "@/lib/format";
 import { ANNO_CASSA, fascia, nomeFascia, nonClassificati, QUOTA_NON_CLASSIFICATA } from "@/lib/insights";
 import { formatta, medianaRegione } from "@/lib/mappa";
+import { anniGuardati, medianaRendiconti, PARAMETRI, quotaRiscossa, settoriDi, ultimoRendiconto } from "@/lib/rendiconti";
+import type { VoceRiscossa } from "@/lib/tipi";
 
 export const dynamicParams = false;
 export const generateStaticParams = () => comuni.map((c) => ({ slug: c.slug }));
@@ -39,6 +41,14 @@ export default async function ComunePage({ params }: PageProps<"/comuni/[slug]">
   const primo = v(c, "primoFornitore");
   const serie = (id: string) => dati.anni[id].flatMap((x, i) => { const y = c.v[id][0][i]; return y === null ? [] : [{ x, y, display: numero(Math.round(y)) }]; });
   const personale = serie("personale");
+  const rend = ultimoRendiconto(c, rendiconti);
+  const VOCI_RISCOSSE: [VoceRiscossa, string][] = [["imu", "IMU"], ["tari", "TARI"], ["multe", "Multe e sanzioni"]];
+  const riscosse = rend ? VOCI_RISCOSSE.flatMap(([id, nome]) => {
+    const quota = quotaRiscossa(rend.dati, id);
+    const [accertato, incassato] = rend.dati.riscossione[id] ?? [0, 0];
+    return quota === null ? [] : [{ id, label: nome, value: quota, display: percentuale(quota), ref: medianaRendiconti(simili, rendiconti, rend.anno, (x) => quotaRiscossa(x, id)), sub: `${euroCompatto(incassato)} su ${euroCompatto(accertato)}` }];
+  }) : [];
+  const settori = rend ? settoriDi(c, simili, rendiconti, rend.anno) : [];
   const anniCassa = dati.anni.correnti;
   const RIGHE_CASSA = [["correnti", "Spese correnti"], ["investimenti", "Investimenti"], ["prestiti", "Rimborso di prestiti"], ["tributi", "Tributi e fondo di solidarietà"], ["trasferimenti", "Trasferimenti correnti"], ["extratributarie", "Tariffe, multe e affitti"], ["incassiCapitale", "Contributi per investimenti e vendite"], ["anticipazioni", "Anticipi della banca tesoriera"]] as const;
   return (
@@ -53,7 +63,7 @@ export default async function ComunePage({ params }: PageProps<"/comuni/[slug]">
           {numero(simili.length)} Comuni siciliani {nomeFascia(fascia(c.abitanti))}.
         </p>
       </section>
-      <IndicePagina voci={[["insights", "Cosa emerge"], ["soldi", "Entrate e uscite"], ["anni", "Anno per anno"], ["confronto", "Confronto"], ["appalti", "Appalti"], ["pnrr", "PNRR"], ["persone", "Persone"]]} />
+      <IndicePagina voci={[["insights", "Cosa emerge"], ["soldi", "Entrate e uscite"], ["anni", "Anno per anno"], ["conti", "I conti"], ["confronto", "Confronto"], ["appalti", "Appalti"], ["pnrr", "PNRR"], ["persone", "Persone"]]} />
 
       <section className="section" id="insights">
         <div className="section-head">
@@ -118,6 +128,52 @@ export default async function ComunePage({ params }: PageProps<"/comuni/[slug]">
         </div>
       </section>
 
+      <section className="section" id="conti">
+        <div className="section-head">
+          <h2>I conti{rend && `, rendiconto ${rend.anno}`}</h2>
+          <p>Il rendiconto dice come si è chiuso l&apos;anno: quanto è stato incassato di ciò che spettava, che cosa resta e in quali settori si è speso.</p>
+        </div>
+        {rend ? (
+          <>
+            <div className="grid-2">
+              <div className="panel">
+                <h3>Quanto incassa entro l&apos;anno</h3>
+                {riscosse.length > 0 ? <BarList label={`Quota incassata nel ${rend.anno}`} items={riscosse} max={100} /> : <p>Nel rendiconto non ci sono importi per IMU, TARI e multe.</p>}
+                <p className="note">Quota incassata entro dicembre di ciò che spettava per il {rend.anno}. La tacca segna il valore di mezzo dei Comuni simili.</p>
+              </div>
+              <div className="panel">
+                <h3>Che cosa resta a fine anno</h3>
+                <dl className="conti">
+                  <div><dt>In cassa</dt><dd>{euroCompatto(rend.dati.cassa)}</dd></div>
+                  <div><dt>Messi da parte per crediti che forse non arriveranno</dt><dd>{euroCompatto(rend.dati.creditiDubbi)}</dd></div>
+                  <div><dt>{(rend.dati.disponibile ?? 0) < 0 ? "Disavanzo da recuperare" : "Avanzo libero da usare"}</dt><dd>{euroCompatto(rend.dati.disponibile === null ? null : Math.abs(rend.dati.disponibile))}</dd></div>
+                </dl>
+                {rend.dati.parametri === null ? (
+                  <p>I parametri di legge sulla salute dei conti mancano nella fonte.</p>
+                ) : rend.dati.parametri.fuori.length === 0 ? (
+                  <p>Tutti gli otto parametri di legge sulla salute dei conti sono nella norma.</p>
+                ) : (
+                  <>
+                    <p><strong>Parametri di legge fuori soglia: {numero(rend.dati.parametri.fuori.length)} su 8.</strong> Con 4 o più il Comune è strutturalmente deficitario.</p>
+                    <ul>{rend.dati.parametri.fuori.map((p) => <li key={p}>{PARAMETRI[p]}</li>)}</ul>
+                  </>
+                )}
+              </div>
+            </div>
+            <div className="panel">
+              <h3>In quali settori spende</h3>
+              <BarList label={`Spesa corrente ${rend.anno} per settore, per abitante`} items={settori.filter((x) => x.corrente > 0).map((x) => ({ id: x.codice, label: x.nome, value: x.perAbitante, display: `${euro(x.perAbitante)} a testa`, ref: x.medianaSimili, sub: `${euroCompatto(x.corrente)}${x.investimenti > 0 ? `, più ${euroCompatto(x.investimenti)} di investimenti` : ""}` }))} />
+              <p className="note">Spesa corrente impegnata. Restano fuori rate dei prestiti, accantonamenti e partite di giro.</p>
+            </div>
+          </>
+        ) : (
+          <p className="callout warn">
+            <strong>Nessun rendiconto.</strong> Nella banca dati dello Stato non risultano quelli del {anniGuardati(rendiconti).join(" e del ")}: disavanzo, riscossione e spesa per settore non si possono mostrare.
+          </p>
+        )}
+        <Fonte di="rendiconti" />
+      </section>
+
       <section className="section" id="confronto">
         <div className="section-head">
           <h2>Il confronto</h2>
@@ -147,7 +203,7 @@ export default async function ComunePage({ params }: PageProps<"/comuni/[slug]">
             </tbody>
           </table>
         </div>
-        <Fonte di={["siope", "ritardi", "crisi", "rifiuti"]} limiti={false} />
+        <Fonte di={["siope", "ritardi", "crisi", "rendiconti", "rifiuti"]} limiti={false} />
       </section>
 
       <section className="section" id="appalti">

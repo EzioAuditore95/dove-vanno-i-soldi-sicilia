@@ -20,6 +20,16 @@ export const FONTI = {
       "Mancano gli incassi della Regione: non sono ancora in questa prima versione.",
     ],
   },
+  rendiconti: {
+    nome: "Rendiconti dei Comuni", ente: "MEF, Ragioneria Generale dello Stato (OpenBDAP)", url: "https://openbdap.rgs.mef.gov.it/", licenza: "nessuna licenza indicata accanto ai file: uso con citazione della fonte",
+    periodo: "rendiconti dal 2023 al 2025; per ogni Comune si usa il più recente tra 2024 e 2025",
+    limiti: [
+      "Manca chi non ha trasmesso il rendiconto, spesso chi è in dissesto. I confronti si fanno solo tra chi c'è, nello stesso anno.",
+      "La quota incassata conta i soldi arrivati entro il 31 dicembre: una parte del resto arriva dopo. Chi registra solo quello che incassa risulta vicino al 100%.",
+      "La spesa per settore è quella impegnata, cioè decisa e vincolata nell'anno: non coincide con i pagamenti di cassa SIOPE.",
+      "Il disavanzo può comprendere le anticipazioni di liquidità ricevute dallo Stato per pagare i vecchi debiti, che si restituiscono in molti anni.",
+    ],
+  },
   ritardi: {
     nome: "Tempi di pagamento dei fornitori", ente: "MEF, Ragioneria Generale dello Stato", url: "https://www.rgs.mef.gov.it/VERSIONE-I/tempi_di_pagamento_e_debiti_commerciali_delle_pubbliche_amministrazioni/monitoraggio/dati_per_singola_amministrazione/", licenza: "nessuna licenza aperta dichiarata: uso non commerciale con citazione",
     periodo: "fatture del 2024 e del 2025",

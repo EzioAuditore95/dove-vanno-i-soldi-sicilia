@@ -31,9 +31,11 @@ I dati vengono dal progetto nazionale [DoveVannoINostriSoldi](https://github.com
 npm run dati:aggiorna   # riscarica ed estrae tutto in src/data/
 ```
 
+I rendiconti dei Comuni si leggono direttamente da OpenBDAP con `npm run dati:rendiconti`: sta fuori da `dati:aggiorna` perché la fonte a volte non risponde.
+
 Il workflow `aggiorna-dati` lo fa ogni lunedì e salva solo se i numeri cambiano.
 
-Limiti noti: mancano le entrate della Regione e le aziende ospedaliere; il 2026 non è un anno chiuso; il valore degli appalti aggiudicati della fonte ANAC contiene errori evidenti e non è usato.
+Limiti noti: mancano le entrate della Regione e le aziende ospedaliere; una parte dei Comuni non ha trasmesso i rendiconti a OpenBDAP; il 2026 non è un anno chiuso; il valore degli appalti aggiudicati della fonte ANAC contiene errori evidenti e non è usato.
 
 ## Insights
 
