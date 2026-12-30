@@ -21,6 +21,7 @@ npm run dev     # http://localhost:3000
 | `/comuni/[nome]` | Scheda del Comune |
 | `/mappa` | Mappa per indicatore e confronto tra due Comuni |
 | `/cosa-emerge` | Le regole degli insights, con soglie e Comuni in cui scattano |
+| `/scenari` | «E se…?»: quattro scenari di risanamento con le stesse regole per tutti; le leve si muovono in ogni scheda |
 | `/fonti`, `/dati` | Fonti e metodo; CSV da scaricare |
 
 ## Dati
@@ -42,6 +43,10 @@ Limiti noti: mancano le entrate della Regione e le aziende ospedaliere; una part
 Regole e soglie sono in `src/lib/insights.ts`: fisse, uguali per tutti, confrontate con i Comuni siciliani della stessa fascia di abitanti. Un dato insolito non è un'accusa.
 
 Dagli insights «da guardare» ogni scheda prepara il testo di una richiesta di accesso civico: i documenti da chiedere per ogni regola sono in `src/lib/accesso-civico.ts`. Il sito non invia e non conserva nulla.
+
+## Scenari
+
+Le schede hanno un simulatore: quota di TARI e IMU incassata entro l'anno e spesa per gli uffici, con l'effetto stimato sul disavanzo. Calcoli, limiti delle leve e scenari pronti sono in `src/lib/scenari.ts`; il metodo è spiegato in `/scenari#metodo`. Sono ipotesi, non previsioni, e il testo deve sempre dirlo.
 
 ## Controlli
 

@@ -8,4 +8,4 @@ const produzione = (config.sito.dominio as string | null) ?? process.env.VERCEL_
 export const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL ?? (process.env.NODE_ENV === "production" && produzione ? `https://${produzione}` : "http://localhost:3000")
 ).replace(/\/$/, "");
-export const PAGINE = ["/", "/regione", "/comuni", "/mappa", "/cosa-emerge", "/fonti", "/dati"] as const;
+export const PAGINE = ["/", "/regione", "/comuni", "/mappa", "/cosa-emerge", "/scenari", "/fonti", "/dati"] as const;
