@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   title: { default: NOME_SITO, template: `%s · ${NOME_SITO}` },
   description: "Come spendono la Regione Siciliana e tutti i 391 Comuni dell'isola: dati ufficiali, ogni numero con fonte e data.",
 };
-export const viewport: Viewport = { themeColor: "#17407a" };
+export const viewport: Viewport = { themeColor: "#b01c10" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
