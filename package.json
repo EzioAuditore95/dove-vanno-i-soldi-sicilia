@@ -14,7 +14,9 @@
     "dati:comuni": "python3 -I scripts/estrai-comuni.py",
     "dati:regione": "python3 -I scripts/estrai-regione.py",
     "dati:pnrr": "python3 -I scripts/estrai-pnrr.py",
-    "dati:aggiorna": "npm run dati:comuni && npm run dati:scarica && npm run dati:regione && npm run dati:pnrr"
+    "dati:rendiconti": "python3 -I scripts/estrai-rendiconti.py",
+    "dati:entrate": "python3 -I scripts/estrai-entrate-regione.py",
+    "dati:aggiorna": "npm run dati:comuni && npm run dati:scarica && npm run dati:regione && npm run dati:pnrr && npm run dati:rendiconti"
   },
   "dependencies": {
     "@vercel/analytics": "2.0.1",
