@@ -1,0 +1,32 @@
+# Controlla ogni modifica: test su dati e regole, tipi, stile, build e il sito aperto in un browser.
+name: Verifica
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verifica:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm run build
+      - name: Installa Chromium per i controlli nel browser
+        run: npx playwright install --with-deps chromium
+      - name: Controlla il sito nel browser
+        run: |
+          npm start > next-start.log 2>&1 &
+          for i in $(seq 1 30); do curl -sf http://localhost:3000/ > /dev/null && break; sleep 1; done
+          npm run controlla:sito

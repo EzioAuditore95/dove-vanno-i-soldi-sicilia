@@ -1,0 +1,252 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { BarList } from "@/components/bar-list";
+import { Fonte } from "@/components/fonte";
+import { IndicePagina } from "@/components/indice-pagina";
+import { ElencoInsights } from "@/components/insights";
+import { LineChart } from "@/components/line-chart";
+import { comuneDaSlug, comuni, comuniMappa, comuniVicini, contesto, dati, flussi, indicatori, inMappa, insightsDelComune, nomeProvincia, pnrr, v, type VoceFlusso } from "@/lib/dati";
+import { data, euro, euroCompatto, frase, numero, percentuale } from "@/lib/format";
+import { ANNO_CASSA, fascia, nomeFascia, nonClassificati, QUOTA_NON_CLASSIFICATA } from "@/lib/insights";
+import { formatta, medianaRegione } from "@/lib/mappa";
+
+export const dynamicParams = false;
+export const generateStaticParams = () => comuni.map((c) => ({ slug: c.slug }));
+
+export async function generateMetadata({ params }: PageProps<"/comuni/[slug]">): Promise<Metadata> {
+  const c = comuneDaSlug((await params).slug);
+  if (!c) return {};
+  return { title: `${c.nome}: dove vanno i soldi`, description: `Quanto spende il Comune di ${c.nome} (${c.provincia}), chi lo paga, appalti, PNRR e che cosa guardare. Dati ufficiali.` };
+}
+
+const barre = (voci: VoceFlusso[]) =>
+  voci.map((x) => ({ id: x.id, label: x.nome, value: x.perAbitante, display: `${euro(x.perAbitante)} a testa`, ref: x.medianaSimili, sub: `${euroCompatto(x.euro)} in tutto`, alt: x.id === "altro" }));
+
+export default async function ComunePage({ params }: PageProps<"/comuni/[slug]">) {
+  const c = comuneDaSlug((await params).slug);
+  if (!c) notFound();
+  const insights = insightsDelComune(c);
+  const simili = contesto(c).simili;
+  const similiMappa = simili.map((s) => inMappa(s.istat));
+  const mio = inMappa(c.istat);
+  const q = nonClassificati(c, dati);
+  const incompleto = Math.max(q.incassi, q.pagamenti) > QUOTA_NON_CLASSIFICATA;
+  const correnti = v(c, "correnti", ANNO_CASSA, true);
+  const progetti = pnrr.comuni[c.istat];
+  const sede = c.sedi["2025"];
+  const senzaGara = v(c, "senzaGara");
+  const primo = v(c, "primoFornitore");
+  const serie = (id: string) => dati.anni[id].flatMap((x, i) => { const y = c.v[id][0][i]; return y === null ? [] : [{ x, y, display: numero(Math.round(y)) }]; });
+  const personale = serie("personale");
+  const anniCassa = dati.anni.correnti;
+  const RIGHE_CASSA = [["correnti", "Spese correnti"], ["investimenti", "Investimenti"], ["prestiti", "Rimborso di prestiti"], ["tributi", "Tributi e fondo di solidarietà"], ["trasferimenti", "Trasferimenti correnti"], ["extratributarie", "Tariffe, multe e affitti"], ["incassiCapitale", "Contributi per investimenti e vendite"], ["anticipazioni", "Anticipi della banca tesoriera"]] as const;
+  return (
+    <div className="wrap">
+      <section className="hero">
+        <p className="kicker">
+          Provincia di {nomeProvincia(c.provincia)} · {numero(c.abitanti)} abitanti
+        </p>
+        <h1>{c.nome}</h1>
+        <p className="lead">
+          Nel {ANNO_CASSA} il Comune ha speso <strong>{euro(correnti)} per abitante</strong> per funzionare e <strong>{euro(v(c, "investimenti", ANNO_CASSA, true))}</strong> per opere e altri investimenti. Qui lo confrontiamo con i{" "}
+          {numero(simili.length)} Comuni siciliani {nomeFascia(fascia(c.abitanti))}.
+        </p>
+      </section>
+      <IndicePagina voci={[["insights", "Cosa emerge"], ["soldi", "Entrate e uscite"], ["anni", "Anno per anno"], ["confronto", "Confronto"], ["appalti", "Appalti"], ["pnrr", "PNRR"], ["persone", "Persone"]]} />
+
+      <section className="section" id="insights">
+        <div className="section-head">
+          <h2>Cosa emerge</h2>
+          <p>
+            Regole e soglie sono uguali per tutti i Comuni: <Link href="/cosa-emerge">ecco quali</Link>. Un dato insolito non è un&apos;accusa.
+          </p>
+        </div>
+        {insights.length ? <ElencoInsights insights={insights} /> : <p className="callout">Nessuna delle nostre regole scatta per {c.nome}: i valori sono vicini a quelli dei Comuni simili, oppure manca il dato.</p>}
+        {incompleto && (
+          <p className="callout warn">
+            <strong>Dati di cassa incompleti.</strong> Nel {ANNO_CASSA} una parte dei movimenti (il {percentuale(q.incassi)} degli incassi e il {percentuale(q.pagamenti)} dei pagamenti) non è attribuita a una voce precisa: le singole voci qui sotto possono essere più basse del vero.
+          </p>
+        )}
+      </section>
+
+      <section className="section" id="soldi">
+        <div className="section-head">
+          <h2>Da dove arrivano e dove vanno, {ANNO_CASSA}</h2>
+          <p>
+            Euro per abitante. La tacca <span className="legenda-tacca" aria-hidden="true" /> segna il valore di mezzo dei Comuni simili. Partite di giro e anticipi della banca sono esclusi.
+          </p>
+        </div>
+        <div className="grid-2">
+          <div className="panel">
+            <h3>Chi paga il Comune</h3>
+            <BarList label={`Incassi del ${ANNO_CASSA} per abitante`} items={barre(flussi(c, "in"))} />
+          </div>
+          <div className="panel">
+            <h3>Chi viene pagato</h3>
+            <BarList label={`Pagamenti del ${ANNO_CASSA} per abitante`} items={barre(flussi(c, "out"))} />
+          </div>
+        </div>
+        <Fonte di="siope" />
+      </section>
+
+      <section className="section" id="anni">
+        <h2>Anno per anno</h2>
+        <div className="table-wrap" tabIndex={0}>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Voce</th>
+                {anniCassa.map((a) => <th key={a} scope="col" className="n">{a === 2026 ? "2026, non chiuso" : a}</th>)}
+              </tr>
+            </thead>
+            <tbody>
+              {RIGHE_CASSA.map(([id, nome]) => (
+                <tr key={id}>
+                  <td>{nome}</td>
+                  {anniCassa.map((a) => <td key={a} className="n">{euro(v(c, id, a))}</td>)}
+                </tr>
+              ))}
+            </tbody>
+            <caption>Il 2026 arriva ai dati pubblicati il {data(dati.osservato.siopeInCorso)}.</caption>
+          </table>
+        </div>
+      </section>
+
+      <section className="section" id="confronto">
+        <div className="section-head">
+          <h2>Il confronto</h2>
+          <p>Accanto al valore di {c.nome}, il valore di mezzo dei Comuni simili e di tutta la Sicilia.</p>
+        </div>
+        <div className="table-wrap" tabIndex={0}>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Indicatore</th>
+                <th scope="col" className="n">{c.nome}</th>
+                <th scope="col" className="n">Comuni simili</th>
+                <th scope="col" className="n">Sicilia</th>
+              </tr>
+            </thead>
+            <tbody>
+              {indicatori.map((i) => (
+                <tr key={i.id}>
+                  <td>
+                    {i.nome} <span className="muted">{i.anno}</span>
+                  </td>
+                  <td className="n">{formatta(mio.valori[i.id], i.unita)}</td>
+                  <td className="n">{i.unita === "stato" ? `${simili.filter((s) => s.crisi).length} su ${simili.length} in crisi` : formatta(medianaRegione(similiMappa, i.id), i.unita)}</td>
+                  <td className="n">{i.unita === "stato" ? `${comuni.filter((s) => s.crisi).length} su ${comuni.length} in crisi` : formatta(medianaRegione(comuniMappa, i.id), i.unita)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <Fonte di={["siope", "ritardi", "crisi", "rifiuti"]} limiti={false} />
+      </section>
+
+      <section className="section" id="appalti">
+        <h2>Gli appalti del 2025</h2>
+        {sede ? (
+          <div className="grid-2">
+            <div className="panel">
+              <p>
+                <strong>{numero(sede.contratti)} contratti</strong>. {sede.inComune !== null && sede.localizzato > 0 && <>Alle imprese con sede a {c.nome} va il <strong>{percentuale((100 * sede.inComune) / sede.localizzato)}</strong> del valore di cui si conosce la sede.</>}
+              </p>
+              <p>
+                {senzaGara === null ? "Non ci sono abbastanza dati per calcolare la quota affidata senza gara aperta." : <>Tra le procedure da 40.000 euro in su, il <strong>{percentuale(senzaGara)}</strong> del valore è stato affidato senza gara aperta.</>}
+                {primo !== null && <> L&apos;impresa con gli importi più alti pesa per il <strong>{percentuale(primo)}</strong>, esclusi rifiuti, energia e acqua.</>}
+              </p>
+            </div>
+            {sede.luoghi.length > 0 && (
+              <div className="panel">
+                <h3>Dove hanno sede le imprese</h3>
+                <BarList label="Valore dei contratti per sede dell'impresa" items={sede.luoghi.map(([nome, e, n]) => ({ id: nome, label: nome, value: e, display: euroCompatto(e), sub: n === 1 ? "1 contratto" : `${numero(n)} contratti`, alt: nome !== c.nome }))} />
+              </div>
+            )}
+          </div>
+        ) : (
+          <p className="callout">La fonte non ha contratti del 2025 per {c.nome}.</p>
+        )}
+        <Fonte di="anac" />
+      </section>
+
+      <section className="section" id="pnrr">
+        <div className="section-head">
+          <h2>Il PNRR sul territorio</h2>
+          <p>
+            {progetti.progetti === 1 ? "Un progetto" : `${numero(progetti.progetti)} progetti`} per {euroCompatto(progetti.euro)}, di chiunque li realizzi. Al {data(pnrr.dataEstrazione)} ne risultavano conclusi {numero(progetti.conclusi)}.
+          </p>
+        </div>
+        <div className="panel">
+          <h3>Per che cosa</h3>
+          <BarList label="Fondi PNRR per missione" items={Object.entries(progetti.missioni).sort((a, b) => b[1] - a[1]).map(([m, e]) => ({ id: m, label: pnrr.missioni[m], value: e, display: euroCompatto(e) }))} />
+        </div>
+        <div className="table-wrap" tabIndex={0}>
+          <table>
+            <caption>I progetti più grandi. Dove il progetto riguarda più Comuni, l&apos;importo è la quota di {c.nome}.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Progetto</th>
+                <th scope="col">Chi lo realizza</th>
+                <th scope="col">Stato</th>
+                <th scope="col" className="n">Fondi PNRR</th>
+              </tr>
+            </thead>
+            <tbody>
+              {progetti.principali.map((p, i) => (
+                <tr key={`${p.cup}-${i}`}>
+                  <td>{frase(p.titolo)}</td>
+                  <td>{frase(p.attuatore)}</td>
+                  <td>{p.stato.charAt(0) + p.stato.slice(1).toLowerCase()}</td>
+                  <td className="n">
+                    {euro(p.euro)}
+                    {p.quota && <div className="note">quota</div>}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <Fonte di="pnrr" />
+      </section>
+
+      <section className="section" id="persone">
+        <h2>Le persone</h2>
+        <div className="grid-2">
+          <div className="panel">
+            <h3>Chi vive a {c.nome}</h3>
+            <p>
+              Il reddito medio dichiarato è di <strong>{euro(v(c, "reddito"))}</strong>.
+              {v(c, "redditiBassi") !== null && <> Il {percentuale(v(c, "redditiBassi")!)} di chi dichiara non supera 15.000 euro all&apos;anno.</>}
+            </p>
+            <p>
+              Ci sono <strong>{numero(v(c, "vecchiaia"))} persone di 65 anni e più ogni 100 ragazzi</strong> fino a 14 anni; dieci anni prima erano {numero(v(c, "vecchiaia", 2014))}.
+            </p>
+          </div>
+          <div className="panel">
+            <h3>Chi lavora per il Comune</h3>
+            {personale.length > 1 ? <LineChart punti={personale} label={`Dipendenti del Comune di ${c.nome}`} /> : <p>La fonte non ha abbastanza anni per questo Comune.</p>}
+          </div>
+        </div>
+        <Fonte di={["redditi", "popolazione", "personale"]} />
+      </section>
+
+      <section className="section" id="vicini">
+        <h2>Altri Comuni di dimensione simile</h2>
+        <ul className="elenco-comuni">
+          {comuniVicini(c).map((s) => (
+            <li key={s.istat}>
+              <Link href={`/comuni/${s.slug}`} prefetch={false}>
+                {s.nome} ({s.provincia})
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <p>
+          <Link href="/comuni">Tutti i Comuni</Link> · <Link href="/mappa">Confronta due Comuni sulla mappa</Link>
+        </p>
+      </section>
+    </div>
+  );
+}

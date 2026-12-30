@@ -1,0 +1,1028 @@
+{
+ "id": "regione",
+ "titolo": "I pagamenti della Regione Siciliana",
+ "gruppi": [
+  {
+   "id": "comuni",
+   "nome": "Ai Comuni"
+  },
+  {
+   "id": "province",
+   "nome": "A Città metropolitane e Liberi consorzi"
+  },
+  {
+   "id": "sanita",
+   "nome": "Ad aziende sanitarie e ospedali"
+  },
+  {
+   "id": "stato",
+   "nome": "Allo Stato e ad altre amministrazioni centrali"
+  },
+  {
+   "id": "entiRegionali",
+   "nome": "Ad altri enti pubblici"
+  },
+  {
+   "id": "pensioni",
+   "nome": "Pensioni e liquidazioni degli ex dipendenti"
+  },
+  {
+   "id": "famiglie",
+   "nome": "Alle famiglie"
+  },
+  {
+   "id": "imprese",
+   "nome": "A imprese e società partecipate"
+  },
+  {
+   "id": "associazioni",
+   "nome": "Ad associazioni e terzo settore"
+  },
+  {
+   "id": "personale",
+   "nome": "Stipendi del personale"
+  },
+  {
+   "id": "acquisti",
+   "nome": "Acquisti e servizi, trasporto pubblico compreso"
+  },
+  {
+   "id": "opere",
+   "nome": "Opere, terreni e mezzi"
+  },
+  {
+   "id": "debito",
+   "nome": "Rate e interessi sui prestiti"
+  },
+  {
+   "id": "altro",
+   "nome": "Rimborsi di imposte e altre spese"
+  }
+ ],
+ "anni": [
+  {
+   "anno": 2024,
+   "ultimoMese": 12,
+   "completo": true,
+   "totale": 8483678434,
+   "contoSanita": 6884626901,
+   "gruppi": {
+    "comuni": 1310709746,
+    "province": 312783852,
+    "sanita": 243483985,
+    "stato": 1246608635,
+    "entiRegionali": 559960520,
+    "pensioni": 720937659,
+    "famiglie": 122957963,
+    "imprese": 547477387,
+    "associazioni": 196724844,
+    "personale": 655187069,
+    "acquisti": 989880408,
+    "opere": 265739063,
+    "debito": 404868220,
+    "altro": 906359081
+   },
+   "voci": [
+    {
+     "codice": "1.04.01.02.003",
+     "nome": "Trasferimenti correnti a Comuni",
+     "euro": 988059863,
+     "gruppo": "comuni"
+    },
+    {
+     "codice": "1.04.01.01.001",
+     "nome": "Trasferimenti correnti a Ministeri",
+     "euro": 816448581,
+     "gruppo": "stato"
+    },
+    {
+     "codice": "1.04.02.01.001",
+     "nome": "Pensioni e rendite",
+     "euro": 643145678,
+     "gruppo": "pensioni"
+    },
+    {
+     "codice": "1.03.02.15.001",
+     "nome": "Contratti di servizio di trasporto pubblico",
+     "euro": 550230677,
+     "gruppo": "acquisti"
+    },
+    {
+     "codice": "1.09.02.01.001",
+     "nome": "Rimborsi di imposte e tasse di natura corrente",
+     "euro": 426449924,
+     "gruppo": "altro"
+    },
+    {
+     "codice": "1.01.01.01.002",
+     "nome": "Voci stipendiali corrisposte al personale a tempo indeterminato",
+     "euro": 335175229,
+     "gruppo": "personale"
+    },
+    {
+     "codice": "2.03.01.02.003",
+     "nome": "Contributi agli investimenti a Comuni",
+     "euro": 322649883,
+     "gruppo": "comuni"
+    },
+    {
+     "codice": "1.04.03.99.999",
+     "nome": "Trasferimenti correnti a altre imprese",
+     "euro": 265429078,
+     "gruppo": "imprese"
+    },
+    {
+     "codice": "1.04.01.02.011",
+     "nome": "Trasferimenti correnti a Aziende sanitarie locali n.a.f.",
+     "euro": 226078355,
+     "gruppo": "sanita"
+    },
+    {
+     "codice": "2.03.03.03.999",
+     "nome": "Contributi agli investimenti a altre Imprese",
+     "euro": 220412700,
+     "gruppo": "imprese"
+    },
+    {
+     "codice": "1.04.04.01.001",
+     "nome": "Trasferimenti correnti a Istituzioni Sociali Private",
+     "euro": 190074403,
+     "gruppo": "associazioni"
+    },
+    {
+     "codice": "1.01.02.01.001",
+     "nome": "Contributi obbligatori per il personale",
+     "euro": 138420678,
+     "gruppo": "personale"
+    },
+    {
+     "codice": "1.03.02.12.999",
+     "nome": "Altre forme di lavoro flessibile n.a.c.",
+     "euro": 137671313,
+     "gruppo": "acquisti"
+    },
+    {
+     "codice": "2.03.01.01.008",
+     "nome": "Contributi agli investimenti a Anas S.p.A.",
+     "euro": 136045557,
+     "gruppo": "stato"
+    },
+    {
+     "codice": "4.03.01.04.003",
+     "nome": "Rimborso Mutui e altri finanziamenti a medio lungo termine a Cassa Depositi e Prestiti - Gestione CDP SPA",
+     "euro": 135046569,
+     "gruppo": "debito"
+    },
+    {
+     "codice": "1.04.01.01.004",
+     "nome": "Trasferimenti correnti a Organi Costituzionali e di rilievo costituzionale",
+     "euro": 133400000,
+     "gruppo": "stato"
+    },
+    {
+     "codice": "1.04.01.02.017",
+     "nome": "Trasferimenti correnti a altri enti e agenzie regionali e sub regionali",
+     "euro": 111940336,
+     "gruppo": "entiRegionali"
+    },
+    {
+     "codice": "1.07.05.04.003",
+     "nome": "Interessi passivi a Cassa Depositi e Prestiti SPA su mutui e altri finanziamenti a medio lungo termine",
+     "euro": 106911536,
+     "gruppo": "debito"
+    },
+    {
+     "codice": "1.04.02.02.999",
+     "nome": "Altri assegni e sussidi assistenziali",
+     "euro": 98744496,
+     "gruppo": "famiglie"
+    },
+    {
+     "codice": "2.03.01.02.017",
+     "nome": "Contributi agli investimenti a altri enti e agenzie regionali e sub regionali",
+     "euro": 97476125,
+     "gruppo": "entiRegionali"
+    },
+    {
+     "codice": "3.01.01.02.001",
+     "nome": "Acquisizioni di partecipazioni e conferimenti di capitale in imprese controllate incluse nelle Amministrazioni Locali",
+     "euro": 97000000,
+     "gruppo": "altro"
+    },
+    {
+     "codice": "1.04.01.02.004",
+     "nome": "Trasferimenti correnti a Citta' metropolitane e Roma capitale",
+     "euro": 88197350,
+     "gruppo": "province"
+    },
+    {
+     "codice": "1.01.01.01.001",
+     "nome": "Arretrati per anni precedenti corrisposti al personale a tempo indeterminato",
+     "euro": 83829755,
+     "gruppo": "personale"
+    },
+    {
+     "codice": "1.04.01.03.001",
+     "nome": "Trasferimenti correnti a INPS",
+     "euro": 82642399,
+     "gruppo": "entiRegionali"
+    },
+    {
+     "codice": "4.03.01.01.001",
+     "nome": "Rimborso mutui e altri finanziamenti a medio lungo termine a Ministeri",
+     "euro": 82628138,
+     "gruppo": "debito"
+    },
+    {
+     "codice": "2.04.21.01.999",
+     "nome": "Altri trasferimenti in conto capitale n.a.c. a altre Amministrazioni Centrali n.a.c.",
+     "euro": 80000000,
+     "gruppo": "altro"
+    },
+    {
+     "codice": "2.03.01.02.004",
+     "nome": "Contributi agli investimenti a Citta' metropolitane e Roma capitale",
+     "euro": 79285812,
+     "gruppo": "province"
+    },
+    {
+     "codice": "1.04.01.04.001",
+     "nome": "Trasferimenti correnti a organismi interni e/o unita' locali della amministrazione",
+     "euro": 78420749,
+     "gruppo": "entiRegionali"
+    },
+    {
+     "codice": "1.04.02.01.002",
+     "nome": "Liquidazioni per fine rapporto di lavoro",
+     "euro": 77791981,
+     "gruppo": "pensioni"
+    },
+    {
+     "codice": "1.04.01.02.002",
+     "nome": "Trasferimenti correnti a Province",
+     "euro": 73025676,
+     "gruppo": "province"
+    },
+    {
+     "codice": "2.02.02.02.003",
+     "nome": "Foreste",
+     "euro": 72781048,
+     "gruppo": "opere"
+    },
+    {
+     "codice": "2.03.01.02.002",
+     "nome": "Contributi agli investimenti a Province",
+     "euro": 72275014,
+     "gruppo": "province"
+    },
+    {
+     "codice": "2.03.01.01.001",
+     "nome": "Contributi agli investimenti a Ministeri",
+     "euro": 68000000,
+     "gruppo": "stato"
+    },
+    {
+     "codice": "1.04.01.02.999",
+     "nome": "Trasferimenti correnti a altre Amministrazioni Locali n.a.c.",
+     "euro": 56036097,
+     "gruppo": "entiRegionali"
+    },
+    {
+     "codice": "1.01.01.01.004",
+     "nome": "Indennita' ed altri compensi, esclusi i rimborsi spesa per missione, corrisposti al personale a tempo indeterminato",
+     "euro": 55365547,
+     "gruppo": "personale"
+    },
+    {
+     "codice": "1.03.02.15.999",
+     "nome": "Altre spese per contratti di servizio pubblico",
+     "euro": 50566229,
+     "gruppo": "acquisti"
+    },
+    {
+     "codice": "1.04.01.02.019",
+     "nome": "Trasferimenti correnti a Fondazioni e istituzioni liriche locali e a Teatri stabili di iniziativa pubblica",
+     "euro": 48824341,
+     "gruppo": "entiRegionali"
+    },
+    {
+     "codice": "1.02.01.01.001",
+     "nome": "Imposta regionale sulle attivita' produttive (IRAP)",
+     "euro": 48411191,
+     "gruppo": "altro"
+    },
+    {
+     "codice": "1.07.05.01.001",
+     "nome": "Interessi passivi a Ministeri su mutui e altri finanziamenti a medio lungo termine",
+     "euro": 48271751,
+     "gruppo": "debito"
+    },
+    {
+     "codice": "2.05.04.01.001",
+     "nome": "Rimborsi in conto capitale ad Amministrazioni Centrali di somme non dovute o incassate in eccesso",
+     "euro": 47964491,
+     "gruppo": "altro"
+    }
+   ]
+  },
+  {
+   "anno": 2025,
+   "ultimoMese": 12,
+   "completo": true,
+   "totale": 9160902807,
+   "contoSanita": 6862336843,
+   "gruppi": {
+    "comuni": 1342861508,
+    "province": 294221102,
+    "sanita": 237686835,
+    "stato": 1809263257,
+    "entiRegionali": 570280949,
+    "pensioni": 764574067,
+    "famiglie": 83935721,
+    "imprese": 762468958,
+    "associazioni": 175578791,
+    "personale": 647478228,
+    "acquisti": 896766252,
+    "opere": 440358987,
+    "debito": 409889550,
+    "altro": 725538603
+   },
+   "voci": [
+    {
+     "codice": "1.04.01.02.003",
+     "nome": "Trasferimenti correnti a Comuni",
+     "euro": 854833759,
+     "gruppo": "comuni"
+    },
+    {
+     "codice": "1.04.01.01.001",
+     "nome": "Trasferimenti correnti a Ministeri",
+     "euro": 817804470,
+     "gruppo": "stato"
+    },
+    {
+     "codice": "1.04.02.01.001",
+     "nome": "Pensioni e rendite",
+     "euro": 649356527,
+     "gruppo": "pensioni"
+    },
+    {
+     "codice": "2.03.01.02.003",
+     "nome": "Contributi agli investimenti a Comuni",
+     "euro": 488027748,
+     "gruppo": "comuni"
+    },
+    {
+     "codice": "1.09.99.01.001",
+     "nome": "Rimborsi di parte corrente ad Amministrazioni Centrali di somme non dovute o incassate in eccesso",
+     "euro": 456218136,
+     "gruppo": "stato"
+    },
+    {
+     "codice": "2.03.03.03.999",
+     "nome": "Contributi agli investimenti a altre Imprese",
+     "euro": 447969447,
+     "gruppo": "imprese"
+    },
+    {
+     "codice": "1.03.02.15.001",
+     "nome": "Contratti di servizio di trasporto pubblico",
+     "euro": 427810015,
+     "gruppo": "acquisti"
+    },
+    {
+     "codice": "1.09.02.01.001",
+     "nome": "Rimborsi di imposte e tasse di natura corrente",
+     "euro": 420661776,
+     "gruppo": "altro"
+    },
+    {
+     "codice": "1.01.01.01.002",
+     "nome": "Voci stipendiali corrisposte al personale a tempo indeterminato",
+     "euro": 389634946,
+     "gruppo": "personale"
+    },
+    {
+     "codice": "1.04.01.02.011",
+     "nome": "Trasferimenti correnti a Aziende sanitarie locali n.a.f.",
+     "euro": 231588797,
+     "gruppo": "sanita"
+    },
+    {
+     "codice": "1.04.04.01.001",
+     "nome": "Trasferimenti correnti a Istituzioni Sociali Private",
+     "euro": 161439091,
+     "gruppo": "associazioni"
+    },
+    {
+     "codice": "2.03.01.01.008",
+     "nome": "Contributi agli investimenti a Anas S.p.A.",
+     "euro": 157837984,
+     "gruppo": "stato"
+    },
+    {
+     "codice": "1.04.03.99.999",
+     "nome": "Trasferimenti correnti a altre imprese",
+     "euro": 155606240,
+     "gruppo": "imprese"
+    },
+    {
+     "codice": "1.04.03.01.001",
+     "nome": "Trasferimenti correnti a imprese controllate",
+     "euro": 142284012,
+     "gruppo": "imprese"
+    },
+    {
+     "codice": "1.03.02.12.999",
+     "nome": "Altre forme di lavoro flessibile n.a.c.",
+     "euro": 140343688,
+     "gruppo": "acquisti"
+    },
+    {
+     "codice": "4.03.01.04.003",
+     "nome": "Rimborso Mutui e altri finanziamenti a medio lungo termine a Cassa Depositi e Prestiti - Gestione CDP SPA",
+     "euro": 138667368,
+     "gruppo": "debito"
+    },
+    {
+     "codice": "1.04.01.01.004",
+     "nome": "Trasferimenti correnti a Organi Costituzionali e di rilievo costituzionale",
+     "euro": 133500000,
+     "gruppo": "stato"
+    },
+    {
+     "codice": "1.01.02.01.001",
+     "nome": "Contributi obbligatori per il personale",
+     "euro": 127779991,
+     "gruppo": "personale"
+    },
+    {
+     "codice": "1.04.01.02.017",
+     "nome": "Trasferimenti correnti a altri enti e agenzie regionali e sub regionali",
+     "euro": 118831612,
+     "gruppo": "entiRegionali"
+    },
+    {
+     "codice": "1.04.02.01.002",
+     "nome": "Liquidazioni per fine rapporto di lavoro",
+     "euro": 115217540,
+     "gruppo": "pensioni"
+    },
+    {
+     "codice": "1.04.01.04.001",
+     "nome": "Trasferimenti correnti a organismi interni e/o unita' locali della amministrazione",
+     "euro": 110838686,
+     "gruppo": "entiRegionali"
+    },
+    {
+     "codice": "2.03.01.02.017",
+     "nome": "Contributi agli investimenti a altri enti e agenzie regionali e sub regionali",
+     "euro": 109849347,
+     "gruppo": "entiRegionali"
+    },
+    {
+     "codice": "1.07.05.04.003",
+     "nome": "Interessi passivi a Cassa Depositi e Prestiti SPA su mutui e altri finanziamenti a medio lungo termine",
+     "euro": 104365735,
+     "gruppo": "debito"
+    },
+    {
+     "codice": "2.03.01.01.999",
+     "nome": "Contributi agli investimenti a altre Amministrazioni Centrali n.a.c.",
+     "euro": 103210933,
+     "gruppo": "stato"
+    },
+    {
+     "codice": "3.01.01.02.001",
+     "nome": "Acquisizioni di partecipazioni e conferimenti di capitale in imprese controllate incluse nelle Amministrazioni Locali",
+     "euro": 100000000,
+     "gruppo": "altro"
+    },
+    {
+     "codice": "2.03.01.02.999",
+     "nome": "Contributi agli investimenti a altre Amministrazioni Locali n.a.c.",
+     "euro": 96538587,
+     "gruppo": "entiRegionali"
+    },
+    {
+     "codice": "2.03.01.02.002",
+     "nome": "Contributi agli investimenti a Province",
+     "euro": 91257274,
+     "gruppo": "province"
+    },
+    {
+     "codice": "1.04.01.02.004",
+     "nome": "Trasferimenti correnti a Citta' metropolitane e Roma capitale",
+     "euro": 90093820,
+     "gruppo": "province"
+    },
+    {
+     "codice": "4.03.01.01.001",
+     "nome": "Rimborso mutui e altri finanziamenti a medio lungo termine a Ministeri",
+     "euro": 83554763,
+     "gruppo": "debito"
+    },
+    {
+     "codice": "2.02.01.01.003",
+     "nome": "Mezzi di trasporto per vie d'acqua",
+     "euro": 76427852,
+     "gruppo": "opere"
+    },
+    {
+     "codice": "1.04.01.02.002",
+     "nome": "Trasferimenti correnti a Province",
+     "euro": 75686107,
+     "gruppo": "province"
+    },
+    {
+     "codice": "1.04.01.01.999",
+     "nome": "Trasferimenti correnti a altre Amministrazioni Centrali n.a.c.",
+     "euro": 70989001,
+     "gruppo": "stato"
+    },
+    {
+     "codice": "2.02.02.02.003",
+     "nome": "Foreste",
+     "euro": 62225848,
+     "gruppo": "opere"
+    },
+    {
+     "codice": "1.02.01.01.001",
+     "nome": "Imposta regionale sulle attivita' produttive (IRAP)",
+     "euro": 59048574,
+     "gruppo": "altro"
+    },
+    {
+     "codice": "1.04.01.02.019",
+     "nome": "Trasferimenti correnti a Fondazioni e istituzioni liriche locali e a Teatri stabili di iniziativa pubblica",
+     "euro": 52643895,
+     "gruppo": "entiRegionali"
+    },
+    {
+     "codice": "1.01.01.01.004",
+     "nome": "Indennita' ed altri compensi, esclusi i rimborsi spesa per missione, corrisposti al personale a tempo indeterminato",
+     "euro": 51983056,
+     "gruppo": "personale"
+    },
+    {
+     "codice": "1.04.01.01.002",
+     "nome": "Trasferimenti correnti a Ministero dell'Istruzione - Istituzioni scolastiche",
+     "euro": 51965366,
+     "gruppo": "stato"
+    },
+    {
+     "codice": "2.02.01.09.010",
+     "nome": "Infrastrutture idrauliche",
+     "euro": 49569807,
+     "gruppo": "opere"
+    },
+    {
+     "codice": "1.07.05.01.001",
+     "nome": "Interessi passivi a Ministeri su mutui e altri finanziamenti a medio lungo termine",
+     "euro": 46266831,
+     "gruppo": "debito"
+    },
+    {
+     "codice": "1.03.02.15.999",
+     "nome": "Altre spese per contratti di servizio pubblico",
+     "euro": 45676012,
+     "gruppo": "acquisti"
+    }
+   ]
+  },
+  {
+   "anno": 2026,
+   "ultimoMese": 9,
+   "completo": false,
+   "totale": 5743182694,
+   "contoSanita": 0,
+   "gruppi": {
+    "comuni": 912916699,
+    "province": 232837693,
+    "sanita": 161452955,
+    "stato": 1276888984,
+    "entiRegionali": 307158992,
+    "pensioni": 425665808,
+    "famiglie": 54745991,
+    "imprese": 369699817,
+    "associazioni": 147992116,
+    "personale": 441403168,
+    "acquisti": 593657556,
+    "opere": 207941242,
+    "debito": 94406619,
+    "altro": 516415054
+   },
+   "voci": [
+    {
+     "codice": "1.04.01.01.001",
+     "nome": "Trasferimenti correnti a Ministeri",
+     "euro": 1011501618,
+     "gruppo": "stato"
+    },
+    {
+     "codice": "1.04.01.02.003",
+     "nome": "Trasferimenti correnti a Comuni",
+     "euro": 636118556,
+     "gruppo": "comuni"
+    },
+    {
+     "codice": "1.04.02.01.001",
+     "nome": "Pensioni e rendite",
+     "euro": 379688062,
+     "gruppo": "pensioni"
+    },
+    {
+     "codice": "1.03.02.15.001",
+     "nome": "Contratti di servizio di trasporto pubblico",
+     "euro": 290467182,
+     "gruppo": "acquisti"
+    },
+    {
+     "codice": "1.09.02.01.001",
+     "nome": "Rimborsi di imposte e tasse di natura corrente",
+     "euro": 285305997,
+     "gruppo": "altro"
+    },
+    {
+     "codice": "2.03.01.02.003",
+     "nome": "Contributi agli investimenti a Comuni",
+     "euro": 276798143,
+     "gruppo": "comuni"
+    },
+    {
+     "codice": "1.01.01.01.002",
+     "nome": "Voci stipendiali corrisposte al personale a tempo indeterminato",
+     "euro": 254764509,
+     "gruppo": "personale"
+    },
+    {
+     "codice": "1.04.01.02.011",
+     "nome": "Trasferimenti correnti a Aziende sanitarie locali n.a.f.",
+     "euro": 160681038,
+     "gruppo": "sanita"
+    },
+    {
+     "codice": "1.04.04.01.001",
+     "nome": "Trasferimenti correnti a Istituzioni Sociali Private",
+     "euro": 143205415,
+     "gruppo": "associazioni"
+    },
+    {
+     "codice": "1.04.01.01.004",
+     "nome": "Trasferimenti correnti a Organi Costituzionali e di rilievo costituzionale",
+     "euro": 133619562,
+     "gruppo": "stato"
+    },
+    {
+     "codice": "1.04.03.01.001",
+     "nome": "Trasferimenti correnti a imprese controllate",
+     "euro": 131844637,
+     "gruppo": "imprese"
+    },
+    {
+     "codice": "2.03.03.03.999",
+     "nome": "Contributi agli investimenti a altre Imprese",
+     "euro": 130616514,
+     "gruppo": "imprese"
+    },
+    {
+     "codice": "1.03.02.12.999",
+     "nome": "Altre forme di lavoro flessibile n.a.c.",
+     "euro": 113611158,
+     "gruppo": "acquisti"
+    },
+    {
+     "codice": "1.04.01.02.004",
+     "nome": "Trasferimenti correnti a Citta' metropolitane e Roma capitale",
+     "euro": 87969532,
+     "gruppo": "province"
+    },
+    {
+     "codice": "1.01.02.01.001",
+     "nome": "Contributi obbligatori per il personale",
+     "euro": 84875551,
+     "gruppo": "personale"
+    },
+    {
+     "codice": "1.04.03.99.999",
+     "nome": "Trasferimenti correnti a altre imprese",
+     "euro": 80930934,
+     "gruppo": "imprese"
+    },
+    {
+     "codice": "1.04.01.02.017",
+     "nome": "Trasferimenti correnti a altri enti e agenzie regionali e sub regionali",
+     "euro": 76986144,
+     "gruppo": "entiRegionali"
+    },
+    {
+     "codice": "1.04.01.02.002",
+     "nome": "Trasferimenti correnti a Province",
+     "euro": 73671694,
+     "gruppo": "province"
+    },
+    {
+     "codice": "3.01.01.03.003",
+     "nome": "Acquisizioni di partecipazioni e conferimenti di capitale in altre imprese",
+     "euro": 68500000,
+     "gruppo": "altro"
+    },
+    {
+     "codice": "1.04.01.04.001",
+     "nome": "Trasferimenti correnti a organismi interni e/o unita' locali della amministrazione",
+     "euro": 58848780,
+     "gruppo": "entiRegionali"
+    },
+    {
+     "codice": "1.07.05.04.003",
+     "nome": "Interessi passivi a Cassa Depositi e Prestiti SPA su mutui e altri finanziamenti a medio lungo termine",
+     "euro": 51190347,
+     "gruppo": "debito"
+    },
+    {
+     "codice": "2.03.01.02.999",
+     "nome": "Contributi agli investimenti a altre Amministrazioni Locali n.a.c.",
+     "euro": 49301330,
+     "gruppo": "entiRegionali"
+    },
+    {
+     "codice": "1.04.02.01.002",
+     "nome": "Liquidazioni per fine rapporto di lavoro",
+     "euro": 45977746,
+     "gruppo": "pensioni"
+    },
+    {
+     "codice": "1.04.01.02.019",
+     "nome": "Trasferimenti correnti a Fondazioni e istituzioni liriche locali e a Teatri stabili di iniziativa pubblica",
+     "euro": 39059077,
+     "gruppo": "entiRegionali"
+    },
+    {
+     "codice": "2.03.01.02.004",
+     "nome": "Contributi agli investimenti a Citta' metropolitane e Roma capitale",
+     "euro": 38769597,
+     "gruppo": "province"
+    },
+    {
+     "codice": "2.02.01.01.003",
+     "nome": "Mezzi di trasporto per vie d'acqua",
+     "euro": 36923840,
+     "gruppo": "opere"
+    },
+    {
+     "codice": "1.02.01.01.001",
+     "nome": "Imposta regionale sulle attivita' produttive (IRAP)",
+     "euro": 36090954,
+     "gruppo": "altro"
+    },
+    {
+     "codice": "2.03.01.01.999",
+     "nome": "Contributi agli investimenti a altre Amministrazioni Centrali n.a.c.",
+     "euro": 35940276,
+     "gruppo": "stato"
+    },
+    {
+     "codice": "1.01.01.01.004",
+     "nome": "Indennita' ed altri compensi, esclusi i rimborsi spesa per missione, corrisposti al personale a tempo indeterminato",
+     "euro": 32731763,
+     "gruppo": "personale"
+    },
+    {
+     "codice": "2.03.01.02.002",
+     "nome": "Contributi agli investimenti a Province",
+     "euro": 32426869,
+     "gruppo": "province"
+    },
+    {
+     "codice": "2.03.01.01.008",
+     "nome": "Contributi agli investimenti a Anas S.p.A.",
+     "euro": 32359658,
+     "gruppo": "stato"
+    },
+    {
+     "codice": "1.04.01.01.002",
+     "nome": "Trasferimenti correnti a Ministero dell'Istruzione - Istituzioni scolastiche",
+     "euro": 31778681,
+     "gruppo": "stato"
+    },
+    {
+     "codice": "4.03.01.04.003",
+     "nome": "Rimborso Mutui e altri finanziamenti a medio lungo termine a Cassa Depositi e Prestiti - Gestione CDP SPA",
+     "euro": 29897963,
+     "gruppo": "debito"
+    },
+    {
+     "codice": "1.01.01.01.001",
+     "nome": "Arretrati per anni precedenti corrisposti al personale a tempo indeterminato",
+     "euro": 29872472,
+     "gruppo": "personale"
+    },
+    {
+     "codice": "1.03.02.07.001",
+     "nome": "Locazione di beni immobili",
+     "euro": 29489434,
+     "gruppo": "acquisti"
+    },
+    {
+     "codice": "1.03.02.15.999",
+     "nome": "Altre spese per contratti di servizio pubblico",
+     "euro": 28712043,
+     "gruppo": "acquisti"
+    },
+    {
+     "codice": "1.04.03.02.001",
+     "nome": "Trasferimenti correnti a altre imprese partecipate",
+     "euro": 26274993,
+     "gruppo": "imprese"
+    },
+    {
+     "codice": "1.10.99.99.999",
+     "nome": "Altre spese correnti n.a.c.",
+     "euro": 25623587,
+     "gruppo": "altro"
+    },
+    {
+     "codice": "2.03.01.02.017",
+     "nome": "Contributi agli investimenti a altri enti e agenzie regionali e sub regionali",
+     "euro": 25604972,
+     "gruppo": "entiRegionali"
+    },
+    {
+     "codice": "2.02.02.02.003",
+     "nome": "Foreste",
+     "euro": 25404734,
+     "gruppo": "opere"
+    }
+   ]
+  }
+ ],
+ "enti": [
+  {
+   "tipo": "Città metropolitane",
+   "nome": "Città metropolitana di Catania",
+   "anni": {
+    "2024": 125869857,
+    "2025": 178440888,
+    "2026": 112520245
+   }
+  },
+  {
+   "tipo": "Città metropolitane",
+   "nome": "Città metropolitana di Messina",
+   "anni": {
+    "2024": 102931585,
+    "2025": 133973049,
+    "2026": 76373260
+   }
+  },
+  {
+   "tipo": "Città metropolitane",
+   "nome": "Città metropolitana di Palermo",
+   "anni": {
+    "2024": 160260660,
+    "2025": 194476557,
+    "2026": 139504071
+   }
+  },
+  {
+   "tipo": "Liberi consorzi comunali",
+   "nome": "Libero consorzio di Agrigento",
+   "anni": {
+    "2024": 68739633,
+    "2025": 69943508,
+    "2026": 58633617
+   }
+  },
+  {
+   "tipo": "Liberi consorzi comunali",
+   "nome": "Libero consorzio di Caltanissetta",
+   "anni": {
+    "2024": 36858189,
+    "2025": 40400566,
+    "2026": 30860887
+   }
+  },
+  {
+   "tipo": "Liberi consorzi comunali",
+   "nome": "Libero consorzio di Enna",
+   "anni": {
+    "2024": 38852603,
+    "2025": 32985141,
+    "2026": 27864322
+   }
+  },
+  {
+   "tipo": "Liberi consorzi comunali",
+   "nome": "Libero consorzio di Ragusa",
+   "anni": {
+    "2024": 61890364,
+    "2025": 62878616,
+    "2026": 45482071
+   }
+  },
+  {
+   "tipo": "Liberi consorzi comunali",
+   "nome": "Libero consorzio di Siracusa",
+   "anni": {
+    "2024": 75617299,
+    "2025": 57679171,
+    "2026": 36931507
+   }
+  },
+  {
+   "tipo": "Liberi consorzi comunali",
+   "nome": "Libero consorzio di Trapani",
+   "anni": {
+    "2024": 60193894,
+    "2025": 70936404,
+    "2026": 47433981
+   }
+  },
+  {
+   "tipo": "Aziende sanitarie provinciali",
+   "nome": "ASP di Agrigento",
+   "anni": {
+    "2024": 746952648,
+    "2025": 787794690,
+    "2026": 540556943
+   }
+  },
+  {
+   "tipo": "Aziende sanitarie provinciali",
+   "nome": "ASP di Caltanissetta",
+   "anni": {
+    "2024": 543805641,
+    "2025": 553226596,
+    "2026": 364548121
+   }
+  },
+  {
+   "tipo": "Aziende sanitarie provinciali",
+   "nome": "ASP di Catania",
+   "anni": {
+    "2024": 1547941712,
+    "2025": 1627626589,
+    "2026": 1156147434
+   }
+  },
+  {
+   "tipo": "Aziende sanitarie provinciali",
+   "nome": "ASP di Enna",
+   "anni": {
+    "2024": 373389719,
+    "2025": 403849135,
+    "2026": 278509041
+   }
+  },
+  {
+   "tipo": "Aziende sanitarie provinciali",
+   "nome": "ASP di Messina",
+   "anni": {
+    "2024": 1014826072,
+    "2025": 1126598646,
+    "2026": 815831508
+   }
+  },
+  {
+   "tipo": "Aziende sanitarie provinciali",
+   "nome": "ASP di Palermo",
+   "anni": {
+    "2024": 1841434133,
+    "2025": 1843935299,
+    "2026": 1523133964
+   }
+  },
+  {
+   "tipo": "Aziende sanitarie provinciali",
+   "nome": "ASP di Ragusa",
+   "anni": {
+    "2024": 632431623,
+    "2025": 647568620,
+    "2026": 611834572
+   }
+  },
+  {
+   "tipo": "Aziende sanitarie provinciali",
+   "nome": "ASP di Siracusa",
+   "anni": {
+    "2024": 737036912,
+    "2025": 780558186,
+    "2026": 833219066
+   }
+  },
+  {
+   "tipo": "Aziende sanitarie provinciali",
+   "nome": "ASP di Trapani",
+   "anni": {
+    "2024": 800537193,
+    "2025": 820540455,
+    "2026": 569427862
+   }
+  }
+ ],
+ "estratto": {
+  "repository": "https://github.com/Italian-Builders-Org/DoveVannoINostriSoldi",
+  "commit": "28f11025247d2e634e0c11b49eb2d2ecd599fa60"
+ },
+ "generato": "2026-12-30T00:28:48.534785+00:00"
+}

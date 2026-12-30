@@ -1,0 +1,41 @@
+{
+  "name": "dove-vanno-i-soldi-sicilia",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "node --test \"tests/**/*.test.mjs\"",
+    "controlla:sito": "node scripts/controlla-sito.mjs",
+    "dati:scarica": "bash scripts/scarica-upstream.sh",
+    "dati:comuni": "python3 -I scripts/estrai-comuni.py",
+    "dati:regione": "python3 -I scripts/estrai-regione.py",
+    "dati:pnrr": "python3 -I scripts/estrai-pnrr.py",
+    "dati:aggiorna": "npm run dati:comuni && npm run dati:scarica && npm run dati:regione && npm run dati:pnrr"
+  },
+  "dependencies": {
+    "@vercel/analytics": "2.0.1",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.5.3",
+    "playwright": "1.63.0",
+    "typescript": "^5"
+  },
+  "type": "module",
+  "description": "Dove vanno i soldi dei siciliani: la Regione e tutti i Comuni, con dati ufficiali e fonti verificabili.",
+  "license": "AGPL-3.0-or-later",
+  "engines": {
+    "node": ">=22.19.0"
+  }
+}

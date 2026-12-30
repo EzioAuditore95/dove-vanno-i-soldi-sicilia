@@ -1,0 +1,72 @@
+// Le fonti ufficiali, una sola volta: pagina /fonti e riquadri «Fonte» sotto ogni dato.
+export type Fonte = { nome: string; ente: string; url: string; licenza: string; periodo: string; limiti: string[] };
+
+export const FONTI = {
+  siope: {
+    nome: "Incassi e pagamenti di cassa", ente: "SIOPE, Banca d'Italia e Ragioneria Generale dello Stato", url: "https://www.siope.it/Siope/", licenza: "IODL 2.0 / CC BY",
+    periodo: "2024 e 2025 interi; 2026 fino ai dati pubblicati il 19 dicembre",
+    limiti: [
+      "Sono movimenti di cassa: soldi entrati o usciti nell'anno, anche se riferiti ad anni precedenti.",
+      "Le partite di giro sono soldi che l'ente incassa e gira ad altri: non sono spesa e qui restano a parte.",
+      "Una parte dei movimenti può essere ancora da regolarizzare: finché il tesoriere non li attribuisce a una voce, quella voce risulta più bassa.",
+    ],
+  },
+  regione: {
+    nome: "Pagamenti della Regione e degli altri enti", ente: "SIOPE, Banca d'Italia e Ragioneria Generale dello Stato", url: "https://www.siope.it/Siope/", licenza: "IODL 2.0 / CC BY",
+    periodo: "2024 e 2025 interi; 2026 fino a settembre",
+    limiti: [
+      "I soldi passano da un ente all'altro: i pagamenti della Regione ai Comuni diventano poi spesa dei Comuni. Per questo i totali di enti diversi non si sommano.",
+      "Il conto della sanità della Regione è separato: qui si vede quanto ci viene trasferito, non come viene speso.",
+      "Mancano gli incassi della Regione: non sono ancora in questa prima versione.",
+    ],
+  },
+  ritardi: {
+    nome: "Tempi di pagamento dei fornitori", ente: "MEF, Ragioneria Generale dello Stato", url: "https://www.rgs.mef.gov.it/VERSIONE-I/tempi_di_pagamento_e_debiti_commerciali_delle_pubbliche_amministrazioni/monitoraggio/dati_per_singola_amministrazione/", licenza: "nessuna licenza aperta dichiarata: uso non commerciale con citazione",
+    periodo: "fatture del 2024 e del 2025",
+    limiti: ["È il tempo medio di ritardo pesato sugli importi. Sotto zero il Comune paga prima della scadenza."],
+  },
+  crisi: {
+    nome: "Dissesti e piani di riequilibrio", ente: "Corte dei conti", url: "https://www.corteconti.it/", licenza: "documento pubblico, uso con citazione della fonte",
+    periodo: "situazione al 31 dicembre 2025",
+    limiti: ["Il grafico nazionale della Corte conta 71 dissesti in Sicilia, le tabelle per provincia ne elencano 70: il Comune mancante non è identificabile, quindi qui non compare."],
+  },
+  anac: {
+    nome: "Appalti", ente: "ANAC, con la sede delle imprese dall'elenco operatori di Consip", url: "https://dati.anticorruzione.it/opendata", licenza: "CC BY-SA 4.0",
+    periodo: "procedure e contratti pubblicati nel 2025",
+    limiti: [
+      "Sono importi aggiudicati, non pagamenti, e possono coprire più anni.",
+      "Conta la sede legale dell'impresa: chi ha sede fuori può far lavorare persone del posto, e il contrario.",
+      "Gli importi palesemente sbagliati nella fonte sono corretti o esclusi dal progetto nazionale.",
+    ],
+  },
+  pnrr: {
+    nome: "Progetti PNRR", ente: "Italia Domani (ReGiS)", url: "https://www.italiadomani.gov.it/content/sogei-ng/it/it/catalogo-open-data.html", licenza: "CC BY 4.0",
+    periodo: "estrazione del 13 giugno 2026",
+    limiti: [
+      "È il finanziamento assegnato, non quanto è stato speso.",
+      "Comprende tutti i progetti sul territorio: del Comune, di scuole, ospedali, università e imprese.",
+      "I progetti che la fonte assegna alla Sicilia o a una provincia senza indicare il Comune, circa 2,8 miliardi, restano fuori.",
+    ],
+  },
+  rifiuti: {
+    nome: "Raccolta differenziata", ente: "ISPRA, Catasto nazionale rifiuti", url: "https://www.catasto-rifiuti.isprambiente.it/", licenza: "CC BY 4.0", periodo: "2022 e 2023",
+    limiti: ["Il dato ha più di due anni: la situazione di oggi può essere diversa."],
+  },
+  redditi: {
+    nome: "Redditi dichiarati", ente: "MEF, Dipartimento delle Finanze", url: "https://www1.finanze.gov.it/finanze/analisi_stat/public/index.php?opendata=yes", licenza: "CC BY 3.0", periodo: "redditi 2024, dichiarazioni 2025",
+    limiti: ["Il reddito medio riguarda chi presenta la dichiarazione, non le famiglie.", "Dove una fascia ha meno di quattro persone il MEF la oscura: in quel caso le quote mancano."],
+  },
+  personale: {
+    nome: "Dipendenti dei Comuni", ente: "Ragioneria Generale dello Stato, Conto annuale", url: "https://contoannuale.rgs.mef.gov.it/", licenza: "CC BY 3.0", periodo: "dal 2015 al 2024",
+    limiti: ["Conta tempo indeterminato e contratti flessibili. Non comprende chi lavora per società o cooperative esterne."],
+  },
+  patrimonio: {
+    nome: "Immobili pubblici", ente: "MEF, censimento degli immobili pubblici", url: "https://www.de.mef.gov.it/it/attivita_istituzionali/patrimonio_pubblico/censimento_immobili_pubblici/", licenza: "CC BY 4.0", periodo: "censimento 2023",
+    limiti: ["Sono i beni che il Comune ha dichiarato, terreni compresi: quelli non dichiarati non compaiono."],
+  },
+  popolazione: {
+    nome: "Popolazione ed età", ente: "ISTAT", url: "https://www.istat.it/", licenza: "uso con citazione della fonte", periodo: "31 dicembre, fino al 2024",
+    limiti: ["L'indice di vecchiaia conta le persone di 65 anni e più ogni 100 ragazzi fino a 14 anni."],
+  },
+} as const satisfies Record<string, Fonte>;
+export type ChiaveFonte = keyof typeof FONTI;
