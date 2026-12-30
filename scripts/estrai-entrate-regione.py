@@ -14,6 +14,7 @@ import io
 import json
 import ssl
 import sys
+import time
 import urllib.error
 import urllib.request
 import zipfile
@@ -42,6 +43,7 @@ GRUPPI = [
 ]
 # Da regolarizzare, anticipazioni di cassa e partite di giro: non sono entrate proprie.
 FUORI = ("0", "7", "9")
+TENTATIVI = 3
 
 
 def contesto_ssl():
@@ -57,16 +59,21 @@ def scarica(nome: str) -> Path | None:
     CACHE.mkdir(parents=True, exist_ok=True)
     dest = CACHE / nome
     tmp = dest.with_suffix(".part")
-    try:
-        with urllib.request.urlopen(urllib.request.Request(f"{BASE}/{nome}", headers=UA), timeout=300, context=contesto_ssl()) as r, open(tmp, "wb") as f:
-            while blocco := r.read(1 << 20):
-                f.write(blocco)
-    except urllib.error.HTTPError as e:
-        if e.code == 404:
-            return None
-        raise
-    tmp.replace(dest)
-    return dest
+    for tentativo in range(TENTATIVI):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(f"{BASE}/{nome}", headers=UA), timeout=90, context=contesto_ssl()) as r, open(tmp, "wb") as f:
+                while blocco := r.read(1 << 20):
+                    f.write(blocco)
+            tmp.replace(dest)
+            return dest
+        except urllib.error.HTTPError as e:
+            if e.code == 404:
+                return None
+            raise
+        except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
+            print(f"  {nome}: {e}", flush=True)
+            time.sleep(10 * 2**tentativo)
+    sys.exit(f"SIOPE non risponde dopo {TENTATIVI} tentativi: restano i dati precedenti")
 
 
 def righe(percorso: Path, prefisso: str):
