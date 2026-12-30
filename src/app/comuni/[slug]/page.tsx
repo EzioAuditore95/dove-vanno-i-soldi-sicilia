@@ -1,20 +1,24 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BarList } from "@/components/bar-list";
 import { CentoMonete } from "@/components/cento-monete";
+import { CondividiCartolina } from "@/components/condividi-cartolina";
 import { Fonte } from "@/components/fonte";
 import { IndicePagina } from "@/components/indice-pagina";
 import { ElencoInsights } from "@/components/insights";
 import { LineChart } from "@/components/line-chart";
 import { RichiestaAccesso } from "@/components/richiesta-accesso";
 import { Simulatore } from "@/components/simulatore";
+import { cartolinaDi, chiaviFonti, descriviCartolina } from "@/lib/cartolina";
 import { comuneDaSlug, comuni, comuniMappa, comuniVicini, contesto, dati, flussi, indicatori, inMappa, insightsDelComune, nomeProvincia, pecDi, pnrr, popolazione, rendiconti, scenariDi, v, type VoceFlusso } from "@/lib/dati";
 import { FONTI } from "@/lib/fonti";
 import { articolo, data, euro, euroCompatto, frase, numero, percentuale } from "@/lib/format";
 import { ANNO_CASSA, fascia, nomeFascia, nonClassificati, QUOTA_NON_CLASSIFICATA, REGOLE } from "@/lib/insights";
 import { formatta, medianaRegione } from "@/lib/mappa";
 import { anniGuardati, medianaRendiconti, moneteDi, PARAMETRI, quotaRiscossa, settoriDi, ultimoRendiconto } from "@/lib/rendiconti";
+import { SITE_URL } from "@/lib/regione";
 import { giovani, saldoComuni, totale } from "@/lib/popolazione";
 import { serviziDi, soggiornoETurismo } from "@/lib/servizi";
 import type { Flussi, Rendiconto, VoceRiscossa } from "@/lib/tipi";
@@ -63,6 +67,7 @@ export default async function ComunePage({ params }: PageProps<"/comuni/[slug]">
   const daChiedere = insights.filter((i) => i.tono === "attenzione").map((i) => ({ regola: i.regola, titolo: i.titolo, fonte: FONTI[REGOLE.find((x) => x.id === i.regola)!.fonte].ente }));
   const pec = pecDi(c);
   const base = scenariDi(c);
+  const cartolina = cartolinaDi(c, contesto(c));
   const storico = rendiconti.anni.map((anno) => ({ anno, dati: rendiconti.comuni[c.istat][anno] }));
   const RIGHE_CONTI: [string, (x: Rendiconto) => string][] = [
     ["Avanzo libero (+) o disavanzo (−)", (x) => (x.disponibile !== null && x.disponibile > 0 ? "+" : "") + euro(x.disponibile).replace("-", "−")],
@@ -90,8 +95,9 @@ export default async function ComunePage({ params }: PageProps<"/comuni/[slug]">
           Nel {ANNO_CASSA} il Comune ha speso <strong>{euro(correnti)} per abitante</strong> per funzionare e <strong>{euro(v(c, "investimenti", ANNO_CASSA, true))}</strong> per opere e altri investimenti. Qui lo confrontiamo con i{" "}
           {numero(simili.length)} Comuni siciliani {nomeFascia(fascia(c.abitanti))}.
         </p>
+        <p><a className="btn btn-primary" href="#cartolina">Condividi la cartolina</a></p>
       </section>
-      <IndicePagina voci={[["insights", "Cosa emerge"], ["soldi", "Entrate e uscite"], ["anni", "Anno per anno"], ["conti", "I conti"], ["servizi", "Servizi"], ["scenari", "E se…?"], ["confronto", "Confronto"], ["appalti", "Appalti"], ["pnrr", "PNRR"], ["movimenti", "Chi resta e chi parte"], ["persone", "Persone"], ...(daChiedere.length > 0 ? [["chiedi", "Chiedi"] as [string, string]] : [])]} />
+      <IndicePagina voci={[["insights", "Cosa emerge"], ["soldi", "Entrate e uscite"], ["anni", "Anno per anno"], ["conti", "I conti"], ["servizi", "Servizi"], ["scenari", "E se…?"], ["confronto", "Confronto"], ["appalti", "Appalti"], ["pnrr", "PNRR"], ["movimenti", "Chi resta e chi parte"], ["persone", "Persone"], ...(daChiedere.length > 0 ? [["chiedi", "Chiedi"] as [string, string]] : []), ["cartolina", "Condividi"]]} />
 
       <section className="section" id="insights">
         <div className="section-head">
@@ -459,6 +465,21 @@ export default async function ComunePage({ params }: PageProps<"/comuni/[slug]">
           </p>
         </section>
       )}
+
+      <section className="section" id="cartolina">
+        <div className="section-head">
+          <h2>La cartolina da condividere</h2>
+          <p>I numeri chiave di {c.nome} in un&apos;immagine, pronta per WhatsApp e i social. Le voci sono le stesse per tutti i Comuni; se un dato manca, si passa al successivo dell&apos;elenco.</p>
+        </div>
+        <div className="cartolina">
+          <Image src={`/comuni/${c.slug}/cartolina.png`} width={1080} height={1350} alt={descriviCartolina(c.nome, cartolina)} unoptimized />
+          <div>
+            <CondividiCartolina nome={c.nome} immagine={`/comuni/${c.slug}/cartolina.png`} file={`${c.slug}-dove-vanno-i-soldi.png`} link={`${SITE_URL}/comuni/${c.slug}`} />
+            <p className="note">Il link mostra già un&apos;anteprima con i numeri. Se condividi l&apos;immagine da sola, aggiungi il link: lì ci sono fonti e limiti.</p>
+            <Fonte di={chiaviFonti(cartolina)} limiti={false} />
+          </div>
+        </div>
+      </section>
 
       <section className="section" id="vicini">
         <h2>Altri Comuni di dimensione simile</h2>

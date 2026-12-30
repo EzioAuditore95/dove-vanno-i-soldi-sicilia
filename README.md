@@ -46,6 +46,10 @@ Il racconto a scorrimento della home (una bolla per Comune) sta in `src/lib/racc
 
 Dagli insights «da guardare» ogni scheda prepara il testo di una richiesta di accesso civico: i documenti da chiedere per ogni regola sono in `src/lib/accesso-civico.ts`. Il sito non invia e non conserva nulla.
 
+## Cartolina
+
+Ogni scheda ha un'immagine da condividere (`/comuni/[nome]/cartolina.png`) e un'anteprima per i link (`opengraph-image`). I numeri sono i primi quattro disponibili di un elenco fisso, uguale per tutti: `src/lib/cartolina.ts`. Il disegno è in `src/lib/immagine-cartolina.tsx`, con i caratteri in `assets/caratteri/` (licenza OFL). Le immagini si creano alla prima richiesta, non durante la build.
+
 ## Servizi e popolazione
 
 La spesa per servizio (mensa, asili, autobus, turismo…) viene dai programmi di bilancio dei rendiconti: l'elenco sta in `PROGRAMMI` di `scripts/estrai-rendiconti.py` e, con i nomi semplici, in `src/lib/servizi.ts`. Un servizio senza spesa si scrive «nessuna spesa registrata», mai «assente».
