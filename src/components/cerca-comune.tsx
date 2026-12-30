@@ -9,7 +9,8 @@ import { normalizza } from "@/lib/tabella";
 export type VoceComune = { slug: string; nome: string; provincia: string; abitanti: number };
 
 /** Ricerca del Comune per nome: chi inizia con le lettere scritte viene prima, poi il più grande. */
-export function CercaComune({ comuni }: { comuni: VoceComune[] }) {
+export function CercaComune({ comuni, etichetta = "Cerca il tuo Comune", sezione }: { comuni: VoceComune[]; etichetta?: string; /** Sezione della scheda da aprire. */ sezione?: string }) {
+  const indirizzo = (slug: string) => `/comuni/${slug}${sezione ? `#${sezione}` : ""}`;
   const id = useId();
   const router = useRouter();
   const [q, setQ] = useState("");
@@ -27,16 +28,16 @@ export function CercaComune({ comuni }: { comuni: VoceComune[] }) {
       role="search"
       onSubmit={(e) => {
         e.preventDefault();
-        if (trovati[0]) router.push(`/comuni/${trovati[0].slug}`);
+        if (trovati[0]) router.push(indirizzo(trovati[0].slug));
       }}
     >
-      <label htmlFor={id}>Cerca il tuo Comune</label>
+      <label htmlFor={id}>{etichetta}</label>
       <input id={id} className="input" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Per esempio: Modica" autoComplete="off" />
       {testo && (
         <ul className="suggerimenti" aria-label="Comuni trovati">
           {trovati.map((c) => (
             <li key={c.slug}>
-              <Link href={`/comuni/${c.slug}`} prefetch={false}>
+              <Link href={indirizzo(c.slug)} prefetch={false}>
                 <strong>{c.nome}</strong>
                 <small>
                   {c.provincia} · {numero(c.abitanti)} abitanti

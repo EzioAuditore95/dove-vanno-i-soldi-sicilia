@@ -741,6 +741,21 @@ textarea.fb-input { resize: vertical; min-height: 160px; line-height: 1.5; }
 .regola summary .conta { margin-left: auto; font-family: var(--font-display); font-size: 22px; color: var(--data); white-space: nowrap; }
 .elenco-comuni { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 14px; }
 .elenco-comuni a { display: inline-flex; min-height: 32px; align-items: center; }
+/* ---------------------------------------------------------------- «E se…?»: leve e scenari */
+.simulatore { display: grid; gap: var(--space-4); }
+.sim-scenari { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.sim-scenari button { font: inherit; font-size: 15px; font-weight: 700; min-height: 44px; padding: 4px 18px; border: 2px solid var(--line); border-radius: 999px; background: var(--raised); color: var(--text); cursor: pointer; transition: border-color 0.2s var(--ease); }
+.sim-scenari button:hover { border-color: var(--data); }
+.sim-scenari button[aria-pressed="true"] { background: var(--data); border-color: var(--data); color: var(--raised); }
+.sim-scenari button:disabled { cursor: default; border-style: dashed; border-color: var(--line); background: none; color: var(--muted); }
+.sim-scenari small { font-weight: 400; margin-left: 6px; }
+.cursore { display: grid; gap: 2px; }
+.cursore label { font-weight: 700; }
+.cursore .v { font-size: 20px; }
+.cursore input { width: 100%; height: 44px; margin: 0; accent-color: var(--data); cursor: pointer; }
+.discesa { margin: 0; }
+.discesa .partenza { fill: var(--data-2); }
+.discesa .ipotesi { fill: var(--data); transition: opacity 0.15s; }
 /* Ricerca del Comune: sta nella fascia rossa. */
 .cerca-comune { position: relative; max-width: 560px; margin-top: var(--space-2); }
 .cerca-comune label { display: block; font-weight: 700; margin-bottom: 6px; }
