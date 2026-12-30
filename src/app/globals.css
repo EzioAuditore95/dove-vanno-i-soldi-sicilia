@@ -434,6 +434,9 @@ th[aria-sort="ascending"] .tc-freccia, th[aria-sort="descending"] .tc-freccia { 
 .alert-list a span { font-size: 13.5px; color: var(--on-brand-2); }
 .alert-band > a { color: var(--on-brand-accent); font-weight: 700; }
 
+.conti { display: grid; gap: var(--space-3); margin: 0; }
+.conti > div { display: flex; justify-content: space-between; gap: var(--space-4); border-bottom: 1px solid var(--line-soft); padding-bottom: var(--space-3); }
+.conti dd { margin: 0; font-weight: 700; white-space: nowrap; }
 .panel.good { border-left: 6px solid var(--data); }
 
 /* ---------------------------------------------------------------- condivisione */

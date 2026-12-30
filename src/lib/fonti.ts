@@ -17,7 +17,24 @@ export const FONTI = {
     limiti: [
       "I soldi passano da un ente all'altro: i pagamenti della Regione ai Comuni diventano poi spesa dei Comuni. Per questo i totali di enti diversi non si sommano.",
       "Il conto della sanità della Regione è separato: qui si vede quanto ci viene trasferito, non come viene speso.",
-      "Mancano gli incassi della Regione: non sono ancora in questa prima versione.",
+    ],
+  },
+  entrateRegione: {
+    nome: "Incassi della Regione", ente: "SIOPE, Banca d'Italia e Ragioneria Generale dello Stato", url: "https://www.siope.it/Siope/", licenza: "IODL 2.0 / CC BY",
+    periodo: "2024 e 2025 interi; 2026 non ancora chiuso",
+    limiti: [
+      "Sono soldi entrati nell'anno, anche se riferiti ad anni precedenti. Partite di giro, anticipi di cassa e somme da regolarizzare restano fuori.",
+      "La differenza tra incassi e pagamenti di un anno non è un avanzo né un disavanzo: quelli li stabilisce il rendiconto della Regione.",
+    ],
+  },
+  rendiconti: {
+    nome: "Rendiconti dei Comuni", ente: "MEF, Ragioneria Generale dello Stato (OpenBDAP)", url: "https://openbdap.rgs.mef.gov.it/", licenza: "nessuna licenza indicata accanto ai file: uso con citazione della fonte",
+    periodo: "rendiconti dal 2023 al 2025; per ogni Comune si usa il più recente tra 2024 e 2025",
+    limiti: [
+      "Manca chi non ha trasmesso il rendiconto, spesso chi è in dissesto. I confronti si fanno solo tra chi c'è, nello stesso anno.",
+      "La quota incassata conta i soldi arrivati entro il 31 dicembre: una parte del resto arriva dopo. Chi registra solo quello che incassa risulta vicino al 100%.",
+      "La spesa per settore è quella impegnata, cioè decisa e vincolata nell'anno: non coincide con i pagamenti di cassa SIOPE.",
+      "Il disavanzo può comprendere le anticipazioni di liquidità ricevute dallo Stato per pagare i vecchi debiti, che si restituiscono in molti anni.",
     ],
   },
   ritardi: {

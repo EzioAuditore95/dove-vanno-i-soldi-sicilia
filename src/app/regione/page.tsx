@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import { BarList } from "@/components/bar-list";
 import { Fonte } from "@/components/fonte";
 import { IndicePagina } from "@/components/indice-pagina";
-import { regione, riepilogoRegione } from "@/lib/dati";
+import { entrateRegione, regione, riepilogoRegione } from "@/lib/dati";
 import { euro, euroCompatto, euroMln, nomeMese, percentuale } from "@/lib/format";
 import { REGIONE } from "@/lib/regione";
 
-export const metadata: Metadata = { title: `Come spende la ${REGIONE.ente}`, description: "I pagamenti della Regione Siciliana voce per voce, e quelli di aziende sanitarie, Città metropolitane e Liberi consorzi." };
+export const metadata: Metadata = { title: `I soldi della ${REGIONE.ente}`, description: "Incassi e pagamenti della Regione Siciliana voce per voce, e i pagamenti di aziende sanitarie, Città metropolitane e Liberi consorzi." };
 
 export default function RegionePage() {
   const chiusi = regione.anni.filter((a) => a.completo);
@@ -15,6 +15,11 @@ export default function RegionePage() {
   const inCorso = regione.anni.find((x) => !x.completo);
   const nomi = new Map(regione.gruppi.map((g) => [g.id, g.nome]));
   const gruppi = Object.entries(a.gruppi).sort((x, y) => Number(x[0] === "altro") - Number(y[0] === "altro") || y[1] - x[1]);
+  const entrate = entrateRegione.anni.filter((x) => x.completo).at(-1)!;
+  const entrateInCorso = entrateRegione.anni.find((x) => !x.completo);
+  const nomiEntrate = new Map(entrateRegione.gruppi.map((g) => [g.id, g.nome]));
+  const gruppiEntrate = Object.entries(entrate.gruppi).sort((x, y) => y[1] - x[1]);
+  const etichettaEntrate = (x: number) => (x === entrateInCorso?.anno ? `${x}, non chiuso` : String(x));
   const tipi = [...new Set(regione.enti.map((e) => e.tipo))];
   const anni = regione.anni.map((x) => x.anno);
   const etichetta = (x: number) => (x === inCorso?.anno ? `${x}, fino a ${nomeMese(inCorso.ultimoMese)}` : String(x));
@@ -29,7 +34,66 @@ export default function RegionePage() {
           Sono {euro(a.totale / riepilogoRegione.abitanti)} per ogni siciliano{prima && <>. Nel {prima.anno} erano {euroCompatto(prima.totale)}</>}. A parte, la Regione ha girato {euroCompatto(a.contoSanita)} al suo conto separato per la sanità.
         </p>
       </section>
-      <IndicePagina voci={[["voci", "Per che cosa"], ["anni", "Anno per anno"], ["dettaglio", "I pagamenti più grandi"], ["enti", "Sanità e altri enti"]]} />
+      <IndicePagina voci={[["entrate", "Da dove arrivano"], ["voci", "Per che cosa"], ["anni", "Anno per anno"], ["dettaglio", "I pagamenti più grandi"], ["enti", "Sanità e altri enti"]]} />
+
+      <section className="section" id="entrate">
+        <div className="section-head">
+          <h2>Da dove arrivano i soldi</h2>
+          <p>
+            Nel {entrate.anno} la Regione ha incassato <strong>{euroCompatto(entrate.totale)}</strong>, {euro(entrate.totale / riepilogoRegione.abitanti)} per ogni siciliano.
+          </p>
+        </div>
+        <div className="panel">
+          <BarList label={`Incassi del ${entrate.anno} per provenienza`} items={gruppiEntrate.filter(([, x]) => x > 0).map(([id, x]) => ({ id, label: nomiEntrate.get(id), value: x, display: euroCompatto(x), sub: `${percentuale((100 * x) / entrate.totale, 1)} del totale` }))} />
+        </div>
+        <div className="table-wrap" tabIndex={0}>
+          <table>
+            <caption>Gli incassi anno per anno.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Provenienza</th>
+                {entrateRegione.anni.map((x) => <th key={x.anno} scope="col" className="n">{etichettaEntrate(x.anno)}</th>)}
+              </tr>
+            </thead>
+            <tbody>
+              {gruppiEntrate.map(([id]) => (
+                <tr key={id}>
+                  <td>{nomiEntrate.get(id)}</td>
+                  {entrateRegione.anni.map((x) => <td key={x.anno} className="n">{euroMln(x.gruppi[id])}</td>)}
+                </tr>
+              ))}
+              <tr className="me">
+                <td>Totale</td>
+                {entrateRegione.anni.map((x) => <td key={x.anno} className="n">{euroMln(x.totale)}</td>)}
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div className="table-wrap" tabIndex={0}>
+          <table>
+            <caption>Le quindici voci più alte del {entrate.anno}, con il nome usato nella classificazione ufficiale.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Voce ufficiale</th>
+                <th scope="col">Provenienza</th>
+                <th scope="col" className="n">Importo</th>
+              </tr>
+            </thead>
+            <tbody>
+              {entrate.voci.slice(0, 15).map((x) => (
+                <tr key={x.codice}>
+                  <td>
+                    {x.nome.replace(/ n\.\s?a\.\s?[cf]\.$/, "")} <span className="muted">{x.codice}</span>
+                  </td>
+                  <td>{nomiEntrate.get(x.gruppo)}</td>
+                  <td className="n">{euroMln(x.euro)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <Fonte di="entrateRegione" />
+      </section>
 
       <section className="section" id="voci">
         <h2>Per che cosa paga</h2>

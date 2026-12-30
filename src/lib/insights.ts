@@ -2,13 +2,14 @@
 // Un insight dice dove guardare e che cosa chiedere: non è un'accusa né un voto.
 // Funzioni pure: i test le eseguono con Node sui dati reali.
 import { mediana, presenti } from "./calcoli.ts";
-import { articolo, euro, numero, percentuale } from "./format.ts";
-import type { Comune, DatiComuni } from "./tipi.ts";
+import { articolo, euro, euroCompatto, numero, percentuale } from "./format.ts";
+import { anniGuardati, disavanzoPerAbitante, medianaRendiconti, quotaRiscossa, ultimoRendiconto } from "./rendiconti.ts";
+import type { Comune, DatiComuni, DatiRendiconti } from "./tipi.ts";
 
 export type Tono = "attenzione" | "positivo" | "contesto";
 export type Insight = { regola: string; tono: Tono; titolo: string; testo: string; domanda?: string };
 export type Regola = { id: string; tono: Tono; nome: string; soglia: string; fonte: IdFonte; valuta: (c: Comune, x: Contesto) => Omit<Insight, "regola" | "tono"> | null };
-export type IdFonte = "siope" | "ritardi" | "crisi" | "anac" | "pnrr" | "rifiuti" | "personale" | "patrimonio" | "popolazione";
+export type IdFonte = "siope" | "ritardi" | "crisi" | "anac" | "pnrr" | "rifiuti" | "personale" | "patrimonio" | "popolazione" | "rendiconti";
 
 /** Ultimo anno intero dei dati di cassa: l'anno in corso non si confronta mai con uno intero. */
 export const ANNO_CASSA = 2025;
@@ -43,10 +44,10 @@ export function nonClassificati(c: Comune, d: DatiComuni, anno = ANNO_CASSA): { 
   return { incassi: quota("in", valore(c, d, "incassi", anno)), pagamenti: quota("out", valore(c, d, "spesa", anno)) };
 }
 
-export type Contesto = { dati: DatiComuni; simili: Comune[]; medianaSimili: (id: string, anno?: number, per?: boolean) => number };
+export type Contesto = { dati: DatiComuni; rendiconti: DatiRendiconti; simili: Comune[]; medianaSimili: (id: string, anno?: number, per?: boolean) => number };
 
 /** I Comuni della stessa fascia di abitanti, lui compreso, con le mediane già calcolate una volta sola. */
-export function creaContesti(d: DatiComuni): (c: Comune) => Contesto {
+export function creaContesti(d: DatiComuni, rendiconti: DatiRendiconti): (c: Comune) => Contesto {
   const contesti = new Map<number, Contesto>();
   return (c) => {
     const f = fascia(c.abitanti);
@@ -56,6 +57,7 @@ export function creaContesti(d: DatiComuni): (c: Comune) => Contesto {
       const memoria = new Map<string, number>();
       x = {
         dati: d,
+        rendiconti,
         simili,
         medianaSimili: (id, anno, per = false) => {
           const chiave = `${id} ${anno} ${per}`;
@@ -92,6 +94,56 @@ export const REGOLE: readonly Regola[] = [
     valuta: (c) => {
       const p = c.crisi?.find((k) => k[0] === "R");
       return p ? { titolo: "Il Comune segue un piano per evitare il dissesto", testo: `Il piano di riequilibrio, avviato nel ${p[1].join(" e nel ")}, spalma i debiti su più anni in cambio di conti controllati dalla Corte dei conti.`, domanda: "Gli obiettivi del piano sono stati rispettati nell'ultimo anno?" } : null;
+    },
+  },
+  {
+    id: "rendiconto-assente", tono: "attenzione", nome: "Comuni senza rendiconto recente", soglia: "Nessun rendiconto degli ultimi due anni pubblicati nella banca dati OpenBDAP", fonte: "rendiconti",
+    valuta: (c, x) => {
+      if (ultimoRendiconto(c, x.rendiconti)) return null;
+      const anni = anniGuardati(x.rendiconti);
+      return { titolo: `Mancano i rendiconti del ${anni.join(" e del ")}`, testo: `Il rendiconto dice come si è chiuso l'anno, e va approvato entro il 30 aprile successivo. Nella banca dati dello Stato quelli di questo Comune non risultano.${c.crisi ? " Un Comune con una procedura di crisi può avere tempi diversi." : ""}`, domanda: "I rendiconti sono stati approvati? Se sì, dove si leggono; se no, quando arriveranno?" };
+    },
+  },
+  {
+    id: "deficitario", tono: "attenzione", nome: "Comuni strutturalmente deficitari", soglia: "Almeno 4 degli 8 parametri di legge fuori soglia nell'ultimo rendiconto (art. 242 del TUEL)", fonte: "rendiconti",
+    valuta: (c, x) => {
+      const r = ultimoRendiconto(c, x.rendiconti);
+      const p = r?.dati.parametri;
+      return r && p?.deficitario ? { titolo: `${numero(p.fuori.length)} parametri di legge su 8 fuori soglia`, testo: `Con almeno 4 parametri fuori soglia la legge considera il Comune strutturalmente deficitario, e scattano controlli su assunzioni e costi dei servizi. Il dato è del rendiconto ${r.anno}.`, domanda: "Quali misure sono previste per rientrare nelle soglie?" } : null;
+    },
+  },
+  {
+    id: "disavanzo", tono: "attenzione", nome: "Disavanzo alto", soglia: "Almeno 300 euro di disavanzo per abitante nell'ultimo rendiconto", fonte: "rendiconti",
+    valuta: (c, x) => {
+      const r = ultimoRendiconto(c, x.rendiconti);
+      const v = r && disavanzoPerAbitante(c, r.dati);
+      return r && v !== null && v >= 300 ? { titolo: `Disavanzo di ${euro(v)} per abitante`, testo: `Tolti i soldi accantonati e quelli già vincolati, a fine ${r.anno} mancavano ${euroCompatto(-r.dati.disponibile!)}. Il Comune deve recuperarli negli anni successivi, quindi con meno risorse per i servizi.`, domanda: "In quanti anni si recupera il disavanzo, e quanto pesa ogni anno?" } : null;
+    },
+  },
+  {
+    id: "tari-bassa", tono: "attenzione", nome: "TARI incassata poco nell'anno", soglia: "Meno del 40% della TARI dell'anno incassata entro dicembre, nell'ultimo rendiconto", fonte: "rendiconti",
+    valuta: (c, x) => {
+      const r = ultimoRendiconto(c, x.rendiconti);
+      const v = quotaRiscossa(r?.dati, "tari");
+      if (!r || v === null || v >= 40) return null;
+      const m = medianaRendiconti(x.simili, x.rendiconti, r.anno, (k) => quotaRiscossa(k, "tari"));
+      const [dovuta, incassata] = r.dati.riscossione.tari!;
+      return { titolo: `Entro l'anno incassa ${articolo("il", percentuale(v))}${percentuale(v)} della TARI`, testo: `Nel ${r.anno} sono entrati ${euroCompatto(incassata)} su ${euroCompatto(dovuta)}; nei Comuni simili il valore di mezzo è ${percentuale(m)}. Una parte può arrivare dopo, soprattutto se le bollette partono tardi.`, domanda: "Quanta TARI degli anni passati manca ancora, e come si recupera?" };
+    },
+  },
+  {
+    id: "tari-alta", tono: "positivo", nome: "TARI incassata bene nell'anno", soglia: "Almeno il 70% della TARI dell'anno incassata entro dicembre, nell'ultimo rendiconto", fonte: "rendiconti",
+    valuta: (c, x) => {
+      const r = ultimoRendiconto(c, x.rendiconti);
+      const v = quotaRiscossa(r?.dati, "tari");
+      return r && v !== null && v >= 70 ? { titolo: `Entro l'anno incassa ${articolo("il", percentuale(v))}${percentuale(v)} della TARI`, testo: `Nei Comuni simili il valore di mezzo è ${percentuale(medianaRendiconti(x.simili, x.rendiconti, r.anno, (k) => quotaRiscossa(k, "tari")))}. Il dato è del rendiconto ${r.anno}.` } : null;
+    },
+  },
+  {
+    id: "debiti-fuori-bilancio", tono: "attenzione", nome: "Molti debiti fuori bilancio", soglia: "Debiti fuori bilancio riconosciuti oltre l'1% della spesa nell'ultimo rendiconto (parametro 6 di legge)", fonte: "rendiconti",
+    valuta: (c, x) => {
+      const r = ultimoRendiconto(c, x.rendiconti);
+      return r?.dati.parametri?.fuori.includes(6) ? { titolo: "Ha riconosciuto molti debiti fuori bilancio", testo: `Nel ${r.anno} hanno superato l'1% della spesa. Sono spese nate senza la copertura prevista, spesso per sentenze o lavori urgenti, che il Consiglio comunale deve approvare dopo.`, domanda: "Da quali cause o lavori nascono questi debiti?" } : null;
     },
   },
   {
