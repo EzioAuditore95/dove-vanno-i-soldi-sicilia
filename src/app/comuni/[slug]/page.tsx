@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BarList } from "@/components/bar-list";
+import { CentoMonete } from "@/components/cento-monete";
 import { Fonte } from "@/components/fonte";
 import { IndicePagina } from "@/components/indice-pagina";
 import { ElencoInsights } from "@/components/insights";
@@ -13,7 +14,7 @@ import { FONTI } from "@/lib/fonti";
 import { articolo, data, euro, euroCompatto, frase, numero, percentuale } from "@/lib/format";
 import { ANNO_CASSA, fascia, nomeFascia, nonClassificati, QUOTA_NON_CLASSIFICATA, REGOLE } from "@/lib/insights";
 import { formatta, medianaRegione } from "@/lib/mappa";
-import { anniGuardati, medianaRendiconti, PARAMETRI, quotaRiscossa, settoriDi, ultimoRendiconto } from "@/lib/rendiconti";
+import { anniGuardati, medianaRendiconti, moneteDi, PARAMETRI, quotaRiscossa, settoriDi, ultimoRendiconto } from "@/lib/rendiconti";
 import type { Rendiconto, VoceRiscossa } from "@/lib/tipi";
 
 export const dynamicParams = false;
@@ -52,6 +53,7 @@ export default async function ComunePage({ params }: PageProps<"/comuni/[slug]">
     return quota === null ? [] : [{ id, label: nome, value: quota, display: percentuale(quota), ref: medianaRendiconti(simili, rendiconti, rend.anno, (x) => quotaRiscossa(x, id)), sub: `${euroCompatto(incassato)} su ${euroCompatto(accertato)}` }];
   }) : [];
   const settori = rend ? settoriDi(c, simili, rendiconti, rend.anno) : [];
+  const monete = rend && moneteDi(c, simili, rendiconti, rend.anno);
   const daChiedere = insights.filter((i) => i.tono === "attenzione").map((i) => ({ regola: i.regola, titolo: i.titolo, fonte: FONTI[REGOLE.find((x) => x.id === i.regola)!.fonte].ente }));
   const pec = pecDi(c);
   const base = scenariDi(c);
@@ -174,6 +176,14 @@ export default async function ComunePage({ params }: PageProps<"/comuni/[slug]">
                 )}
               </div>
             </div>
+            {monete && (
+              <div className="panel" id="monete">
+                <h3>Dove vanno 100 euro del Comune</h3>
+                <p>Ogni moneta è un euro ogni cento di spesa corrente del {rend.anno}. A confronto, la media di {numero(monete.simili)} Comuni simili.</p>
+                <CentoMonete voci={monete.voci} />
+                <p className="note">Importi arrotondati all&apos;euro. Conta come si divide la spesa, non quanto è grande: gli euro per abitante sono qui sotto. Una quota diversa può dipendere da servizi gestiti insieme ad altri Comuni.</p>
+              </div>
+            )}
             <div className="panel">
               <h3>In quali settori spende</h3>
               <BarList label={`Spesa corrente ${rend.anno} per settore, per abitante`} items={settori.filter((x) => x.corrente > 0).map((x) => ({ id: x.codice, label: x.nome, value: x.perAbitante, display: `${euro(x.perAbitante)} a testa`, ref: x.medianaSimili, sub: `${euroCompatto(x.corrente)}${x.investimenti > 0 ? `, più ${euroCompatto(x.investimenti)} di investimenti` : ""}` }))} />

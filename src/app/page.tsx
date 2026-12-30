@@ -2,6 +2,7 @@ import Link from "next/link";
 import { BarList } from "@/components/bar-list";
 import { CercaComune } from "@/components/cerca-comune";
 import { Fonte } from "@/components/fonte";
+import { Racconto } from "@/components/racconto";
 import { comuni, emerge, regione, riepilogoProvince, riepilogoRegione } from "@/lib/dati";
 import { articolo, euro, euroCompatto, numero, percentuale } from "@/lib/format";
 import { ANNO_CASSA, descriviRitardo } from "@/lib/insights";
@@ -22,6 +23,8 @@ export default function Home() {
         <p className="lead">Quanto spendono la Regione e il tuo Comune, per che cosa, e che cosa vale la pena di chiedere a chi amministra.</p>
         <CercaComune comuni={comuni.map(({ slug, nome, provincia, abitanti }) => ({ slug, nome, provincia, abitanti }))} />
       </section>
+
+      <Racconto />
 
       <section className="section" id="numeri">
         <h2>La Sicilia in quattro numeri</h2>

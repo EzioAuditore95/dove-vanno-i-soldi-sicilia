@@ -42,6 +42,8 @@ Limiti noti: mancano le entrate della Regione e le aziende ospedaliere; una part
 
 Regole e soglie sono in `src/lib/insights.ts`: fisse, uguali per tutti, confrontate con i Comuni siciliani della stessa fascia di abitanti. Un dato insolito non è un'accusa.
 
+Il racconto a scorrimento della home (una bolla per Comune) sta in `src/lib/racconto.ts`: posizioni e numeri delle frasi si ricalcolano dai dati a ogni build. Le «100 monete» delle schede sono in `src/lib/rendiconti.ts`.
+
 Dagli insights «da guardare» ogni scheda prepara il testo di una richiesta di accesso civico: i documenti da chiedere per ogni regola sono in `src/lib/accesso-civico.ts`. Il sito non invia e non conserva nulla.
 
 ## Scenari
