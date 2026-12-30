@@ -14,6 +14,7 @@ const PRINCIPALI: readonly Voce[] = [
   ["/comuni", "I Comuni"],
   ["/mappa", "Mappa"],
   ["/cosa-emerge", "Cosa emerge"],
+  ["/scenari", "E se…?"],
 ];
 
 /** Voci raccolte in gruppi: a tendina sul computer, con il titolo del gruppo sul telefono. */

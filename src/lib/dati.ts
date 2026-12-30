@@ -9,6 +9,7 @@ import { mediana, presenti, somma } from "@/lib/calcoli";
 import { ANNO_CASSA, creaContesti, insightsDi, REGOLE, valore, type Insight } from "@/lib/insights";
 import type { ComuneMappa, Confini, Indicatore } from "@/lib/mappa";
 import { quotaRiscossa } from "@/lib/rendiconti";
+import { baseScenari } from "@/lib/scenari";
 import type { Comune, DatiComuni, DatiPnrr, DatiRegione, DatiRendiconti } from "@/lib/tipi";
 
 export const dati = comuniJson as unknown as DatiComuni;
@@ -25,6 +26,8 @@ export const comuneDaSlug = (slug: string) => perSlug.get(slug);
 export const contesto = creaContesti(dati, rendiconti);
 const insights = new Map(comuni.map((c) => [c.istat, insightsDi(c, contesto(c))]));
 export const insightsDelComune = (c: Comune): Insight[] => insights.get(c.istat)!;
+/** Il punto di partenza del simulatore, null senza un rendiconto recente. */
+export const scenariDi = (c: Comune) => baseScenari(c, contesto(c).simili, rendiconti);
 export const nomeProvincia = (sigla: string) => dati.province.find((p) => p.sigla === sigla)!.nome;
 export const v = (c: Comune, id: string, anno?: number, per = false) => valore(c, dati, id, anno, per);
 

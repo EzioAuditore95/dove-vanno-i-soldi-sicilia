@@ -7,7 +7,8 @@ import { IndicePagina } from "@/components/indice-pagina";
 import { ElencoInsights } from "@/components/insights";
 import { LineChart } from "@/components/line-chart";
 import { RichiestaAccesso } from "@/components/richiesta-accesso";
-import { comuneDaSlug, comuni, comuniMappa, comuniVicini, contesto, dati, flussi, indicatori, inMappa, insightsDelComune, nomeProvincia, pecDi, pnrr, rendiconti, v, type VoceFlusso } from "@/lib/dati";
+import { Simulatore } from "@/components/simulatore";
+import { comuneDaSlug, comuni, comuniMappa, comuniVicini, contesto, dati, flussi, indicatori, inMappa, insightsDelComune, nomeProvincia, pecDi, pnrr, rendiconti, scenariDi, v, type VoceFlusso } from "@/lib/dati";
 import { FONTI } from "@/lib/fonti";
 import { articolo, data, euro, euroCompatto, frase, numero, percentuale } from "@/lib/format";
 import { ANNO_CASSA, fascia, nomeFascia, nonClassificati, QUOTA_NON_CLASSIFICATA, REGOLE } from "@/lib/insights";
@@ -53,6 +54,7 @@ export default async function ComunePage({ params }: PageProps<"/comuni/[slug]">
   const settori = rend ? settoriDi(c, simili, rendiconti, rend.anno) : [];
   const daChiedere = insights.filter((i) => i.tono === "attenzione").map((i) => ({ regola: i.regola, titolo: i.titolo, fonte: FONTI[REGOLE.find((x) => x.id === i.regola)!.fonte].ente }));
   const pec = pecDi(c);
+  const base = scenariDi(c);
   const storico = rendiconti.anni.map((anno) => ({ anno, dati: rendiconti.comuni[c.istat][anno] }));
   const RIGHE_CONTI: [string, (x: Rendiconto) => string][] = [
     ["Avanzo libero (+) o disavanzo (−)", (x) => (x.disponibile !== null && x.disponibile > 0 ? "+" : "") + euro(x.disponibile).replace("-", "−")],
@@ -75,7 +77,7 @@ export default async function ComunePage({ params }: PageProps<"/comuni/[slug]">
           {numero(simili.length)} Comuni siciliani {nomeFascia(fascia(c.abitanti))}.
         </p>
       </section>
-      <IndicePagina voci={[["insights", "Cosa emerge"], ["soldi", "Entrate e uscite"], ["anni", "Anno per anno"], ["conti", "I conti"], ["confronto", "Confronto"], ["appalti", "Appalti"], ["pnrr", "PNRR"], ["persone", "Persone"], ...(daChiedere.length > 0 ? [["chiedi", "Chiedi"] as [string, string]] : [])]} />
+      <IndicePagina voci={[["insights", "Cosa emerge"], ["soldi", "Entrate e uscite"], ["anni", "Anno per anno"], ["conti", "I conti"], ["scenari", "E se…?"], ["confronto", "Confronto"], ["appalti", "Appalti"], ["pnrr", "PNRR"], ["persone", "Persone"], ...(daChiedere.length > 0 ? [["chiedi", "Chiedi"] as [string, string]] : [])]} />
 
       <section className="section" id="insights">
         <div className="section-head">
@@ -203,6 +205,24 @@ export default async function ComunePage({ params }: PageProps<"/comuni/[slug]">
           </p>
         )}
         <Fonte di="rendiconti" />
+      </section>
+
+      <section className="section" id="scenari">
+        <div className="section-head">
+          <h2>E se…?</h2>
+          <p>
+            <strong>Sono ipotesi, non previsioni.</strong> Muovi le leve e guarda che cosa cambierebbe nei conti di {c.nome}, se tutto il resto restasse com&apos;è nel rendiconto{base && ` ${base.anno}`}. <Link href="/scenari#metodo">Come si calcola</Link>
+          </p>
+        </div>
+        {base ? (
+          <>
+            {c.crisi?.some((k) => k[0] === "D") && <p className="callout warn"><strong>Il Comune è in dissesto.</strong> I debiti vecchi li gestisce una commissione a parte e qui non ci sono: la strada vera è più lunga di quella simulata.</p>}
+            <Simulatore base={base} abitanti={c.abitanti} settori={settori.filter((x) => ["04", "10", "12"].includes(x.codice) && x.corrente > 0).map((x) => ({ nome: x.nome, spesa: x.corrente }))} />
+          </>
+        ) : (
+          <p className="callout warn">Senza un rendiconto recente manca il punto di partenza: per {c.nome} non si può simulare nulla.</p>
+        )}
+        <Fonte di="rendiconti" limiti={false} />
       </section>
 
       <section className="section" id="confronto">
