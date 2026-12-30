@@ -74,6 +74,10 @@ export const FONTI = {
     nome: "Immobili pubblici", ente: "MEF, censimento degli immobili pubblici", url: "https://www.de.mef.gov.it/it/attivita_istituzionali/patrimonio_pubblico/censimento_immobili_pubblici/", licenza: "CC BY 4.0", periodo: "censimento 2023",
     limiti: ["Sono i beni che il Comune ha dichiarato, terreni compresi: quelli non dichiarati non compaiono."],
   },
+  recapiti: {
+    nome: "PEC dei Comuni", ente: "AgID, Indice dei domicili digitali della Pubblica Amministrazione (IndicePA)", url: "https://indicepa.gov.it/ipa-dati/dataset/enti", licenza: "CC BY 4.0", periodo: "elenco aggiornato ogni giorno, letto ogni lunedì",
+    limiti: ["Se il Comune ha più indirizzi si usa quello del protocollo, altrimenti il primo dell'elenco. Lo comunica il Comune stesso."],
+  },
   popolazione: {
     nome: "Popolazione ed età", ente: "ISTAT", url: "https://www.istat.it/", licenza: "uso con citazione della fonte", periodo: "31 dicembre, fino al 2024",
     limiti: ["L'indice di vecchiaia conta le persone di 65 anni e più ogni 100 ragazzi fino a 14 anni."],

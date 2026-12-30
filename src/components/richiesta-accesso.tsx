@@ -4,10 +4,10 @@ import { useState } from "react";
 import { richiestaAccesso, type VoceRichiesta } from "@/lib/accesso-civico";
 
 /** Si scelgono gli insights, il testo si compone da sé: si copia o si apre nella posta. Il sito non invia nulla. */
-export function RichiestaAccesso({ comune, voci }: { comune: string; voci: VoceRichiesta[] }) {
+export function RichiestaAccesso({ comune, pec, voci }: { comune: string; pec: string | null; voci: VoceRichiesta[] }) {
   const [scelte, setScelte] = useState<string[]>([voci[0].regola]);
   const [esito, setEsito] = useState("");
-  const richiesta = richiestaAccesso(comune, voci.filter((v) => scelte.includes(v.regola)));
+  const richiesta = richiestaAccesso(comune, pec, voci.filter((v) => scelte.includes(v.regola)));
   const vuota = scelte.length === 0;
   return (
     <div className="panel richiesta">

@@ -29,12 +29,13 @@ export type Richiesta = { oggetto: string; testo: string; mailto: string };
 
 const minuscola = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
 
-export function richiestaAccesso(comune: string, voci: readonly VoceRichiesta[]): Richiesta {
+export function richiestaAccesso(comune: string, pec: string | null, voci: readonly VoceRichiesta[]): Richiesta {
   const oggetto = "Richiesta di accesso civico generalizzato (art. 5, comma 2, D.Lgs. 33/2013)";
   // Due insights possono chiedere lo stesso documento: si scrive una volta sola.
   const documenti = [...new Set(voci.flatMap((v) => DOCUMENTI[v.regola] ?? []))];
   const testo = [
     `Al Comune di ${comune}`,
+    ...(pec ? [`PEC: ${pec}`] : []),
     "",
     `Oggetto: ${oggetto}`,
     "",
@@ -55,5 +56,5 @@ export function richiestaAccesso(comune: string, voci: readonly VoceRichiesta[])
     "",
     "Allegato: copia di un documento d'identità (non serve con la firma digitale o dalla propria PEC).",
   ].join("\n");
-  return { oggetto, testo, mailto: `mailto:?subject=${encodeURIComponent(oggetto)}&body=${encodeURIComponent(testo)}` };
+  return { oggetto, testo, mailto: `mailto:${pec ?? ""}?subject=${encodeURIComponent(oggetto)}&body=${encodeURIComponent(testo)}` };
 }

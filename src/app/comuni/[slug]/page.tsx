@@ -7,7 +7,7 @@ import { IndicePagina } from "@/components/indice-pagina";
 import { ElencoInsights } from "@/components/insights";
 import { LineChart } from "@/components/line-chart";
 import { RichiestaAccesso } from "@/components/richiesta-accesso";
-import { comuneDaSlug, comuni, comuniMappa, comuniVicini, contesto, dati, flussi, indicatori, inMappa, insightsDelComune, nomeProvincia, pnrr, rendiconti, v, type VoceFlusso } from "@/lib/dati";
+import { comuneDaSlug, comuni, comuniMappa, comuniVicini, contesto, dati, flussi, indicatori, inMappa, insightsDelComune, nomeProvincia, pecDi, pnrr, rendiconti, v, type VoceFlusso } from "@/lib/dati";
 import { FONTI } from "@/lib/fonti";
 import { articolo, data, euro, euroCompatto, frase, numero, percentuale } from "@/lib/format";
 import { ANNO_CASSA, fascia, nomeFascia, nonClassificati, QUOTA_NON_CLASSIFICATA, REGOLE } from "@/lib/insights";
@@ -52,6 +52,7 @@ export default async function ComunePage({ params }: PageProps<"/comuni/[slug]">
   }) : [];
   const settori = rend ? settoriDi(c, simili, rendiconti, rend.anno) : [];
   const daChiedere = insights.filter((i) => i.tono === "attenzione").map((i) => ({ regola: i.regola, titolo: i.titolo, fonte: FONTI[REGOLE.find((x) => x.id === i.regola)!.fonte].ente }));
+  const pec = pecDi(c);
   const storico = rendiconti.anni.map((anno) => ({ anno, dati: rendiconti.comuni[c.istat][anno] }));
   const RIGHE_CONTI: [string, (x: Rendiconto) => string][] = [
     ["Avanzo libero (+) o disavanzo (−)", (x) => (x.disponibile !== null && x.disponibile > 0 ? "+" : "") + euro(x.disponibile).replace("-", "−")],
@@ -333,9 +334,9 @@ export default async function ComunePage({ params }: PageProps<"/comuni/[slug]">
               Chiunque può chiedere al Comune dati e documenti, senza dire perché: è l&apos;accesso civico generalizzato (<a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2013-03-14;33~art5">art. 5 del D.Lgs. 33/2013</a>). Il Comune deve rispondere entro 30 giorni. Qui il testo è già pronto.
             </p>
           </div>
-          <RichiestaAccesso comune={c.nome} voci={daChiedere} />
+          <RichiestaAccesso comune={c.nome} pec={pec} voci={daChiedere} />
           <p className="note">
-            Completa le parti tra parentesi quadre e invia il testo all&apos;ufficio protocollo. L&apos;indirizzo è sul sito del Comune o nell&apos;<a href="https://indicepa.gov.it/">Indice delle pubbliche amministrazioni</a>. Se il Comune rifiuta o non risponde, puoi chiedere il riesame al suo Responsabile della prevenzione della corruzione e della trasparenza. Questo sito non invia e non conserva nulla.
+            Completa le parti tra parentesi quadre e invia il testo {pec ? <>alla PEC del Comune, <strong>{pec}</strong></> : "all'ufficio protocollo del Comune"} (fonte: <Link href="/fonti#recapiti">Indice delle pubbliche amministrazioni</Link>). Da una casella normale una PEC può non ricevere il messaggio: in quel caso usa la tua PEC o consegna la richiesta al protocollo. Se il Comune rifiuta o non risponde, puoi chiedere il riesame al suo Responsabile della prevenzione della corruzione e della trasparenza. Questo sito non invia e non conserva nulla.
           </p>
         </section>
       )}
