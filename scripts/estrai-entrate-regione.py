@@ -31,10 +31,9 @@ UA = {"User-Agent": "Mozilla/5.0 (compatible; dove-vanno-i-soldi-civico)"}
 
 # Per ogni codice vale il primo gruppo il cui prefisso corrisponde (piano dei conti, D.Lgs. 118/2011).
 GRUPPI = [
-    ("sanita", "Tributi destinati alla sanità", ["1.01.02"]),
     ("tributi", "Imposte e tasse", ["1"]),
     ("stato", "Dallo Stato e da altre amministrazioni centrali", ["2.01.01.01", "4.02.01.01", "4.03.01.01", "4.03.10.01"]),
-    ("ue", "Dall'Unione europea", ["2.01.05", "4.02.05", "4.03.12"]),
+    ("ue", "Dall'Unione europea", ["2.01.05", "4.02.05", "4.03.14"]),
     ("trasferimenti", "Da altri enti, imprese e famiglie", ["2", "4.02", "4.03"]),
     ("servizi", "Tariffe, concessioni, multe e rimborsi", ["3"]),
     ("beni", "Vendite e altre entrate per investimenti", ["4"]),
@@ -43,6 +42,9 @@ GRUPPI = [
 ]
 # Da regolarizzare, anticipazioni di cassa e partite di giro: non sono entrate proprie.
 FUORI = ("0", "7", "9")
+# Il giro dal conto della sanità a quello ordinario. Negli anni in cui c'è, i tributi per la sanità
+# passano da un conto separato; dove manca (2026) restano nel conto ordinario e il totale non si confronta.
+CONTO_SANITA = "9.01.99.04.001"
 TENTATIVI = 3
 
 
@@ -110,7 +112,7 @@ def main():
             print(f"- SIOPE entrate {anno}: non ancora pubblicato")
             continue
         usati.append({"url": f"{BASE}/{nome}", "sha256": hashlib.sha256(z.read_bytes()).hexdigest()})
-        voci, gruppi, titoli, mese = Counter(), defaultdict(int), Counter(), 0
+        voci, gruppi, titoli, mese, sanita = Counter(), defaultdict(int), Counter(), 0, 0
         # Righe: [codice ente, anno, mese, codice gestionale, importo in centesimi]
         for r in righe(z, "ENTRATE_"):
             if r[0] != ente:
@@ -118,6 +120,8 @@ def main():
             codice, cent = r[3], int(r[4])
             mese = max(mese, int(r[2]))
             titoli[codice[0]] += cent
+            if codice == CONTO_SANITA:
+                sanita += cent
             if codice.startswith(FUORI):
                 continue
             voci[codice] += cent
@@ -130,11 +134,12 @@ def main():
             "ultimoMese": mese,
             "completo": mese == 12 and anno < oggi.year,
             "totale": round(sum(voci.values()) / 100),
+            "contoSanita": round(sanita / 100),
             "gruppi": {g: round(gruppi[g] / 100) for g, _, _ in GRUPPI},
             "voci": [{"codice": k, "nome": nomi.get(k, ("Voce senza nome",))[0], "euro": round(v / 100), "gruppo": gruppo(k)} for k, v in voci.most_common(40)],
         })
-    if not any(a["completo"] for a in anni):
-        sys.exit("SIOPE entrate: nessun anno completo")
+    if not any(a["completo"] and a["contoSanita"] for a in anni):
+        sys.exit("SIOPE entrate: nessun anno completo e confrontabile")
     payload = {"id": "entrate-regione", "titolo": f"Gli incassi della {CONFIG['ente']}", "gruppi": [{"id": g, "nome": n} for g, n, _ in GRUPPI], "anni": anni}
     if OUT.exists():
         prima = json.loads(OUT.read_text(encoding="utf-8"))

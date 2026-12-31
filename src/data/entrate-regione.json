@@ -1,0 +1,834 @@
+{
+ "id": "entrate-regione",
+ "titolo": "Gli incassi della Regione Siciliana",
+ "gruppi": [
+  {
+   "id": "tributi",
+   "nome": "Imposte e tasse"
+  },
+  {
+   "id": "stato",
+   "nome": "Dallo Stato e da altre amministrazioni centrali"
+  },
+  {
+   "id": "ue",
+   "nome": "Dall'Unione europea"
+  },
+  {
+   "id": "trasferimenti",
+   "nome": "Da altri enti, imprese e famiglie"
+  },
+  {
+   "id": "servizi",
+   "nome": "Tariffe, concessioni, multe e rimborsi"
+  },
+  {
+   "id": "beni",
+   "nome": "Vendite e altre entrate per investimenti"
+  },
+  {
+   "id": "crediti",
+   "nome": "Crediti riscossi e attività finanziarie"
+  },
+  {
+   "id": "prestiti",
+   "nome": "Nuovi prestiti"
+  }
+ ],
+ "anni": [
+  {
+   "anno": 2024,
+   "ultimoMese": 12,
+   "completo": true,
+   "totale": 9887488263,
+   "contoSanita": 6884281591,
+   "gruppi": {
+    "tributi": 7488882203,
+    "stato": 1482063674,
+    "ue": 148176354,
+    "trasferimenti": 39938879,
+    "servizi": 661372810,
+    "beni": 2048298,
+    "crediti": 65006046,
+    "prestiti": 0
+   },
+   "voci": [
+    {
+     "codice": "1.01.03.01.001",
+     "nome": "Imposta sul reddito delle persone fisiche (ex IRPEF) riscossa a seguito dell'attivita' ordinaria di gestione",
+     "euro": 6405167519,
+     "gruppo": "tributi"
+    },
+    {
+     "codice": "2.01.01.01.001",
+     "nome": "Trasferimenti correnti da Ministeri",
+     "euro": 1010370564,
+     "gruppo": "stato"
+    },
+    {
+     "codice": "4.02.01.01.001",
+     "nome": "Contributi agli investimenti da Ministeri",
+     "euro": 396238075,
+     "gruppo": "stato"
+    },
+    {
+     "codice": "1.01.03.98.001",
+     "nome": "Altre imposte sostitutive n.a.c. riscosse a seguito dell'attivita' ordinaria di gestione",
+     "euro": 379777417,
+     "gruppo": "tributi"
+    },
+    {
+     "codice": "1.01.03.37.001",
+     "nome": "Proventi da lotto, lotterie e altri giochi riscossi a seguito dell'attivita' ordinaria di gestione",
+     "euro": 239534912,
+     "gruppo": "tributi"
+    },
+    {
+     "codice": "3.05.99.99.999",
+     "nome": "Altre entrate correnti n.a.c.",
+     "euro": 186633412,
+     "gruppo": "servizi"
+    },
+    {
+     "codice": "1.01.03.95.001",
+     "nome": "Altre accise n.a.c. riscosse a seguito dell'attivita' ordinaria di gestione",
+     "euro": 170241225,
+     "gruppo": "tributi"
+    },
+    {
+     "codice": "3.02.02.99.001",
+     "nome": "Altre entrate derivanti dall'attivita' di controllo e repressione di irregolarita' e illeciti delle famiglie n.a.c.",
+     "euro": 131125232,
+     "gruppo": "servizi"
+    },
+    {
+     "codice": "1.01.03.99.001",
+     "nome": "Altri tributi devoluti e regolati alle autonomie speciali n.a.c. riscossi a seguito dell'attivita' ordinaria di gestione",
+     "euro": 118650042,
+     "gruppo": "tributi"
+    },
+    {
+     "codice": "3.05.02.03.002",
+     "nome": "Entrate da rimborsi, recuperi e restituzioni di somme non dovute o incassate in eccesso da Amministrazioni Locali",
+     "euro": 100052256,
+     "gruppo": "servizi"
+    },
+    {
+     "codice": "3.02.02.01.999",
+     "nome": "Proventi da altre multe, ammende, sanzioni e oblazioni a carico delle famiglie",
+     "euro": 91476002,
+     "gruppo": "servizi"
+    },
+    {
+     "codice": "4.02.05.03.001",
+     "nome": "Fondo europeo di sviluppo regionale (FESR)",
+     "euro": 69330135,
+     "gruppo": "ue"
+    },
+    {
+     "codice": "2.01.05.01.005",
+     "nome": "Fondo Sociale Europeo (FSE)",
+     "euro": 67022358,
+     "gruppo": "ue"
+    },
+    {
+     "codice": "5.04.03.99.999",
+     "nome": "Altre entrate per riduzione di altre attivita' finanziarie verso altre Imprese",
+     "euro": 58833624,
+     "gruppo": "crediti"
+    },
+    {
+     "codice": "1.01.02.04.001",
+     "nome": "Addizionale IRPEF - Sanita'",
+     "euro": 45565752,
+     "gruppo": "tributi"
+    },
+    {
+     "codice": "1.01.02.01.001",
+     "nome": "Imposta regionale sulle attivita' produttive - IRAP - Sanita'",
+     "euro": 40789508,
+     "gruppo": "tributi"
+    },
+    {
+     "codice": "1.01.03.36.001",
+     "nome": "Imposta unica sui concorsi pronostici e sulle scommesse riscossa a seguito dell'attivita' ordinaria di gestione",
+     "euro": 35710809,
+     "gruppo": "tributi"
+    },
+    {
+     "codice": "3.02.02.01.002",
+     "nome": "Proventi da multe e sanzioni per violazioni delle norme di polizia amministrativa a carico delle famiglie",
+     "euro": 26582428,
+     "gruppo": "servizi"
+    },
+    {
+     "codice": "3.01.03.01.003",
+     "nome": "Proventi da concessioni su beni",
+     "euro": 25344469,
+     "gruppo": "servizi"
+    },
+    {
+     "codice": "2.01.01.04.001",
+     "nome": "Trasferimenti correnti da organismi interni e/o unita' locali della amministrazione",
+     "euro": 24253928,
+     "gruppo": "trasferimenti"
+    },
+    {
+     "codice": "2.01.01.01.002",
+     "nome": "Trasferimenti correnti da Ministero dell'Istruzione - Istituzioni Scolastiche",
+     "euro": 22251321,
+     "gruppo": "stato"
+    },
+    {
+     "codice": "4.03.10.01.003",
+     "nome": "Altri trasferimenti in conto capitale da Presidenza del Consiglio dei Ministri",
+     "euro": 18854219,
+     "gruppo": "stato"
+    },
+    {
+     "codice": "3.02.03.99.001",
+     "nome": "Altre entrate derivanti dall'attivita' di controllo e repressione delle irregolarita' e degli illeciti delle imprese n.a.c.",
+     "euro": 15981648,
+     "gruppo": "servizi"
+    },
+    {
+     "codice": "3.01.02.01.027",
+     "nome": "Proventi da consulenze",
+     "euro": 15238077,
+     "gruppo": "servizi"
+    },
+    {
+     "codice": "3.01.03.02.001",
+     "nome": "Fitti di terreni e diritti di sfruttamento di giacimenti e risorse naturali",
+     "euro": 12630925,
+     "gruppo": "servizi"
+    },
+    {
+     "codice": "3.01.02.01.033",
+     "nome": "Proventi da rilascio documenti e diritti di cancelleria",
+     "euro": 12586473,
+     "gruppo": "servizi"
+    },
+    {
+     "codice": "3.05.02.03.005",
+     "nome": "Entrate da rimborsi, recuperi e restituzioni di somme non dovute o incassate in eccesso da Imprese",
+     "euro": 11519233,
+     "gruppo": "servizi"
+    },
+    {
+     "codice": "2.01.01.01.003",
+     "nome": "Trasferimenti correnti da Presidenza del Consiglio dei Ministri",
+     "euro": 11501483,
+     "gruppo": "stato"
+    },
+    {
+     "codice": "1.01.01.99.001",
+     "nome": "Altre imposte, tasse e proventi assimilati n.a.c. riscosse a seguito dell'attivita' ordinaria di gestione",
+     "euro": 10594889,
+     "gruppo": "tributi"
+    },
+    {
+     "codice": "2.01.01.01.999",
+     "nome": "Trasferimenti correnti da altre Amministrazioni Centrali n.a.c.",
+     "euro": 10388702,
+     "gruppo": "stato"
+    },
+    {
+     "codice": "4.03.14.01.001",
+     "nome": "Altri trasferimenti in conto capitale dall'Unione Europea",
+     "euro": 9006240,
+     "gruppo": "ue"
+    },
+    {
+     "codice": "1.01.03.34.001",
+     "nome": "Imposta di bollo riscossa a seguito dell'attivita' ordinaria di gestione",
+     "euro": 8633375,
+     "gruppo": "tributi"
+    },
+    {
+     "codice": "4.03.12.99.999",
+     "nome": "Altri trasferimenti in conto capitale da altre Imprese",
+     "euro": 6985811,
+     "gruppo": "trasferimenti"
+    },
+    {
+     "codice": "2.01.02.01.001",
+     "nome": "Trasferimenti correnti da famiglie",
+     "euro": 6225251,
+     "gruppo": "trasferimenti"
+    },
+    {
+     "codice": "1.01.01.59.001",
+     "nome": "Tributo speciale per il deposito in discarica dei rifiuti solidi riscosso a seguito dell'attivita' ordinaria di gestione",
+     "euro": 5983165,
+     "gruppo": "tributi"
+    },
+    {
+     "codice": "4.02.01.01.999",
+     "nome": "Contributi agli investimenti da altre Amministrazioni Centrali n.a.c.",
+     "euro": 5733579,
+     "gruppo": "stato"
+    },
+    {
+     "codice": "4.02.01.01.003",
+     "nome": "Contributi agli investimenti da Presidenza del Consiglio dei Ministri",
+     "euro": 4578162,
+     "gruppo": "stato"
+    },
+    {
+     "codice": "3.05.02.03.004",
+     "nome": "Entrate da rimborsi, recuperi e restituzioni di somme non dovute o incassate in eccesso da Famiglie",
+     "euro": 4210286,
+     "gruppo": "servizi"
+    },
+    {
+     "codice": "3.01.02.01.035",
+     "nome": "Proventi da autorizzazioni",
+     "euro": 4002572,
+     "gruppo": "servizi"
+    },
+    {
+     "codice": "5.02.04.01.001",
+     "nome": "Riscossione crediti di breve termine a tasso agevolato da Istituzioni Sociali Private",
+     "euro": 4000000,
+     "gruppo": "crediti"
+    }
+   ]
+  },
+  {
+   "anno": 2025,
+   "ultimoMese": 12,
+   "completo": true,
+   "totale": 9760165071,
+   "contoSanita": 6841407258,
+   "gruppi": {
+    "tributi": 6933886746,
+    "stato": 1268989592,
+    "ue": 807605668,
+    "trasferimenti": 36813326,
+    "servizi": 673110138,
+    "beni": 2996256,
+    "crediti": 36763345,
+    "prestiti": 0
+   },
+   "voci": [
+    {
+     "codice": "1.01.03.01.001",
+     "nome": "Imposta sul reddito delle persone fisiche (ex IRPEF) riscossa a seguito dell'attivita' ordinaria di gestione",
+     "euro": 4208013579,
+     "gruppo": "tributi"
+    },
+    {
+     "codice": "1.01.03.21.001",
+     "nome": "Imposta sul valore aggiunto (IVA) sugli scambi interni riscossa a seguito dell'attivita' ordinaria di gestione",
+     "euro": 816367604,
+     "gruppo": "tributi"
+    },
+    {
+     "codice": "2.01.01.01.001",
+     "nome": "Trasferimenti correnti da Ministeri",
+     "euro": 769260993,
+     "gruppo": "stato"
+    },
+    {
+     "codice": "4.02.05.03.001",
+     "nome": "Fondo europeo di sviluppo regionale (FESR)",
+     "euro": 619945588,
+     "gruppo": "ue"
+    },
+    {
+     "codice": "1.01.03.02.001",
+     "nome": "Imposta sul reddito delle societa' (ex IRPEG) riscosse a seguito dell'attivita' ordinaria di gestione",
+     "euro": 440526987,
+     "gruppo": "tributi"
+    },
+    {
+     "codice": "4.02.01.01.001",
+     "nome": "Contributi agli investimenti da Ministeri",
+     "euro": 430307971,
+     "gruppo": "stato"
+    },
+    {
+     "codice": "1.01.03.98.001",
+     "nome": "Altre imposte sostitutive n.a.c. riscosse a seguito dell'attivita' ordinaria di gestione",
+     "euro": 410682530,
+     "gruppo": "tributi"
+    },
+    {
+     "codice": "1.01.03.37.001",
+     "nome": "Proventi da lotto, lotterie e altri giochi riscossi a seguito dell'attivita' ordinaria di gestione",
+     "euro": 264905788,
+     "gruppo": "tributi"
+    },
+    {
+     "codice": "1.01.03.95.001",
+     "nome": "Altre accise n.a.c. riscosse a seguito dell'attivita' ordinaria di gestione",
+     "euro": 180939535,
+     "gruppo": "tributi"
+    },
+    {
+     "codice": "3.05.99.99.999",
+     "nome": "Altre entrate correnti n.a.c.",
+     "euro": 180793102,
+     "gruppo": "servizi"
+    },
+    {
+     "codice": "1.01.03.99.001",
+     "nome": "Altri tributi devoluti e regolati alle autonomie speciali n.a.c. riscossi a seguito dell'attivita' ordinaria di gestione",
+     "euro": 150644716,
+     "gruppo": "tributi"
+    },
+    {
+     "codice": "3.02.02.99.001",
+     "nome": "Altre entrate derivanti dall'attivita' di controllo e repressione di irregolarita' e illeciti delle famiglie n.a.c.",
+     "euro": 147006803,
+     "gruppo": "servizi"
+    },
+    {
+     "codice": "1.01.03.34.001",
+     "nome": "Imposta di bollo riscossa a seguito dell'attivita' ordinaria di gestione",
+     "euro": 114215544,
+     "gruppo": "tributi"
+    },
+    {
+     "codice": "1.01.01.50.001",
+     "nome": "Tassa di circolazione dei veicoli a motore (tassa automobilistica) riscosse a seguito dell'attivita' ordinaria di gestione",
+     "euro": 109362816,
+     "gruppo": "tributi"
+    },
+    {
+     "codice": "3.02.02.01.999",
+     "nome": "Proventi da altre multe, ammende, sanzioni e oblazioni a carico delle famiglie",
+     "euro": 109062370,
+     "gruppo": "servizi"
+    },
+    {
+     "codice": "2.01.05.01.005",
+     "nome": "Fondo Sociale Europeo (FSE)",
+     "euro": 89814619,
+     "gruppo": "ue"
+    },
+    {
+     "codice": "1.01.03.33.001",
+     "nome": "Imposta di registro riscossa a seguito dell'attivita' ordinaria di gestione",
+     "euro": 83844773,
+     "gruppo": "tributi"
+    },
+    {
+     "codice": "1.01.03.97.001",
+     "nome": "Altre ritenute n.a.c. riscosse a seguito dell'attivita' ordinaria di gestione",
+     "euro": 50623711,
+     "gruppo": "tributi"
+    },
+    {
+     "codice": "3.05.02.03.002",
+     "nome": "Entrate da rimborsi, recuperi e restituzioni di somme non dovute o incassate in eccesso da Amministrazioni Locali",
+     "euro": 42938713,
+     "gruppo": "servizi"
+    },
+    {
+     "codice": "4.03.14.01.001",
+     "nome": "Altri trasferimenti in conto capitale dall'Unione Europea",
+     "euro": 41650098,
+     "gruppo": "ue"
+    },
+    {
+     "codice": "1.01.03.36.001",
+     "nome": "Imposta unica sui concorsi pronostici e sulle scommesse riscossa a seguito dell'attivita' ordinaria di gestione",
+     "euro": 39279518,
+     "gruppo": "tributi"
+    },
+    {
+     "codice": "3.05.02.03.005",
+     "nome": "Entrate da rimborsi, recuperi e restituzioni di somme non dovute o incassate in eccesso da Imprese",
+     "euro": 39031296,
+     "gruppo": "servizi"
+    },
+    {
+     "codice": "2.01.05.01.004",
+     "nome": "Fondo europeo di sviluppo regionale (FESR)",
+     "euro": 35376339,
+     "gruppo": "ue"
+    },
+    {
+     "codice": "3.02.02.01.002",
+     "nome": "Proventi da multe e sanzioni per violazioni delle norme di polizia amministrativa a carico delle famiglie",
+     "euro": 29284400,
+     "gruppo": "servizi"
+    },
+    {
+     "codice": "1.01.03.35.001",
+     "nome": "Imposta ipotecaria riscossa a seguito dell'attivita' ordinaria di gestione",
+     "euro": 26575955,
+     "gruppo": "tributi"
+    },
+    {
+     "codice": "2.01.01.04.001",
+     "nome": "Trasferimenti correnti da organismi interni e/o unita' locali della amministrazione",
+     "euro": 24507171,
+     "gruppo": "trasferimenti"
+    },
+    {
+     "codice": "3.01.03.01.003",
+     "nome": "Proventi da concessioni su beni",
+     "euro": 23697633,
+     "gruppo": "servizi"
+    },
+    {
+     "codice": "3.01.02.01.035",
+     "nome": "Proventi da autorizzazioni",
+     "euro": 22403575,
+     "gruppo": "servizi"
+    },
+    {
+     "codice": "2.01.01.01.002",
+     "nome": "Trasferimenti correnti da Ministero dell'Istruzione - Istituzioni Scolastiche",
+     "euro": 21986318,
+     "gruppo": "stato"
+    },
+    {
+     "codice": "2.01.01.01.003",
+     "nome": "Trasferimenti correnti da Presidenza del Consiglio dei Ministri",
+     "euro": 20637559,
+     "gruppo": "stato"
+    },
+    {
+     "codice": "5.04.03.99.999",
+     "nome": "Altre entrate per riduzione di altre attivita' finanziarie verso altre Imprese",
+     "euro": 16774424,
+     "gruppo": "crediti"
+    },
+    {
+     "codice": "4.02.05.02.001",
+     "nome": "Fondo europeo per la pesca (FEP)",
+     "euro": 16152622,
+     "gruppo": "ue"
+    },
+    {
+     "codice": "3.01.02.01.027",
+     "nome": "Proventi da consulenze",
+     "euro": 15220259,
+     "gruppo": "servizi"
+    },
+    {
+     "codice": "3.02.03.99.001",
+     "nome": "Altre entrate derivanti dall'attivita' di controllo e repressione delle irregolarita' e degli illeciti delle imprese n.a.c.",
+     "euro": 14048146,
+     "gruppo": "servizi"
+    },
+    {
+     "codice": "3.01.03.02.001",
+     "nome": "Fitti di terreni e diritti di sfruttamento di giacimenti e risorse naturali",
+     "euro": 13837218,
+     "gruppo": "servizi"
+    },
+    {
+     "codice": "4.03.10.01.003",
+     "nome": "Altri trasferimenti in conto capitale da Presidenza del Consiglio dei Ministri",
+     "euro": 11223342,
+     "gruppo": "stato"
+    },
+    {
+     "codice": "3.01.02.01.033",
+     "nome": "Proventi da rilascio documenti e diritti di cancelleria",
+     "euro": 9689781,
+     "gruppo": "servizi"
+    },
+    {
+     "codice": "5.03.01.02.018",
+     "nome": "Riscossione crediti di medio-lungo termine a tasso agevolato da Consorzi di enti locali",
+     "euro": 9201658,
+     "gruppo": "crediti"
+    },
+    {
+     "codice": "1.01.03.98.002",
+     "nome": "Altre imposte sostitutive n.a.c. riscosse a seguito di attivita' di verifica e controllo",
+     "euro": 8383856,
+     "gruppo": "tributi"
+    },
+    {
+     "codice": "5.03.01.04.001",
+     "nome": "Riscossione crediti di medio-lungo termine a tasso agevolato da organismi interni e/o unita' locali della amministrazione",
+     "euro": 8250000,
+     "gruppo": "crediti"
+    }
+   ]
+  },
+  {
+   "anno": 2026,
+   "ultimoMese": 12,
+   "completo": false,
+   "totale": 16634682792,
+   "contoSanita": 0,
+   "gruppi": {
+    "tributi": 14307955472,
+    "stato": 1331157164,
+    "ue": 257266354,
+    "trasferimenti": 43494106,
+    "servizi": 677508209,
+    "beni": 4056796,
+    "crediti": 13244690,
+    "prestiti": 0
+   },
+   "voci": [
+    {
+     "codice": "1.01.03.01.001",
+     "nome": "Imposta sul reddito delle persone fisiche (ex IRPEF) riscossa a seguito dell'attivita' ordinaria di gestione",
+     "euro": 7714258230,
+     "gruppo": "tributi"
+    },
+    {
+     "codice": "1.01.03.21.001",
+     "nome": "Imposta sul valore aggiunto (IVA) sugli scambi interni riscossa a seguito dell'attivita' ordinaria di gestione",
+     "euro": 2883563433,
+     "gruppo": "tributi"
+    },
+    {
+     "codice": "1.01.03.02.001",
+     "nome": "Imposta sul reddito delle societa' (ex IRPEG) riscosse a seguito dell'attivita' ordinaria di gestione",
+     "euro": 1032185486,
+     "gruppo": "tributi"
+    },
+    {
+     "codice": "2.01.01.01.001",
+     "nome": "Trasferimenti correnti da Ministeri",
+     "euro": 905115798,
+     "gruppo": "stato"
+    },
+    {
+     "codice": "1.01.01.50.001",
+     "nome": "Tassa di circolazione dei veicoli a motore (tassa automobilistica) riscosse a seguito dell'attivita' ordinaria di gestione",
+     "euro": 488935281,
+     "gruppo": "tributi"
+    },
+    {
+     "codice": "1.01.03.98.001",
+     "nome": "Altre imposte sostitutive n.a.c. riscosse a seguito dell'attivita' ordinaria di gestione",
+     "euro": 426394645,
+     "gruppo": "tributi"
+    },
+    {
+     "codice": "4.02.01.01.001",
+     "nome": "Contributi agli investimenti da Ministeri",
+     "euro": 369656152,
+     "gruppo": "stato"
+    },
+    {
+     "codice": "1.01.03.97.001",
+     "nome": "Altre ritenute n.a.c. riscosse a seguito dell'attivita' ordinaria di gestione",
+     "euro": 335808624,
+     "gruppo": "tributi"
+    },
+    {
+     "codice": "1.01.03.33.001",
+     "nome": "Imposta di registro riscossa a seguito dell'attivita' ordinaria di gestione",
+     "euro": 313010159,
+     "gruppo": "tributi"
+    },
+    {
+     "codice": "1.01.03.37.001",
+     "nome": "Proventi da lotto, lotterie e altri giochi riscossi a seguito dell'attivita' ordinaria di gestione",
+     "euro": 311091812,
+     "gruppo": "tributi"
+    },
+    {
+     "codice": "1.01.03.34.001",
+     "nome": "Imposta di bollo riscossa a seguito dell'attivita' ordinaria di gestione",
+     "euro": 218725581,
+     "gruppo": "tributi"
+    },
+    {
+     "codice": "3.05.99.99.999",
+     "nome": "Altre entrate correnti n.a.c.",
+     "euro": 180764078,
+     "gruppo": "servizi"
+    },
+    {
+     "codice": "1.01.03.95.001",
+     "nome": "Altre accise n.a.c. riscosse a seguito dell'attivita' ordinaria di gestione",
+     "euro": 173704148,
+     "gruppo": "tributi"
+    },
+    {
+     "codice": "3.02.02.99.001",
+     "nome": "Altre entrate derivanti dall'attivita' di controllo e repressione di irregolarita' e illeciti delle famiglie n.a.c.",
+     "euro": 156814176,
+     "gruppo": "servizi"
+    },
+    {
+     "codice": "4.02.05.03.001",
+     "nome": "Fondo europeo di sviluppo regionale (FESR)",
+     "euro": 144576653,
+     "gruppo": "ue"
+    },
+    {
+     "codice": "3.02.02.01.999",
+     "nome": "Proventi da altre multe, ammende, sanzioni e oblazioni a carico delle famiglie",
+     "euro": 120949177,
+     "gruppo": "servizi"
+    },
+    {
+     "codice": "1.01.01.20.001",
+     "nome": "Imposta regionale sulle attivita' produttive (IRAP) non Sanita' riscossa a seguito dell'attivita' ordinaria di gestione",
+     "euro": 110774357,
+     "gruppo": "tributi"
+    },
+    {
+     "codice": "2.01.05.01.005",
+     "nome": "Fondo Sociale Europeo (FSE)",
+     "euro": 101264395,
+     "gruppo": "ue"
+    },
+    {
+     "codice": "1.01.03.35.001",
+     "nome": "Imposta ipotecaria riscossa a seguito dell'attivita' ordinaria di gestione",
+     "euro": 92632218,
+     "gruppo": "tributi"
+    },
+    {
+     "codice": "1.01.03.99.001",
+     "nome": "Altri tributi devoluti e regolati alle autonomie speciali n.a.c. riscossi a seguito dell'attivita' ordinaria di gestione",
+     "euro": 74796520,
+     "gruppo": "tributi"
+    },
+    {
+     "codice": "3.05.02.03.002",
+     "nome": "Entrate da rimborsi, recuperi e restituzioni di somme non dovute o incassate in eccesso da Amministrazioni Locali",
+     "euro": 47121504,
+     "gruppo": "servizi"
+    },
+    {
+     "codice": "1.01.03.36.001",
+     "nome": "Imposta unica sui concorsi pronostici e sulle scommesse riscossa a seguito dell'attivita' ordinaria di gestione",
+     "euro": 34934188,
+     "gruppo": "tributi"
+    },
+    {
+     "codice": "1.01.03.74.001",
+     "nome": "Imposte sulle successioni e donazioni riscosse a seguito dell'attivita' ordinaria di gestione",
+     "euro": 31427616,
+     "gruppo": "tributi"
+    },
+    {
+     "codice": "2.01.01.01.002",
+     "nome": "Trasferimenti correnti da Ministero dell'Istruzione - Istituzioni Scolastiche",
+     "euro": 28741334,
+     "gruppo": "stato"
+    },
+    {
+     "codice": "3.02.02.01.002",
+     "nome": "Proventi da multe e sanzioni per violazioni delle norme di polizia amministrativa a carico delle famiglie",
+     "euro": 28550989,
+     "gruppo": "servizi"
+    },
+    {
+     "codice": "2.01.01.04.001",
+     "nome": "Trasferimenti correnti da organismi interni e/o unita' locali della amministrazione",
+     "euro": 23250193,
+     "gruppo": "trasferimenti"
+    },
+    {
+     "codice": "3.01.03.01.003",
+     "nome": "Proventi da concessioni su beni",
+     "euro": 22654499,
+     "gruppo": "servizi"
+    },
+    {
+     "codice": "1.01.03.99.002",
+     "nome": "Altri tributi devoluti e regolati alle autonomie speciali n.a.c. riscossi a seguito di attivita' di verifica e controllo",
+     "euro": 21036167,
+     "gruppo": "tributi"
+    },
+    {
+     "codice": "4.02.01.01.003",
+     "nome": "Contributi agli investimenti da Presidenza del Consiglio dei Ministri",
+     "euro": 20988406,
+     "gruppo": "stato"
+    },
+    {
+     "codice": "3.01.03.02.001",
+     "nome": "Fitti di terreni e diritti di sfruttamento di giacimenti e risorse naturali",
+     "euro": 19543875,
+     "gruppo": "servizi"
+    },
+    {
+     "codice": "3.05.02.03.005",
+     "nome": "Entrate da rimborsi, recuperi e restituzioni di somme non dovute o incassate in eccesso da Imprese",
+     "euro": 19346319,
+     "gruppo": "servizi"
+    },
+    {
+     "codice": "3.01.02.01.035",
+     "nome": "Proventi da autorizzazioni",
+     "euro": 14703555,
+     "gruppo": "servizi"
+    },
+    {
+     "codice": "1.01.03.98.002",
+     "nome": "Altre imposte sostitutive n.a.c. riscosse a seguito di attivita' di verifica e controllo",
+     "euro": 14210066,
+     "gruppo": "tributi"
+    },
+    {
+     "codice": "1.01.02.01.001",
+     "nome": "Imposta regionale sulle attivita' produttive - IRAP - Sanita'",
+     "euro": 14157640,
+     "gruppo": "tributi"
+    },
+    {
+     "codice": "3.02.03.99.001",
+     "nome": "Altre entrate derivanti dall'attivita' di controllo e repressione delle irregolarita' e degli illeciti delle imprese n.a.c.",
+     "euro": 12804866,
+     "gruppo": "servizi"
+    },
+    {
+     "codice": "4.03.12.99.999",
+     "nome": "Altri trasferimenti in conto capitale da altre Imprese",
+     "euro": 12023020,
+     "gruppo": "trasferimenti"
+    },
+    {
+     "codice": "3.01.02.01.033",
+     "nome": "Proventi da rilascio documenti e diritti di cancelleria",
+     "euro": 9160509,
+     "gruppo": "servizi"
+    },
+    {
+     "codice": "3.01.02.01.027",
+     "nome": "Proventi da consulenze",
+     "euro": 8576027,
+     "gruppo": "servizi"
+    },
+    {
+     "codice": "3.05.02.03.001",
+     "nome": "Entrate da rimborsi, recuperi e restituzioni di somme non dovute o incassate in eccesso da Amministrazioni Centrali",
+     "euro": 7052652,
+     "gruppo": "servizi"
+    },
+    {
+     "codice": "5.04.03.01.001",
+     "nome": "Altre entrate per riduzione di altre attivita' finanziarie verso imprese controllate",
+     "euro": 6500000,
+     "gruppo": "crediti"
+    }
+   ]
+  }
+ ],
+ "estratto": {
+  "file": [
+   {
+    "url": "https://www.siope.it/documenti/siope2/open/last/SIOPE_ENTRATE.2024.zip",
+    "sha256": "b61b222bc8c7de7bb495546bd4d34747aee51d289ad46f4eaa14eeec25ecbcf8"
+   },
+   {
+    "url": "https://www.siope.it/documenti/siope2/open/last/SIOPE_ENTRATE.2025.zip",
+    "sha256": "a9ec18f05ff0f102abc6ec0ffffede223fc312294678d8dfb058191b054c99e9"
+   },
+   {
+    "url": "https://www.siope.it/documenti/siope2/open/last/SIOPE_ENTRATE.2026.zip",
+    "sha256": "99a6dfbd791d9ce36c213529664f96de8f3c572231337c603e16ba3ba2077fad"
+   }
+  ]
+ },
+ "generato": "2026-12-31T18:07:36.975146+00:00"
+}
