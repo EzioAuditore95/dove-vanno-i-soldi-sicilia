@@ -23,6 +23,7 @@ npm run dev     # http://localhost:3000
 | `/cosa-emerge` | Le regole degli insights, con soglie e Comuni in cui scattano |
 | `/scenari` | «E se…?»: quattro scenari di risanamento con le stesse regole per tutti; le leve si muovono in ogni scheda |
 | `/fonti`, `/dati` | Fonti e metodo; CSV da scaricare |
+| `/feedback` | «Scrivici»: il messaggio diventa una issue pubblica su GitHub (per attivarlo: `docs/feedback.md`) |
 
 ## Dati
 
@@ -48,7 +49,7 @@ Dagli insights «da guardare» ogni scheda prepara il testo di una richiesta di 
 
 ## Cartolina
 
-Ogni scheda ha un'immagine da condividere (`/comuni/[nome]/cartolina.png`) e un'anteprima per i link (`opengraph-image`). I numeri sono i primi quattro disponibili di un elenco fisso, uguale per tutti: `src/lib/cartolina.ts`. Il disegno è in `src/lib/immagine-cartolina.tsx`, con i caratteri in `assets/caratteri/` (licenza OFL). Le immagini si creano alla prima richiesta, non durante la build.
+Ogni scheda ha un'immagine da condividere (`/comuni/[nome]/cartolina.png`) e un'anteprima per i link (`opengraph-image`). I numeri sono i primi quattro disponibili di un elenco fisso, uguale per tutti: `src/lib/cartolina.ts`. Una TARI incassata per meno del 5% entro l'anno non si mostra: può dipendere da bollette partite l'anno dopo, e l'immagine non ha spazio per spiegarlo. Il disegno è in `src/lib/immagine-cartolina.tsx`, con i caratteri in `assets/caratteri/` (licenza OFL). Le immagini si creano alla prima richiesta, non durante la build.
 
 La home e le pagine senza un'immagine propria usano l'anteprima di `src/lib/immagine-sito.tsx`. `controlla:sito` si ferma se a una pagina manca.
 

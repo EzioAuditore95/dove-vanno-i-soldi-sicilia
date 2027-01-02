@@ -22,6 +22,14 @@ export function quotaRiscossa(x: Rendiconto | undefined, voce: VoceRiscossa): nu
   return v ? (100 * v[1]) / v[0] : null;
 }
 
+/** Sotto questa quota (in %) le bollette possono essere partite l'anno dopo: il numero da solo non dice quanti pagano. */
+export const QUOTA_TARI_LEGGIBILE = 5;
+/** La quota di TARI da mostrare da sola, senza la sua spiegazione accanto: null se l'anno non è stato davvero messo in riscossione. */
+export function tariLeggibile(x: Rendiconto | undefined): number | null {
+  const v = quotaRiscossa(x, "tari");
+  return v !== null && v >= QUOTA_TARI_LEGGIBILE ? v : null;
+}
+
 /** Disavanzo: la parte disponibile del risultato di amministrazione quando è sotto zero, in euro per abitante. */
 export function disavanzoPerAbitante(c: Comune, x: Rendiconto): number | null {
   return x.disponibile === null ? null : Math.max(0, -x.disponibile) / c.abitanti;
