@@ -50,8 +50,8 @@ export function percentuale(n: number, decimali = 0): string {
   return `${f.format(n)}%`;
 }
 
-const ARTICOLI = { il: ["il ", "l'", "lo "], Il: ["Il ", "L'", "Lo "], al: ["al ", "all'", "allo "], del: ["del ", "dell'", "dello "] } as const;
-/** L'articolo giusto davanti a una percentuale già scritta: "il " 40%, "l'" 8%, "l'" 11%, "lo " 0%. */
+const ARTICOLI = { il: ["il ", "l'", "lo "], Il: ["Il ", "L'", "Lo "], al: ["al ", "all'", "allo "], del: ["del ", "dell'", "dello "], "con i": ["con i ", "con gli ", "con gli "] } as const;
+/** L'articolo giusto davanti a un numero già scritto: "il " 40%, "l'" 8%, "l'" 11%, "lo " 0%. */
 export function articolo(tipo: keyof typeof ARTICOLI, testo: string): string {
   const intera = testo.replace(/[,%].*$/, "");
   return ARTICOLI[tipo][intera === "0" ? 2 : /^(8|8\d|11|8\d\d)$/.test(intera) ? 1 : 0];

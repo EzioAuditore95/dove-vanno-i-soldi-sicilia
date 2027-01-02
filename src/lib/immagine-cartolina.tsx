@@ -1,8 +1,7 @@
 // Disegna la cartolina come immagine PNG: verticale da scaricare, orizzontale per l'anteprima dei link.
-import { readFile } from "node:fs/promises";
-import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { Marchio } from "@/components/marchio";
+import { caratteri } from "@/lib/caratteri";
 import { cartolinaDi, COLORI, corpoNome, fontiDi, forma, riquadro, type NumeroChiave } from "@/lib/cartolina";
 import { confini, contesto, nomeProvincia } from "@/lib/dati";
 import { numero } from "@/lib/format";
@@ -11,13 +10,6 @@ import type { Comune } from "@/lib/tipi";
 
 export const VERTICALE = { width: 1080, height: 1350 };
 export const ORIZZONTALE = { width: 1200, height: 630 };
-
-const carattere = (file: string) => readFile(join(process.cwd(), "assets/caratteri", file));
-const fonts = Promise.all([
-  carattere("barlow-latin-500-normal.woff").then((data) => ({ name: "Barlow", data, weight: 500 as const, style: "normal" as const })),
-  carattere("barlow-latin-700-normal.woff").then((data) => ({ name: "Barlow", data, weight: 700 as const, style: "normal" as const })),
-  carattere("barlow-condensed-latin-800-normal.woff").then((data) => ({ name: "Barlow Condensed", data, weight: 800 as const, style: "normal" as const })),
-]);
 
 /** Il francobollo: il bordo dentellato e dentro la forma del Comune. */
 function Francobollo({ comune, lato }: { comune: Comune; lato: number }) {
@@ -104,5 +96,5 @@ export async function immagineCartolina(c: Comune, formato: typeof VERTICALE): P
       </div>
     </div>
   );
-  return new ImageResponse(disegno, { ...formato, fonts: await fonts });
+  return new ImageResponse(disegno, { ...formato, fonts: await caratteri });
 }
