@@ -1,10 +1,11 @@
 // I rendiconti OpenBDAP: coerenza dei dati e funzioni che li leggono.
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import { anniGuardati, centoMonete, disavanzoPerAbitante, medianaRendiconti, moneteDi, quotaRiscossa, settoriDi, ultimoRendiconto, variazioneDisavanzo } from "../src/lib/rendiconti.ts";
 
-const leggi = (f) => JSON.parse(readFileSync(new URL(`../src/data/${f}.json`, import.meta.url)));
+const url = (f) => new URL(`../src/data/${f}.json`, import.meta.url);
+const leggi = (f) => JSON.parse(readFileSync(url(f)));
 const { comuni } = leggi("comuni");
 const r = leggi("rendiconti");
 const tutti = Object.entries(r.comuni).flatMap(([istat, anni]) => Object.entries(anni).map(([anno, x]) => ({ istat, anno, x })));
@@ -74,4 +75,14 @@ test("le monete sono sempre cento, nel Comune e nei simili", () => {
 test("senza rendiconto non ci sono monete", () => {
   const c = { istat: "1", abitanti: 1 };
   assert.equal(moneteDi(c, [c], { anni: [2025], missioni: {}, comuni: { 1: {} } }, 2025), null);
+});
+
+test("entrate della Regione: i gruppi sommano al totale dell'anno", { skip: !existsSync(url("entrate-regione")) }, () => {
+  const e = leggi("entrate-regione");
+  assert.ok(e.anni.some((a) => a.completo));
+  for (const a of e.anni) {
+    const somma = Object.values(a.gruppi).reduce((p, q) => p + q, 0);
+    assert.ok(Math.abs(somma - a.totale) <= 20, `${a.anno}: ${somma} contro ${a.totale}`);
+    assert.ok(a.totale > 1e9, `${a.anno}: totale troppo basso`);
+  }
 });

@@ -16,7 +16,7 @@ npm run dev     # http://localhost:3000
 | Pagina | Contenuto |
 | --- | --- |
 | `/` | Ricerca del Comune, numeri regionali, confronto tra province |
-| `/regione` | Pagamenti della Regione, aziende sanitarie, Città metropolitane, Liberi consorzi |
+| `/regione` | Incassi e pagamenti della Regione, aziende sanitarie, Città metropolitane, Liberi consorzi |
 | `/comuni` | Elenco con ricerca, filtri e ordinamento |
 | `/comuni/[nome]` | Scheda del Comune |
 | `/mappa` | Mappa per indicatore e confronto tra due Comuni |
@@ -32,11 +32,11 @@ I dati vengono dal progetto nazionale [DoveVannoINostriSoldi](https://github.com
 npm run dati:aggiorna   # riscarica ed estrae tutto in src/data/
 ```
 
-Tre fonti si leggono direttamente: i rendiconti dei Comuni da OpenBDAP (`npm run dati:rendiconti`), le PEC dei Comuni dall'Indice PA (`npm run dati:recapiti`) e nascite, arrivi, partenze ed età da ISTAT (`npm run dati:popolazione`). Stanno fuori da `dati:aggiorna` perché a volte non rispondono.
+Quattro fonti si leggono direttamente: i rendiconti dei Comuni da OpenBDAP (`npm run dati:rendiconti`), le PEC dei Comuni dall'Indice PA (`npm run dati:recapiti`), nascite, arrivi, partenze ed età da ISTAT (`npm run dati:popolazione`) e gli incassi della Regione da SIOPE (`npm run dati:entrate`). Stanno fuori da `dati:aggiorna` perché a volte non rispondono.
 
 Il workflow `aggiorna-dati` lo fa ogni lunedì e salva solo se i numeri cambiano.
 
-Limiti noti: mancano le entrate della Regione e le aziende ospedaliere; una parte dei Comuni non ha trasmesso i rendiconti a OpenBDAP; il 2026 non è un anno chiuso; il valore degli appalti aggiudicati della fonte ANAC contiene errori evidenti e non è usato.
+Limiti noti: mancano le aziende ospedaliere; una parte dei Comuni non ha trasmesso i rendiconti a OpenBDAP; il 2026 non è un anno chiuso; il valore degli appalti aggiudicati della fonte ANAC contiene errori evidenti e non è usato.
 
 ## Insights
 

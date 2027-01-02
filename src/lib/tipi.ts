@@ -67,3 +67,4 @@ export type Flussi = { inizio: number; fine: number; nati: number; morti: number
 export type Eta = { totale: number; ragazzi: number; giovani: number; anziani: number };
 /** Le due `date` sono i 1° gennaio che aprono e chiudono gli stessi `anni`. */
 export type DatiPopolazione = { anni: number[]; date: [number, number]; comuni: Record<string, { flussi: Record<string, Flussi>; eta: Record<string, Eta> }>; generato: string };
+export type DatiEntrateRegione = { gruppi: { id: string; nome: string }[]; anni: AnnoRegione[]; generato: string };
