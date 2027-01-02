@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { cartolinaDi, COLORI, corpoNome, descriviCartolina, forma, NUMERI_CARTOLINA, riquadro } from "../src/lib/cartolina.ts";
 import { creaContesti } from "../src/lib/insights.ts";
-import { ultimoRendiconto } from "../src/lib/rendiconti.ts";
+import { QUOTA_TARI_LEGGIBILE, quotaRiscossa, ultimoRendiconto } from "../src/lib/rendiconti.ts";
 
 const leggi = (f) => JSON.parse(readFileSync(new URL(`../src/data/${f}.json`, import.meta.url)));
 const dati = leggi("comuni");
@@ -61,4 +61,10 @@ test("il corpo del nome scende con le parole lunghe", () => {
 test("i colori sono quelli della palette", () => {
   const css = readFileSync(new URL("../src/app/globals.css", import.meta.url), "utf8");
   for (const [nome, colore] of Object.entries(COLORI)) assert.equal(css.match(new RegExp(`--${nome}: (#[0-9a-f]{6})`))[1], colore, nome);
+});
+
+test("una TARI sotto il 5% non va sulla cartolina: il numero successivo prende il suo posto", () => {
+  const basse = cartoline.filter(({ c }) => { const q = quotaRiscossa(ultimoRendiconto(c, rendiconti)?.dati, "tari"); return q !== null && q < QUOTA_TARI_LEGGIBILE; });
+  assert.ok(basse.length > 0);
+  for (const { c, x } of basse) assert.ok(!x.numeri.some((n) => n.id === "tari"), c.nome);
 });

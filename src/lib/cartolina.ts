@@ -3,7 +3,7 @@
 import { mediana, presenti } from "./calcoli.ts";
 import { euro, numero, percentuale } from "./format.ts";
 import { ANNO_CASSA, descriviRitardo, fascia, nomeFascia, nonClassificati, QUOTA_NON_CLASSIFICATA, valore, type Contesto } from "./insights.ts";
-import { anniGuardati, medianaRendiconti, quotaRiscossa, ultimoRendiconto } from "./rendiconti.ts";
+import { anniGuardati, medianaRendiconti, tariLeggibile, ultimoRendiconto } from "./rendiconti.ts";
 import type { Comune, Rendiconto } from "./tipi.ts";
 
 /** I colori della palette (globals.css): nell'immagine le variabili CSS non esistono. */
@@ -33,9 +33,10 @@ export function cartolinaDi(c: Comune, x: Contesto): Cartolina {
   if (spesa !== null && nonClassificati(c, dati).pagamenti <= QUOTA_NON_CLASSIFICATA)
     numeri.push({ id: "spesa", fonte: "SIOPE", nome: `Spesa per abitante per far funzionare il Comune, ${ANNO_CASSA}`, valore: euro(spesa), simili: euro(x.medianaSimili("correnti", ANNO_CASSA, true)) });
 
-  const tari = quotaRiscossa(r?.dati, "tari");
+  // Sotto il 5% il dato chiede una spiegazione che sull'immagine non ci sta: resta nella scheda.
+  const tari = tariLeggibile(r?.dati);
   if (r && tari !== null)
-    numeri.push({ id: "tari", fonte: "OpenBDAP", nome: `TARI del ${r.anno} incassata entro l'anno`, valore: percentuale(tari), simili: percentuale(medianaRendiconti(simili, rendiconti, r.anno, (k) => quotaRiscossa(k, "tari"))) });
+    numeri.push({ id: "tari", fonte: "OpenBDAP", nome: `TARI del ${r.anno} incassata entro l'anno`, valore: percentuale(tari), simili: percentuale(medianaRendiconti(simili, rendiconti, r.anno, tariLeggibile)) });
 
   const resto = r && disponibile(r.dati, c);
   if (r && resto !== null) {

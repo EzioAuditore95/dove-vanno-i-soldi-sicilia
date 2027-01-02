@@ -4,7 +4,7 @@
 import { mediana, presenti } from "./calcoli.ts";
 import { articolo, euro, euroCompatto, numero, percentuale } from "./format.ts";
 import { giovani, saldoComuni, totale } from "./popolazione.ts";
-import { anniGuardati, disavanzoPerAbitante, medianaRendiconti, quotaRiscossa, ultimoRendiconto, variazioneDisavanzo } from "./rendiconti.ts";
+import { anniGuardati, disavanzoPerAbitante, medianaRendiconti, QUOTA_TARI_LEGGIBILE, quotaRiscossa, ultimoRendiconto, variazioneDisavanzo } from "./rendiconti.ts";
 import { servizioPerAbitante, soggiornoETurismo, spesaServizio } from "./servizi.ts";
 import type { Comune, DatiComuni, DatiPopolazione, DatiRendiconti } from "./tipi.ts";
 
@@ -144,8 +144,8 @@ export const REGOLE: readonly Regola[] = [
       const v = quotaRiscossa(r?.dati, "tari");
       if (!r || v === null || v >= 40) return null;
       const m = medianaRendiconti(x.simili, x.rendiconti, r.anno, (k) => quotaRiscossa(k, "tari"));
-      const [dovuta, incassata] = r.dati.riscossione.tari!;
-      return { titolo: `Entro l'anno incassa ${articolo("il", percentuale(v))}${percentuale(v)} della TARI`, testo: `Nel ${r.anno} sono entrati ${euroCompatto(incassata)} su ${euroCompatto(dovuta)}; nei Comuni simili il valore di mezzo è ${percentuale(m)}. Una parte può arrivare dopo, soprattutto se le bollette partono tardi.`, domanda: "Quanta TARI degli anni passati manca ancora, e come si recupera?" };
+      const [dovuta, incassata, arretrata] = r.dati.riscossione.tari!;
+      return { titolo: `Entro l'anno incassa ${articolo("il", percentuale(v))}${percentuale(v)} della TARI`, testo: `Nel ${r.anno} sono entrati ${euroCompatto(incassata)} su ${euroCompatto(dovuta)}; nei Comuni simili il valore di mezzo è ${percentuale(m)}. ${arretrata > 0 ? `Nello stesso anno sono arrivati ${euroCompatto(arretrata)} di anni precedenti. ` : ""}${v < QUOTA_TARI_LEGGIBILE ? "Una quota così bassa può voler dire che le bollette partono l'anno dopo, non che pochi pagano." : "Una parte può arrivare dopo, soprattutto se le bollette partono tardi."}`, domanda: "Quanta TARI degli anni passati manca ancora, e come si recupera?" };
     },
   },
   {
