@@ -56,6 +56,14 @@ try {
     computer.on("pageerror", suEccezione);
     const risposta = await computer.goto(`${SITO}${pagina}`, { waitUntil: "networkidle" });
     if (risposta?.status() !== 200) problema(pagina, `risponde ${risposta?.status()}`);
+    // Senza immagine i social mostrano il link nudo.
+    const anteprima = await computer.locator('meta[property="og:image"]').first().getAttribute("content", { timeout: 1000 }).catch(() => null);
+    if (!anteprima) problema(pagina, "manca l'immagine di anteprima per i social (og:image)");
+    else {
+      const u = new URL(anteprima);
+      const immagine = await fetch(`${SITO}${u.pathname}${u.search}`);
+      if (!immagine.ok || !immagine.headers.get("content-type")?.startsWith("image/")) problema(pagina, `l'anteprima per i social risponde ${immagine.status}`);
+    }
     computer.off("console", suErrore);
     computer.off("pageerror", suEccezione);
     for (const e of errori) problema(pagina, `errore in console: ${e.split("\n")[0]}`);

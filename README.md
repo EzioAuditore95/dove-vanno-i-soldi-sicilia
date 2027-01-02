@@ -50,6 +50,8 @@ Dagli insights «da guardare» ogni scheda prepara il testo di una richiesta di 
 
 Ogni scheda ha un'immagine da condividere (`/comuni/[nome]/cartolina.png`) e un'anteprima per i link (`opengraph-image`). I numeri sono i primi quattro disponibili di un elenco fisso, uguale per tutti: `src/lib/cartolina.ts`. Il disegno è in `src/lib/immagine-cartolina.tsx`, con i caratteri in `assets/caratteri/` (licenza OFL). Le immagini si creano alla prima richiesta, non durante la build.
 
+La home e le pagine senza un'immagine propria usano l'anteprima di `src/lib/immagine-sito.tsx`. `controlla:sito` si ferma se a una pagina manca.
+
 ## Servizi e popolazione
 
 La spesa per servizio (mensa, asili, autobus, turismo…) viene dai programmi di bilancio dei rendiconti: l'elenco sta in `PROGRAMMI` di `scripts/estrai-rendiconti.py` e, con i nomi semplici, in `src/lib/servizi.ts`. Un servizio senza spesa si scrive «nessuna spesa registrata», mai «assente».

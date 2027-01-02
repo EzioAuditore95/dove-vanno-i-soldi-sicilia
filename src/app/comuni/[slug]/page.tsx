@@ -92,7 +92,7 @@ export default async function ComunePage({ params }: PageProps<"/comuni/[slug]">
         </p>
         <h1>{c.nome}</h1>
         <p className="lead">
-          Nel {ANNO_CASSA} il Comune ha speso <strong>{euro(correnti)} per abitante</strong> per funzionare e <strong>{euro(v(c, "investimenti", ANNO_CASSA, true))}</strong> per opere e altri investimenti. Qui lo confrontiamo con i{" "}
+          Nel {ANNO_CASSA} il Comune ha speso <strong>{euro(correnti)} per abitante</strong> per funzionare e <strong>{euro(v(c, "investimenti", ANNO_CASSA, true))}</strong> per opere e altri investimenti. Qui lo confrontiamo {articolo("con i", numero(simili.length))}
           {numero(simili.length)} Comuni siciliani {nomeFascia(fascia(c.abitanti))}.
         </p>
         <p><a className="btn btn-primary" href="#cartolina">Condividi la cartolina</a></p>
