@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { BarList } from "@/components/bar-list";
+import { CostiArs } from "@/components/costi-ars";
 import { Fonte } from "@/components/fonte";
 import { IndicePagina } from "@/components/indice-pagina";
 import { entrateRegione, regione, riepilogoRegione } from "@/lib/dati";
@@ -45,7 +46,7 @@ export default function RegionePage() {
           Sono {euro(a.totale / riepilogoRegione.abitanti)} per ogni siciliano{prima && <>. Nel {prima.anno} erano {euroCompatto(prima.totale)}</>}. A parte, la Regione ha girato {euroCompatto(a.contoSanita)} al suo conto separato per la sanità.
         </p>
       </section>
-      <IndicePagina voci={[["entrate", "Da dove arrivano"], ["voci", "Per che cosa"], ["anni", "Anno per anno"], ["dettaglio", "I pagamenti più grandi"], ["enti", "Sanità e altri enti"]]} />
+      <IndicePagina voci={[["entrate", "Da dove arrivano"], ["voci", "Per che cosa"], ["anni", "Anno per anno"], ["dettaglio", "I pagamenti più grandi"], ["ars", "Il costo dell'ARS"], ["enti", "Sanità e altri enti"]]} />
 
       <section className="section" id="entrate">
         <div className="section-head">
@@ -174,6 +175,8 @@ export default function RegionePage() {
           </table>
         </div>
       </section>
+
+      <CostiArs />
 
       <section className="section" id="enti">
         <div className="section-head">

@@ -804,6 +804,7 @@ textarea.fb-input { resize: vertical; min-height: 160px; line-height: 1.5; }
   .schede td, .schede td.n { display: grid; grid-template-columns: 112px 1fr; gap: var(--space-3); padding: 0; border: 0; text-align: left; white-space: normal; overflow-wrap: anywhere; }
   .schede td:first-child { display: block; font-weight: 600; }
   .schede td.n { font-weight: 700; }
+  .schede td.vuota { display: none; }
   .schede td[data-label]::before { content: attr(data-label); font-size: 14px; font-weight: 400; color: var(--muted); }
   .schede tbody tr:hover td { background: none; }
 

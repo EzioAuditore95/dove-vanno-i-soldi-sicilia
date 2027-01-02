@@ -1,0 +1,450 @@
+{
+ "id": "ars",
+ "titolo": "I costi dell'Assemblea Regionale Siciliana",
+ "pagina": "https://www.ars.sicilia.it/amministrazione-trasparente/xviii/bilanci-interni-e-rendiconti-dellassemblea-regionale-siciliana",
+ "voci": [
+  {
+   "id": "deputati",
+   "nome": "Deputati, gruppi e attività istituzionale"
+  },
+  {
+   "id": "personale",
+   "nome": "Personale dell'Assemblea"
+  },
+  {
+   "id": "pensioni",
+   "nome": "Pensioni e altri servizi generali"
+  },
+  {
+   "id": "gestione",
+   "nome": "Sede, informatica, imposte e gestione"
+  },
+  {
+   "id": "investimenti",
+   "nome": "Lavori e acquisti durevoli"
+  }
+ ],
+ "anni": [
+  {
+   "anno": 2023,
+   "url": "https://www.ars.sicilia.it/sites/default/files/downloads/2025-03/2023%20Rendiconto%20anno%20finanziario.pdf",
+   "dotazione": 133500000.0,
+   "voci": {
+    "deputati": 26565625.16,
+    "personale": 37745083.46,
+    "pensioni": 66631782.49,
+    "gestione": 10879504.13,
+    "investimenti": 2416715.28
+   },
+   "totale": 144238710.52
+  },
+  {
+   "anno": 2024,
+   "url": "https://www.ars.sicilia.it/sites/default/files/downloads/2025-08/2024%20-%20Rendiconto%20anno%20finanziario.pdf",
+   "dotazione": 133400000.0,
+   "voci": {
+    "deputati": 27643753.16,
+    "personale": 39054378.21,
+    "pensioni": 68840806.39,
+    "gestione": 10066766.03,
+    "investimenti": 1366317.6
+   },
+   "totale": 146972021.39
+  },
+  {
+   "anno": 2025,
+   "url": "https://www.ars.sicilia.it/sites/default/files/downloads/2026-07/RENDICONTO%202025%20per%20Aula.pdf",
+   "dotazione": 133500000.0,
+   "voci": {
+    "deputati": 26875449.47,
+    "personale": 40693008.67,
+    "pensioni": 67025819.66,
+    "gestione": 9665813.32,
+    "investimenti": 1509147.74
+   },
+   "totale": 145769238.86
+  }
+ ],
+ "gruppi": {
+  "anno": 2025,
+  "elenco": [
+   {
+    "nome": "Forza Italia",
+    "ricevuti": 1479569.02,
+    "altreEntrate": 10364.17,
+    "cassaIniziale": 489500.93,
+    "speso": 1325022.85,
+    "personale": 1235225.05,
+    "consulenze": 42519.95,
+    "altreSpese": 47277.85,
+    "cassaFinale": 654411.27
+   },
+   {
+    "nome": "Fratelli d'Italia",
+    "ricevuti": 1221666.88,
+    "altreEntrate": 9596.53,
+    "cassaIniziale": 398124.25,
+    "speso": 1102275.88,
+    "personale": 1018812.71,
+    "consulenze": 48268.06,
+    "altreSpese": 35195.11,
+    "cassaFinale": 527111.78
+   },
+   {
+    "nome": "Partito Democratico",
+    "ricevuti": 879030.84,
+    "altreEntrate": 19140.45,
+    "cassaIniziale": 397095.82,
+    "speso": 768696.12,
+    "personale": 695666.4,
+    "consulenze": 35162.36,
+    "altreSpese": 37867.36,
+    "cassaFinale": 526570.99
+   },
+   {
+    "nome": "Democrazia Cristiana",
+    "ricevuti": 512665.36,
+    "altreEntrate": 2471.35,
+    "cassaIniziale": 136035.47,
+    "speso": 498130.13,
+    "personale": 456596.28,
+    "consulenze": 28393.15,
+    "altreSpese": 13140.7,
+    "cassaFinale": 153042.05
+   },
+   {
+    "nome": "Prima l'Italia - Lega",
+    "ricevuti": 466141.4,
+    "altreEntrate": 151.86,
+    "cassaIniziale": 143204.39,
+    "speso": 427600.93,
+    "personale": 385715.78,
+    "consulenze": 20412.0,
+    "altreSpese": 21473.15,
+    "cassaFinale": 181896.72
+   },
+   {
+    "nome": "Movimento 5 Stelle",
+    "ricevuti": 399079.6,
+    "altreEntrate": 4932.85,
+    "cassaIniziale": 241622.06,
+    "speso": 323161.27,
+    "personale": 285714.23,
+    "consulenze": 22970.29,
+    "altreSpese": 14476.75,
+    "cassaFinale": 322473.24
+   },
+   {
+    "nome": "Popolari e Autonomisti",
+    "ricevuti": 361475.73,
+    "altreEntrate": 1781.52,
+    "cassaIniziale": 96941.42,
+    "speso": 310188.48,
+    "personale": 291283.26,
+    "consulenze": 6170.24,
+    "altreSpese": 12734.98,
+    "cassaFinale": 150010.19
+   },
+   {
+    "nome": "Sud chiama Nord",
+    "ricevuti": 333451.97,
+    "altreEntrate": 9621.23,
+    "cassaIniziale": 71934.16,
+    "speso": 341147.34,
+    "personale": 309032.04,
+    "consulenze": 16179.6,
+    "altreSpese": 15935.7,
+    "cassaFinale": 73860.02
+   },
+   {
+    "nome": "Misto",
+    "ricevuti": 217525.58,
+    "altreEntrate": 907.78,
+    "cassaIniziale": 47547.21,
+    "speso": 170178.79,
+    "personale": 157073.14,
+    "consulenze": 8492.76,
+    "altreSpese": 4612.89,
+    "cassaFinale": 95801.79
+   }
+  ]
+ },
+ "assegni": {
+  "mese": "dicembre 2025",
+  "url": "https://www.ars.sicilia.it/sites/default/files/downloads/2025-12/2_Vitalizi%20in%20favore%20degli%20ex%20deputati%20e%20di%20altri%20aventi%20titolo%20%28aggiornato%20a%20dicembre%202025%29.pdf",
+  "tipi": [
+   {
+    "nome": "Vitalizi agli ex deputati",
+    "numero": 133,
+    "mensile": 645903.5
+   },
+   {
+    "nome": "Vitalizi ai familiari (reversibilità)",
+    "numero": 109,
+    "mensile": 480530.97
+   },
+   {
+    "nome": "Pensioni calcolate in parte con il vecchio sistema",
+    "numero": 61,
+    "mensile": 337026.15
+   },
+   {
+    "nome": "Le stesse pensioni, ai familiari",
+    "numero": 7,
+    "mensile": 26106.17
+   },
+   {
+    "nome": "Pensioni calcolate solo sui contributi",
+    "numero": 14,
+    "mensile": 20538.31
+   }
+  ]
+ },
+ "compenso": {
+  "url": "https://www.ars.sicilia.it/sites/default/files/downloads/2018-11/trattamento%20economico%20deputati.pdf",
+  "legge": "https://w3.ars.sicilia.it/lex/L_2014_001.htm",
+  "anno": 2014,
+  "indennita": 6600,
+  "diaria": 4500
+ },
+ "missioni": {
+  "url": "https://www.ars.sicilia.it/sites/default/files/downloads/2026-11/7_Missioni%20e%20viaggi%20di%20servizio%202022-2023-2024-2025-2026%20%28Pubblicato%20il%2012%20novembre%202026%29.pdf",
+  "presidente": "Gaetano Galvagno",
+  "numero": 151,
+  "annullate": 3,
+  "totale": 196683.47,
+  "deputati": [
+   {
+    "nome": "Gaetano Galvagno",
+    "missioni": 74,
+    "euro": 80947.59,
+    "anni": {
+     "2022": 2051.52,
+     "2023": 21341.9,
+     "2024": 20658.68,
+     "2025": 22858.02,
+     "2026": 14037.47
+    }
+   },
+   {
+    "nome": "Fabrizio Ferrara",
+    "missioni": 15,
+    "euro": 32559.32,
+    "anni": {
+     "2023": 8778.3,
+     "2024": 17448.79,
+     "2025": 1310.0,
+     "2026": 5022.23
+    }
+   },
+   {
+    "nome": "Maria Anna Caronia",
+    "missioni": 4,
+    "euro": 13555.04,
+    "anni": {
+     "2023": 8841.39,
+     "2024": 4713.65
+    }
+   },
+   {
+    "nome": "Gianfranco Miccichè",
+    "missioni": 9,
+    "euro": 9069.76,
+    "anni": {
+     "2023": 6707.87,
+     "2024": 1799.19,
+     "2026": 562.7
+    }
+   },
+   {
+    "nome": "Gaspare Vitrano",
+    "missioni": 1,
+    "euro": 8420.7,
+    "anni": {
+     "2023": 8420.7
+    }
+   },
+   {
+    "nome": "Antonino Cracolici",
+    "missioni": 6,
+    "euro": 8349.14,
+    "anni": {
+     "2023": 1395.51,
+     "2024": 4585.65,
+     "2026": 1899.09
+    }
+   },
+   {
+    "nome": "Marco Intravaia",
+    "missioni": 1,
+    "euro": 6172.65,
+    "anni": {
+     "2024": 6172.65
+    }
+   },
+   {
+    "nome": "Carlo Auteri",
+    "missioni": 4,
+    "euro": 4196.52,
+    "anni": {
+     "2023": 3438.28,
+     "2024": 758.24
+    }
+   },
+   {
+    "nome": "Giuseppe Carta",
+    "missioni": 4,
+    "euro": 4019.48,
+    "anni": {
+     "2023": 1080.11,
+     "2025": 2939.37
+    }
+   },
+   {
+    "nome": "Ignazio Abbate",
+    "missioni": 2,
+    "euro": 3801.88,
+    "anni": {
+     "2023": 2028.38,
+     "2025": 1773.5
+    }
+   },
+   {
+    "nome": "Riccardo Gennuso",
+    "missioni": 4,
+    "euro": 3682.93,
+    "anni": {
+     "2023": 2387.38,
+     "2024": 1295.55
+    }
+   },
+   {
+    "nome": "Michele Mancuso",
+    "missioni": 3,
+    "euro": 2637.64,
+    "anni": {
+     "2023": 1681.95,
+     "2024": 955.69
+    }
+   },
+   {
+    "nome": "Luigi Sunseri",
+    "missioni": 2,
+    "euro": 2044.45,
+    "anni": {
+     "2023": 1728.46,
+     "2025": 315.99
+    }
+   },
+   {
+    "nome": "Roberta Schillaci",
+    "missioni": 3,
+    "euro": 2007.2,
+    "anni": {
+     "2025": 664.81,
+     "2026": 1036.49
+    }
+   },
+   {
+    "nome": "Salvatore Giuffrida",
+    "missioni": 1,
+    "euro": 1843.19,
+    "anni": {
+     "2024": 1843.19
+    }
+   },
+   {
+    "nome": "Vincenzo Figuccia",
+    "missioni": 3,
+    "euro": 1826.26,
+    "anni": {
+     "2023": 1084.42,
+     "2025": 741.84
+    }
+   },
+   {
+    "nome": "Serafina Marchetta",
+    "missioni": 1,
+    "euro": 1763.14,
+    "anni": {
+     "2023": 1763.14
+    }
+   },
+   {
+    "nome": "Ersilia Saverino",
+    "missioni": 2,
+    "euro": 1740.97,
+    "anni": {
+     "2024": 696.6,
+     "2026": 1044.37
+    }
+   },
+   {
+    "nome": "Giuseppe Laccoto",
+    "missioni": 2,
+    "euro": 1591.76,
+    "anni": {
+     "2023": 847.72,
+     "2026": 744.04
+    }
+   },
+   {
+    "nome": "Salvatore Scuvera",
+    "missioni": 2,
+    "euro": 1567.45,
+    "anni": {
+     "2024": 814.48,
+     "2025": 752.97
+    }
+   },
+   {
+    "nome": "Annunziata Luisa Lantieri",
+    "missioni": 1,
+    "euro": 1455.5,
+    "anni": {
+     "2024": 1455.5
+    }
+   },
+   {
+    "nome": "Nunzio Di Paola",
+    "missioni": 3,
+    "euro": 1341.41,
+    "anni": {
+     "2022": 417.0,
+     "2023": 924.41
+    }
+   },
+   {
+    "nome": "Giorgio Assenza",
+    "missioni": 1,
+    "euro": 816.92,
+    "anni": {
+     "2025": 816.92
+    }
+   },
+   {
+    "nome": "Valentina Chinnici",
+    "missioni": 2,
+    "euro": 732.22,
+    "anni": {
+     "2026": 732.22
+    }
+   },
+   {
+    "nome": "Ismaele La Vardera",
+    "missioni": 0,
+    "euro": 329.99,
+    "anni": {}
+   },
+   {
+    "nome": "Giovanni Burtone",
+    "missioni": 1,
+    "euro": 210.36,
+    "anni": {
+     "2024": 210.36
+    }
+   }
+  ]
+ },
+ "generato": "2027-01-02T11:52:34.856164+00:00"
+}

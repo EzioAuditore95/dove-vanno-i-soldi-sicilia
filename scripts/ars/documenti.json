@@ -1,0 +1,74 @@
+{
+ "_nota": "Numeri trascritti dai PDF pubblicati dall'ARS (alcune pagine dei gruppi sono scansioni). Gli importi sono testo, come nel documento. estrai-ars.py rifà le somme e si ferma se non tornano.",
+ "pagina": "https://www.ars.sicilia.it/amministrazione-trasparente/xviii/bilanci-interni-e-rendiconti-dellassemblea-regionale-siciliana",
+ "rendiconti": [
+  {
+   "anno": 2023,
+   "url": "https://www.ars.sicilia.it/sites/default/files/downloads/2025-03/2023%20Rendiconto%20anno%20finanziario.pdf",
+   "dotazione": "133.500.000,00",
+   "programmi": { "01": "26.565.625,16", "02": "487.487,00", "03": "8.894.105,11", "05": "939.889,80", "08": "558.022,22", "10": "37.745.083,46", "11": "66.631.782,49" },
+   "correnti": "141.821.995,24",
+   "investimenti": "2.416.715,28"
+  },
+  {
+   "anno": 2024,
+   "url": "https://www.ars.sicilia.it/sites/default/files/downloads/2025-08/2024%20-%20Rendiconto%20anno%20finanziario.pdf",
+   "dotazione": "133.400.000,00",
+   "programmi": { "01": "27.643.753,16", "02": "314.792,23", "03": "7.808.492,97", "05": "1.443.943,76", "08": "499.537,07", "10": "39.054.378,21", "11": "68.840.806,39" },
+   "correnti": "145.605.703,79",
+   "investimenti": "1.366.317,60"
+  },
+  {
+   "anno": 2025,
+   "url": "https://www.ars.sicilia.it/sites/default/files/downloads/2026-07/RENDICONTO%202025%20per%20Aula.pdf",
+   "dotazione": "133.500.000,00",
+   "programmi": { "01": "26.875.449,47", "02": "256.575,00", "03": "7.950.650,51", "05": "956.304,20", "08": "502.283,61", "10": "40.693.008,67", "11": "67.025.819,66" },
+   "correnti": "144.260.091,12",
+   "investimenti": "1.509.147,74"
+  }
+ ],
+ "gruppi": {
+  "anno": 2025,
+  "_nota": "entrate: funzionamento, personale, altre, cassa iniziale funzionamento, cassa iniziale personale. uscite: le voci diverse da zero, con il numero del modello ufficiale (DPCM 21 dicembre 2012). Il rendiconto della Lega non riporta il nome: si riconosce dalla cassa iniziale, uguale a quella finale del suo rendiconto 2024. Quello di Sud chiama Nord dalla firma del presidente.",
+  "elenco": [
+   { "nome": "Democrazia Cristiana", "entrate": ["59.733,37", "452.931,99", "2.471,35", "33.107,37", "102.928,10"], "uscite": { "1": "257.769,22", "2": "198.827,06", "6": "28.393,15", "9": "277,00", "16": "12.863,70" }, "totaleUscite": "498.130,13", "cassaFinale": ["53.778,24", "99.263,81"] },
+   { "nome": "Forza Italia", "entrate": ["120.022,66", "1.359.546,36", "10.364,17", "118.275,60", "371.225,33"], "uscite": { "1": "700.470,41", "2": "534.754,64", "5": "3.538,00", "6": "42.519,95", "8": "782,78", "16": "42.957,07" }, "totaleUscite": "1.325.022,85", "cassaFinale": ["151.327,46", "503.083,81"] },
+   { "nome": "Fratelli d'Italia", "entrate": ["100.572,21", "1.121.094,67", "9.596,53", "67.813,34", "330.310,91"], "uscite": { "1": "544.944,82", "2": "473.867,89", "6": "48.268,06", "9": "946,76", "11": "1.247,97", "14": "219,60", "16": "32.780,78" }, "totaleUscite": "1.102.275,88", "cassaFinale": ["87.597,22", "439.514,56"] },
+   { "nome": "Misto", "entrate": ["31.126,68", "186.398,90", "907,78", "12.196,10", "35.351,11"], "uscite": { "1": "90.125,56", "2": "66.947,58", "6": "8.492,76", "16": "4.612,89" }, "totaleUscite": "170.178,79", "cassaFinale": ["30.388,61", "65.413,18"] },
+   { "nome": "Prima l'Italia - Lega", "entrate": ["50.723,60", "415.417,80", "151,86", "44.671,30", "98.533,09"], "uscite": { "1": "204.888,71", "2": "180.827,07", "6": "20.412,00", "9": "1.028,89", "14": "4.251,46", "16": "16.192,80" }, "totaleUscite": "427.600,93", "cassaFinale": ["53.661,61", "128.235,11"] },
+   { "nome": "Movimento 5 Stelle", "entrate": ["94.308,72", "304.770,88", "4.932,85", "132.501,02", "109.121,04"], "uscite": { "1": "159.510,01", "2": "126.204,22", "6": "22.970,29", "7": "152,50", "9": "1.910,47", "11": "796,00", "12": "1.935,96", "14": "36,60", "16": "9.645,22" }, "totaleUscite": "323.161,27", "cassaFinale": ["194.295,55", "128.177,69"] },
+   { "nome": "Partito Democratico", "entrate": ["94.308,72", "784.722,12", "19.140,45", "97.914,18", "299.181,64"], "uscite": { "1": "391.021,55", "2": "304.644,85", "4": "10.192,98", "5": "488,00", "6": "35.162,36", "8": "12,08", "9": "245,00", "11": "1.248,00", "16": "25.681,30" }, "totaleUscite": "768.696,12", "cassaFinale": ["129.386,16", "397.184,83"] },
+   { "nome": "Popolari e Autonomisti", "entrate": ["34.937,09", "326.538,64", "1.781,52", "45.049,34", "51.892,08"], "uscite": { "1": "160.915,00", "2": "130.368,26", "6": "6.170,24", "9": "281,56", "11": "877,00", "12": "1.732,90", "16": "9.843,52" }, "totaleUscite": "310.188,48", "cassaFinale": ["61.961,47", "88.048,72"] },
+   { "nome": "Sud chiama Nord", "entrate": ["25.720,56", "307.731,41", "9.621,23", "7.306,80", "64.627,36"], "uscite": { "1": "159.974,13", "2": "149.057,91", "6": "16.179,60", "16": "15.935,70" }, "totaleUscite": "341.147,34", "cassaFinale": ["9.217,34", "64.642,68"] }
+  ]
+ },
+ "assegni": {
+  "mese": "dicembre 2025",
+  "url": "https://www.ars.sicilia.it/sites/default/files/downloads/2025-12/2_Vitalizi%20in%20favore%20degli%20ex%20deputati%20e%20di%20altri%20aventi%20titolo%20%28aggiornato%20a%20dicembre%202025%29.pdf",
+  "tipi": [
+   { "nome": "Vitalizi agli ex deputati", "numero": 133, "mensile": "645.903,50" },
+   { "nome": "Vitalizi ai familiari (reversibilità)", "numero": 109, "mensile": "480.530,97" },
+   { "nome": "Pensioni calcolate in parte con il vecchio sistema", "numero": 61, "mensile": "337.026,15" },
+   { "nome": "Le stesse pensioni, ai familiari", "numero": 7, "mensile": "26.106,17" },
+   { "nome": "Pensioni calcolate solo sui contributi", "numero": 14, "mensile": "20.538,31" }
+  ]
+ },
+ "compenso": {
+  "url": "https://www.ars.sicilia.it/sites/default/files/downloads/2018-11/trattamento%20economico%20deputati.pdf",
+  "legge": "https://w3.ars.sicilia.it/lex/L_2014_001.htm",
+  "anno": 2014,
+  "indennita": 6600,
+  "diaria": 4500
+ },
+ "missioni": {
+  "url": "https://www.ars.sicilia.it/sites/default/files/downloads/2026-11/7_Missioni%20e%20viaggi%20di%20servizio%202022-2023-2024-2025-2026%20%28Pubblicato%20il%2012%20novembre%202026%29.pdf",
+  "file": "missioni.csv",
+  "colonne": "nome nel documento | date | luogo | rimborso spese | diaria | totale",
+  "righe": 154,
+  "dateCorrette": { "21-24/06/2027": "21-24/06/2026", "14-1709/2026": "14-17/09/2026" },
+  "deputati": {
+   "GALVAGNO G.": "Gaetano Galvagno", "ABBATE I.": "Ignazio Abbate", "ASSENZA G.": "Giorgio Assenza", "AUTERI C.": "Carlo Auteri", "BURTONE G.": "Giovanni Burtone", "CARONIA M.": "Maria Anna Caronia", "CARTA G.": "Giuseppe Carta", "CHINNICI V.": "Valentina Chinnici", "CRACOLICI A.": "Antonino Cracolici", "DI PAOLA N.": "Nunzio Di Paola", "FERRARA F.": "Fabrizio Ferrara", "FIGUCCIA V.": "Vincenzo Figuccia", "GENNUSO R.": "Riccardo Gennuso", "GIUFFRIDA S.": "Salvatore Giuffrida", "INTRAVAIA M.": "Marco Intravaia", "LACCOTO G.": "Giuseppe Laccoto", "LANTIERI A.": "Annunziata Luisa Lantieri", "LA VARDERA I.": "Ismaele La Vardera", "MANCUSO M.": "Michele Mancuso", "MARCHETTA S.": "Serafina Marchetta", "MICCICHE' G.": "Gianfranco Miccichè", "SAVERINO E.": "Ersilia Saverino", "SCHILLACI R.": "Roberta Schillaci", "SCUVERA S.": "Salvatore Scuvera", "SUNSERI L.": "Luigi Sunseri", "VITRANO G.": "Gaspare Vitrano"
+  },
+  "presidente": "GALVAGNO G."
+ }
+}
