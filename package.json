@@ -18,6 +18,7 @@
     "dati:recapiti": "python3 -I scripts/estrai-recapiti.py",
     "dati:popolazione": "python3 -I scripts/estrai-popolazione.py",
     "dati:entrate": "python3 -I scripts/estrai-entrate-regione.py",
+    "dati:ars": "python3 -I scripts/estrai-ars.py",
     "dati:aggiorna": "npm run dati:comuni && npm run dati:scarica && npm run dati:regione && npm run dati:pnrr"
   },
   "dependencies": {

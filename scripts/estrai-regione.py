@@ -28,6 +28,8 @@ GRUPPI = [
     ("comuni", "Ai Comuni", ["1.04.01.02.003", "2.03.01.02.003"]),
     ("province", "A Città metropolitane e Liberi consorzi", ["1.04.01.02.002", "1.04.01.02.004", "2.03.01.02.002", "2.03.01.02.004"]),
     ("sanita", "Ad aziende sanitarie e ospedali", [f"{t}.01.02.0{n}" for t in ("1.04", "2.03") for n in (11, 12, 13, 14, 15)]),
+    # «Organi costituzionali»: nel 2024 e nel 2025 coincide al centesimo con la dotazione nei rendiconti dell'ARS.
+    ("ars", "All'Assemblea Regionale Siciliana", ["1.04.01.01.004"]),
     ("stato", "Allo Stato e ad altre amministrazioni centrali", ["1.04.01.01", "2.03.01.01", "1.09.99.01"]),
     ("entiRegionali", "Ad altri enti pubblici", ["1.04.01", "2.03.01"]),
     ("pensioni", "Pensioni e liquidazioni degli ex dipendenti", ["1.04.02.01"]),

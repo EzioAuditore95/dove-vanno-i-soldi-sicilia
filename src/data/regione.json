@@ -15,6 +15,10 @@
    "nome": "Ad aziende sanitarie e ospedali"
   },
   {
+   "id": "ars",
+   "nome": "All'Assemblea Regionale Siciliana"
+  },
+  {
    "id": "stato",
    "nome": "Allo Stato e ad altre amministrazioni centrali"
   },
@@ -70,7 +74,8 @@
     "comuni": 1310709746,
     "province": 312783852,
     "sanita": 243483985,
-    "stato": 1246608635,
+    "ars": 133400000,
+    "stato": 1113208635,
     "entiRegionali": 559960520,
     "pensioni": 720937659,
     "famiglie": 122957963,
@@ -177,7 +182,7 @@
      "codice": "1.04.01.01.004",
      "nome": "Trasferimenti correnti a Organi Costituzionali e di rilievo costituzionale",
      "euro": 133400000,
-     "gruppo": "stato"
+     "gruppo": "ars"
     },
     {
      "codice": "1.04.01.02.017",
@@ -335,7 +340,8 @@
     "comuni": 1342861508,
     "province": 294221102,
     "sanita": 237686835,
-    "stato": 1809263257,
+    "ars": 133500000,
+    "stato": 1675763257,
     "entiRegionali": 570280949,
     "pensioni": 764574067,
     "famiglie": 83935721,
@@ -448,7 +454,7 @@
      "codice": "1.04.01.01.004",
      "nome": "Trasferimenti correnti a Organi Costituzionali e di rilievo costituzionale",
      "euro": 133500000,
-     "gruppo": "stato"
+     "gruppo": "ars"
     },
     {
      "codice": "1.01.02.01.001",
@@ -600,7 +606,8 @@
     "comuni": 912916699,
     "province": 232837693,
     "sanita": 161452955,
-    "stato": 1276888984,
+    "ars": 133619562,
+    "stato": 1143269422,
     "entiRegionali": 307158992,
     "pensioni": 425665808,
     "famiglie": 54745991,
@@ -671,7 +678,7 @@
      "codice": "1.04.01.01.004",
      "nome": "Trasferimenti correnti a Organi Costituzionali e di rilievo costituzionale",
      "euro": 133619562,
-     "gruppo": "stato"
+     "gruppo": "ars"
     },
     {
      "codice": "1.04.03.01.001",
@@ -1022,7 +1029,7 @@
  ],
  "estratto": {
   "repository": "https://github.com/Italian-Builders-Org/DoveVannoINostriSoldi",
-  "commit": "28f11025247d2e634e0c11b49eb2d2ecd599fa60"
+  "commit": "68ee3a2919290aef096010fdce89cdc4c8f07cf4"
  },
- "generato": "2026-12-30T00:28:48.534785+00:00"
+ "generato": "2027-01-02T11:52:27.740961+00:00"
 }

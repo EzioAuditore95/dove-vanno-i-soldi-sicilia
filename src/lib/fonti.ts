@@ -29,6 +29,16 @@ export const FONTI = {
       "La differenza tra incassi e pagamenti di un anno non è un avanzo né un disavanzo: quelli li stabilisce il rendiconto della Regione.",
     ],
   },
+  ars: {
+    nome: "Costi dell'Assemblea Regionale Siciliana", ente: "Assemblea Regionale Siciliana, Amministrazione trasparente", url: "https://www.ars.sicilia.it/amministrazione-trasparente/xviii/bilanci-interni-e-rendiconti-dellassemblea-regionale-siciliana", licenza: "nessuna licenza indicata: uso con citazione della fonte",
+    periodo: "rendiconti 2023-2025, gruppi 2025, vitalizi a dicembre 2025, missioni da novembre 2022 a settembre 2026",
+    limiti: [
+      "L'ARS pubblica PDF, in parte scansioni: i numeri sono trascritti a mano e le somme ricontrollate con i totali dei documenti.",
+      "Le spese sono quelle impegnate, cioè decise nell'anno. «Pensioni e altri servizi generali» è in gran parte pensioni di ex dipendenti ed ex deputati: lo si ricava dal rendiconto 2018, perché gli ultimi non lo scrivono.",
+      "I vitalizi sono totali del mese, al netto del taglio della legge regionale 19/2019. Gli assegni sospesi non ci sono.",
+      "Nelle missioni, due date scritte male nel documento sono state corrette dal contesto. Restano fuori 850 euro di trasferte pagate con i fondi di rappresentanza.",
+    ],
+  },
   rendiconti: {
     nome: "Rendiconti dei Comuni", ente: "MEF, Ragioneria Generale dello Stato (OpenBDAP)", url: "https://openbdap.rgs.mef.gov.it/", licenza: "nessuna licenza indicata accanto ai file: uso con citazione della fonte",
     periodo: "rendiconti dal 2023 al 2025; per ogni Comune si usa il più recente tra 2024 e 2025",

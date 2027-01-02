@@ -35,6 +35,8 @@ npm run dati:aggiorna   # riscarica ed estrae tutto in src/data/
 
 Quattro fonti si leggono direttamente: i rendiconti dei Comuni da OpenBDAP (`npm run dati:rendiconti`), le PEC dei Comuni dall'Indice PA (`npm run dati:recapiti`), nascite, arrivi, partenze ed età da ISTAT (`npm run dati:popolazione`) e gli incassi della Regione da SIOPE (`npm run dati:entrate`). Stanno fuori da `dati:aggiorna` perché a volte non rispondono.
 
+I costi dell'Assemblea Regionale (sezione «ARS» di `/regione`) vengono da PDF dell'ARS, in parte scansioni. I numeri si trascrivono in `scripts/ars/`, poi `npm run dati:ars` rifà le somme e crea `src/data/ars.json`. Da aggiornare quando escono il rendiconto (di solito in estate) e gli elenchi di missioni e vitalizi.
+
 Il workflow `aggiorna-dati` lo fa ogni lunedì e salva solo se i numeri cambiano.
 
 Limiti noti: mancano le aziende ospedaliere; una parte dei Comuni non ha trasmesso i rendiconti a OpenBDAP; il 2026 non è un anno chiuso; il valore degli appalti aggiudicati della fonte ANAC contiene errori evidenti e non è usato.
