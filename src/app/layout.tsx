@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Barlow, Barlow_Condensed, IBM_Plex_Mono } from "next/font/google";
 import Link from "next/link";
 import { CercaTestata } from "@/components/cerca-testata";
+import { LinkFeedback } from "@/components/link-feedback";
 import { LogoGitHub } from "@/components/logo-github";
 import { Marchio } from "@/components/marchio";
 import { Nav } from "@/components/nav";
@@ -63,6 +64,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 </a>
               )}
             </div>
+            <p>
+              Hai trovato un dato che non torna o hai un&apos;idea per il sito? <LinkFeedback />: non serve registrarsi.
+            </p>
             <p>Progetto civico indipendente. Un dato insolito dice dove guardare; per accertare sprechi o illeciti servono gli atti.</p>
             <p>
               Nasce da <a href="https://dovevannoisoldideicaltagironesi.it">Dove vanno i soldi dei caltagironesi</a> e usa i dati già verificati da{" "}

@@ -23,6 +23,7 @@ npm run dev     # http://localhost:3000
 | `/cosa-emerge` | Le regole degli insights, con soglie e Comuni in cui scattano |
 | `/scenari` | «E se…?»: quattro scenari di risanamento con le stesse regole per tutti; le leve si muovono in ogni scheda |
 | `/fonti`, `/dati` | Fonti e metodo; CSV da scaricare |
+| `/feedback` | «Scrivici»: il messaggio diventa una issue pubblica su GitHub (per attivarlo: `docs/feedback.md`) |
 
 ## Dati
 

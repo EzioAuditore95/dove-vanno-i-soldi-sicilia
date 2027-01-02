@@ -24,6 +24,7 @@ const GRUPPI: readonly Gruppo[] = [
     voci: [
       ["/fonti", "Fonti e metodo"],
       ["/dati", "Scarica i dati"],
+      ["/feedback", "Scrivici"],
     ],
   },
 ];
